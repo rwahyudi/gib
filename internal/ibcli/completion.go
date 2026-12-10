@@ -729,7 +729,6 @@ var networkColumnDescriptions = map[string]string{
 	"ip":                 "IPv4 address",
 	"start_addr":         "range start address",
 	"end_addr":           "range end address",
-	"gateway":            "subnet DHCP routers",
 	"extattrs":           "extensible attributes (Name=Value, ...)",
 }
 

@@ -53,7 +53,7 @@ var (
 	networkShowOutputColumns       = append(slices.Clone(networkDetailOutputColumns), "extattrs")
 	ipv4AddressOutputColumns       = []string{"ip", "network", "container", "network_view", "status", "types", "names", "mac_address", "lease_state", "comment", "extattrs"}
 	netNextIPOutputColumns         = []string{"network", "type", "ip"}
-	netCIDRNextIPSelectableColumns = append(slices.Clone(netNextIPOutputColumns), "network_view", "gateway")
+	netCIDRNextIPSelectableColumns = append(slices.Clone(netNextIPOutputColumns), "network_view")
 	netSortFields                  = []string{"network", "type", "network_view", "assigned_vlan", "assigned_vlan_name", "comment"}
 	ipamTypeColors                 = map[string]lipgloss.Color{
 		ipamTypeNetwork:   lipgloss.Color("#22c55e"),
@@ -333,9 +333,6 @@ func (a *App) runNextIP(network string, networkView string, num int, exclude []s
 			}
 			var loadErr error
 			rows, loadErr = nextAvailableIPRowsForNetwork(client, matchedNetwork, network, num, exclude)
-			if loadErr == nil && a.wantsNextIPGateway(columns) {
-				a.addNextIPGateways(profile, client, rows)
-			}
 			return loadErr
 		}); err != nil {
 			return err
@@ -357,9 +354,6 @@ func (a *App) runNextIP(network string, networkView string, num int, exclude []s
 			rows = selectNetworkOutputRows(rows, columns)
 		}
 		if a.isTableOutput() {
-			if len(columns) == 0 {
-				fields = nextIPGatewayFields(fields, rows)
-			}
 			return a.emitNetworkRows("Next Available IPs", fields, rows)
 		}
 	}

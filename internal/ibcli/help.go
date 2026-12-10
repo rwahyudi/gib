@@ -285,7 +285,6 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"range", "--range NAME looks up an exact range label; add a CIDR, view, or --range-start to narrow matches"},
 			{"discover", "ib net range search NAME finds labels and their subnets"},
 			{"columns", "use -C network,ip or, with --range, -C name,ip"},
-			{"gateway", "shows configured subnet DHCP routers when available; use -C ip,gateway for CSV or JSON"},
 			{"num", "-n 3 or --num 3 requests multiple addresses"},
 			{"exclude", "-e 192.0.2.10 excludes an address from allocation; repeatable"},
 			{"formats", "-o table, -o json, or -o csv"},

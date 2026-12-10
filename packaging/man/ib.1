@@ -104,11 +104,6 @@ requires an exact range label. Specify the subnet, `--network-view`, or
 `--range-start` to disambiguate duplicate names. Place the subnet and view
 before `--range` to restrict cached completion suggestions. The lookup
 checks availability within the live range but does not reserve an IP.
-.PP
-.B ib net next-ip
-shows the subnet's configured IPv4 DHCP routers as Gateway in table output
-when available. Use `-C ip,gateway` to include the field in CSV or JSON.
-Missing gateway metadata does not fail the lookup.
 .SH EXAMPLES
 .TP
 .B ib

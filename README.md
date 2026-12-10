@@ -281,16 +281,11 @@ with a comma-separated list of fields. Tab completion suggests fields for the
 current command. For `net next-ip`, put `--range NAME` before the column flag
 to complete range-specific fields.
 
-`ib net next-ip` shows a **Gateway** column when Infoblox provides IPv4 DHCP
-routers for the subnet. It never guesses a gateway. To include the gateway in
-CSV or JSON, request `-C ip,gateway`; if unavailable, the IP is still returned.
-
 ```bash
 ib net view list --column name
 ib net show 192.0.2.0/24 -C network,comment
 ib net range search SDDCProd -C name,network,network_view
 ib net next-ip --range SDDCProd_PrivRange --column ip -o csv
-ib net next-ip --range SDDCProd_PrivRange -C ip,gateway -o csv
 ```
 
 DNS record fields include `type`, `name`, `value`, `zone`, `ttl`, and `comment`. Zone fields include `zone`, `view`, `format`, `ns_group`, and `comment`. Network default output includes `network`, `type`, `assigned_vlan`, `assigned_vlan_name`, `comment`, and `extattrs`; `network_view` is available through `--columns`.

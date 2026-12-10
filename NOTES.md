@@ -203,9 +203,7 @@ Shell completion uses these same cache paths but does not perform foreground Inf
 
 `ib net range list` and `ib net range search` warm the `network_ranges` cache for the selected network view (or all views when omitted). `ib net next-ip --range` completion uses only local metadata, filtered by the exact subnet and view already typed. Executing `next-ip` resolves the range and checks availability live; neither step uses cached availability.
 
-All `ib net` output commands accept comma-separated field selection through `-C`, `--columns`, or `--column`. Completion uses the command's available fields and skips fields already selected; put `--range NAME` first for range-specific `next-ip` columns.
-
-`ib net next-ip` can display the subnet's IPv4 DHCP router option as `gateway`. CIDR container results resolve each returned IP to its most specific subnet in the same network view. Gateway metadata is a bounded, best-effort read; it is fetched only for the default table or when `gateway` is selected, and is never guessed.
+All `ib net` output commands accept comma-separated field selection through `-C`, `--columns`, or `--column`. Completion uses the command's available fields and skips fields already selected; put `--range NAME` first for range-specific `next-ip` columns. Without a selection, output is unchanged.
 
 `ib config cache status` shows cache age and record stale expiry, but not a `fresh_until` column. Freshness is calculated dynamically from each row's `cached_at` timestamp and the current `cache_ttl` setting. Table output keeps the detailed row table and adds a colored statistics footer with cache entries, cached records, fresh entries, SWR-stale entries, expired entries, and active refreshes. JSON output returns `statistics` plus `entries`; CSV output remains row-only for scripts.
 

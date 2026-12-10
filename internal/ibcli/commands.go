@@ -1057,7 +1057,7 @@ func fixedIPAMColumns(columns []string) func(*cobra.Command) []string {
 
 func netNextIPSelectableColumns(cmd *cobra.Command) []string {
 	if cmd.Flags().Changed("range") {
-		return rangeNextIPSelectableColumns
+		return rangeNextIPColumns
 	}
 	return netCIDRNextIPSelectableColumns
 }
