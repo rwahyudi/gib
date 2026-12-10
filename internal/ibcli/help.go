@@ -69,11 +69,7 @@ func (a *App) renderHelp(cmd *cobra.Command) string {
 
 func (a *App) renderUsage(cmd *cobra.Command) string {
 	var blocks []string
-	lines := []string{cmd.UseLine()}
-	if cmd.HasAvailableSubCommands() {
-		lines = append(lines, cmd.CommandPath()+" <"+childArgumentName(cmd)+">")
-	}
-	blocks = append(blocks, sectionWithLines("Usage", lines))
+	blocks = append(blocks, a.usageBlock(cmd))
 	if cmd.HasAvailableSubCommands() {
 		blocks = append(blocks, a.childCommandsBlock(cmd))
 	}
@@ -95,6 +91,9 @@ func (a *App) usageBlock(cmd *cobra.Command) string {
 	lines := []string{cmd.UseLine()}
 	if cmd.HasAvailableSubCommands() {
 		lines = append(lines, cmd.CommandPath()+" <"+childArgumentName(cmd)+">")
+	}
+	if cmd.Flags().Lookup("column") != nil {
+		lines = append(lines, "Columns: -C, --columns, or --column FIELD[,FIELD...]")
 	}
 	return sectionWithLines("Usage", lines)
 }
@@ -230,6 +229,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"address", "ib net address IP displays IPv4 address state"},
 			{"next-ip", "ib net next-ip NETWORK requests available IPv4 addresses"},
 			{"ranges", "ib net range list or search shows named IPv4 ranges and subnets"},
+			{"columns", "-C, --columns, or --column selects output fields on any net output command"},
 		})
 	case "ib net view":
 		return sectionWithRows("Network View Usage", [][]string{
@@ -284,6 +284,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"type", "networks and containers can both request next_available_ip"},
 			{"range", "--range NAME looks up an exact range label; add a CIDR, view, or --range-start to narrow matches"},
 			{"discover", "ib net range search NAME finds labels and their subnets"},
+			{"columns", "use -C network,ip or, with --range, -C name,ip"},
 			{"num", "-n 3 or --num 3 requests multiple addresses"},
 			{"exclude", "-e 192.0.2.10 excludes an address from allocation; repeatable"},
 			{"formats", "-o table, -o json, or -o csv"},

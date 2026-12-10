@@ -76,8 +76,11 @@ DNS zone list supports `--type`, `--exclude`, `--sort`, and `--columns`; zone
 create accepts `--comment`, `--format`, and `--ns-group`, and zone delete accepts
 `--yes`.
 .PP
-IPAM list and search support `--network-view`, `--refresh`, `--sort`, and
-`--columns`. IPAM details use `--network-view`; `next-ip` additionally supports
+IPAM list and search support `--network-view`, `--refresh`, and `--sort`.
+All `ib net` output commands accept `-C`, `--columns`, or `--column` to select
+comma-separated fields. Shell completion suggests fields for the current
+command. For `next-ip`, put `--range NAME` before the column flag to complete
+range-specific fields. IPAM details use `--network-view`; `next-ip` additionally supports
 `--num` and repeatable `--exclude`. DHCP reservation list supports `SEARCH`,
 `--network-view`, `--name`, and `--comment`; show and delete accept
 `--network-view`; create accepts an explicit IP or `--next-ip NETWORK`, requires

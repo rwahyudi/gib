@@ -276,6 +276,18 @@ ib dns zone list --sort zone --columns zone,format,comment -o json
 ib net list --sort network --columns network,type,extattrs -o json
 ```
 
+Every `ib net` output command supports `-C`, `--columns`, and `--column`
+with a comma-separated list of fields. Tab completion suggests fields for the
+current command. For `net next-ip`, put `--range NAME` before the column flag
+to complete range-specific fields.
+
+```bash
+ib net view list --column name
+ib net show 192.0.2.0/24 -C network,comment
+ib net range search SDDCProd -C name,network,network_view
+ib net next-ip --range SDDCProd_PrivRange --column ip -o csv
+```
+
 DNS record fields include `type`, `name`, `value`, `zone`, `ttl`, and `comment`. Zone fields include `zone`, `view`, `format`, `ns_group`, and `comment`. Network default output includes `network`, `type`, `assigned_vlan`, `assigned_vlan_name`, `comment`, and `extattrs`; `network_view` is available through `--columns`.
 
 ## How it stays safe and fast

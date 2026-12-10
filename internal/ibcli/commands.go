@@ -423,14 +423,21 @@ func (a *App) vlanDeleteCommand() *cobra.Command {
 
 func (a *App) netViewCommand() *cobra.Command {
 	cmd := &cobra.Command{Use: "view", Short: "Manage IPAM network views"}
-	cmd.AddCommand(&cobra.Command{
+	var columnsRaw string
+	list := &cobra.Command{
 		Use:   "list",
 		Short: "List IPAM network views",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return a.runNetViewList()
+			columns, err := parseIPAMColumns(columnsRaw, networkViewOutputColumns)
+			if err != nil {
+				return err
+			}
+			return a.runNetViewList(columns)
 		},
-	})
+	}
+	addIPAMColumnsFlag(list, &columnsRaw, fixedIPAMColumns(networkViewOutputColumns))
+	cmd.AddCommand(list)
 	return cmd
 }
 
@@ -463,7 +470,7 @@ func (a *App) netListCommand() *cobra.Command {
 	a.addNetworkViewFlag(cmd, &networkView, "network view filter")
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "refresh IPAM cache before listing")
 	addNetSortFlag(cmd, &sortRaw)
-	addNetworkColumnsFlag(cmd, &columnsRaw)
+	addIPAMColumnsFlag(cmd, &columnsRaw, fixedIPAMColumns(networkSelectableOutputColumns))
 	return cmd
 }
 
@@ -492,37 +499,47 @@ func (a *App) netSearchCommand() *cobra.Command {
 	a.addNetworkViewFlag(cmd, &networkView, "network view filter")
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "refresh IPAM cache before searching")
 	addNetSortFlag(cmd, &sortRaw)
-	addNetworkColumnsFlag(cmd, &columnsRaw)
+	addIPAMColumnsFlag(cmd, &columnsRaw, fixedIPAMColumns(networkSelectableOutputColumns))
 	return cmd
 }
 
 func (a *App) netShowCommand() *cobra.Command {
-	var networkView string
+	var networkView, columnsRaw string
 	cmd := &cobra.Command{
 		Use:               "show NETWORK",
 		Short:             "Show IPAM network or container details",
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: a.networkArgCompletion,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return a.runNetShow(args[0], networkView)
+			columns, err := parseIPAMColumns(columnsRaw, networkShowOutputColumns)
+			if err != nil {
+				return err
+			}
+			return a.runNetShow(args[0], networkView, columns)
 		},
 	}
 	a.addNetworkViewFlag(cmd, &networkView, "network view for the target network")
+	addIPAMColumnsFlag(cmd, &columnsRaw, fixedIPAMColumns(networkShowOutputColumns))
 	return cmd
 }
 
 func (a *App) netAddressCommand() *cobra.Command {
-	var networkView string
+	var networkView, columnsRaw string
 	cmd := &cobra.Command{
 		Use:               "address IP",
 		Short:             "Show IPAM address details",
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: completeFlagsAfterArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return a.runNetAddress(args[0], networkView)
+			columns, err := parseIPAMColumns(columnsRaw, ipv4AddressOutputColumns)
+			if err != nil {
+				return err
+			}
+			return a.runNetAddress(args[0], networkView, columns)
 		},
 	}
 	a.addNetworkViewFlag(cmd, &networkView, "network view for the address lookup")
+	addIPAMColumnsFlag(cmd, &columnsRaw, fixedIPAMColumns(ipv4AddressOutputColumns))
 	return cmd
 }
 
@@ -757,13 +774,21 @@ func (a *App) dnsNextIPCommand() *cobra.Command {
 }
 
 func (a *App) netNextIPCommand() *cobra.Command {
-	cmd := a.nextIPCommand(a.runNetNextIP)
+	var name, start, columnsRaw string
+	var columns []string
+	cmd := a.nextIPCommand(func(network, view string, num int, exclude []string) error {
+		return a.runNextIP(network, view, num, exclude, false, true, columns)
+	})
 	runCIDR := cmd.RunE
-	var name, start string
 	cmd.Use = "next-ip [NETWORK] [--range NAME]"
 	cmd.Short = "Find available IPs in a network, container, or named range"
 	cmd.Args = cobra.MaximumNArgs(1)
 	cmd.RunE = func(cmd *cobra.Command, args []string) error {
+		var err error
+		columns, err = parseIPAMColumns(columnsRaw, netNextIPSelectableColumns(cmd))
+		if err != nil {
+			return err
+		}
 		if !cmd.Flags().Changed("range") {
 			if cmd.Flags().Changed("range-start") {
 				return cliError("--range-start requires --range")
@@ -784,12 +809,13 @@ func (a *App) netNextIPCommand() *cobra.Command {
 		view, _ := cmd.Flags().GetString("network-view")
 		num, _ := cmd.Flags().GetInt("num")
 		exclude, _ := cmd.Flags().GetStringArray("exclude")
-		return a.runRangeNextIP(name, network, view, start, cmd.Flags().Changed("range-start"), num, exclude)
+		return a.runRangeNextIP(name, network, view, start, cmd.Flags().Changed("range-start"), num, exclude, columns)
 	}
 	cmd.Flags().Lookup("network-view").Usage = "network view for the target network, container, or range"
 	cmd.Flags().StringVar(&name, "range", "", "exact name of the target IPv4 range")
 	cmd.Flags().StringVar(&start, "range-start", "", "start IP to disambiguate matching ranges")
 	_ = cmd.RegisterFlagCompletionFunc("range", a.rangeNameCompletion)
+	addIPAMColumnsFlag(cmd, &columnsRaw, netNextIPSelectableColumns)
 	return cmd
 }
 
@@ -1025,9 +1051,26 @@ func addNetSortFlag(cmd *cobra.Command, target *string) {
 	_ = cmd.RegisterFlagCompletionFunc("sort", netSortFlagCompletion)
 }
 
-func addNetworkColumnsFlag(cmd *cobra.Command, target *string) {
-	cmd.Flags().StringVarP(target, "columns", "C", "", "network output columns, comma-separated")
-	_ = cmd.RegisterFlagCompletionFunc("columns", networkColumnFlagCompletion)
+func fixedIPAMColumns(columns []string) func(*cobra.Command) []string {
+	return func(*cobra.Command) []string { return columns }
+}
+
+func netNextIPSelectableColumns(cmd *cobra.Command) []string {
+	if cmd.Flags().Changed("range") {
+		return rangeNextIPColumns
+	}
+	return netCIDRNextIPSelectableColumns
+}
+
+func addIPAMColumnsFlag(cmd *cobra.Command, target *string, allowed func(*cobra.Command) []string) {
+	fields := allowed(cmd)
+	cmd.Flags().StringVarP(target, "columns", "C", "", "output columns, comma-separated (e.g. "+strings.Join(fields[:2], ",")+")")
+	cmd.Flags().StringVar(target, "column", "", "alias for --columns")
+	complete := func(cmd *cobra.Command, _ []string, prefix string) ([]string, cobra.ShellCompDirective) {
+		return ipamColumnCompletions(prefix, allowed(cmd)), cobra.ShellCompDirectiveNoFileComp
+	}
+	_ = cmd.RegisterFlagCompletionFunc("columns", complete)
+	_ = cmd.RegisterFlagCompletionFunc("column", complete)
 }
 
 func addVLANSortFlag(cmd *cobra.Command, target *string) {

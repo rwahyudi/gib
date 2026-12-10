@@ -26,7 +26,7 @@ func (a *App) netRangeCommand() *cobra.Command {
 }
 
 func (a *App) netRangeListCommand(search bool) *cobra.Command {
-	var network, view string
+	var network, view, columnsRaw string
 	var refresh bool
 	cmd := &cobra.Command{
 		Use:   "list",
@@ -40,7 +40,11 @@ func (a *App) netRangeListCommand(search bool) *cobra.Command {
 					return cliError("provide a range name search term")
 				}
 			}
-			return a.runRangeList(query, network, view, refresh)
+			columns, err := parseIPAMColumns(columnsRaw, rangeColumns)
+			if err != nil {
+				return err
+			}
+			return a.runRangeList(query, network, view, refresh, columns)
 		},
 	}
 	if search {
@@ -53,6 +57,7 @@ func (a *App) netRangeListCommand(search bool) *cobra.Command {
 		return a.completeNetworkCIDRs(cmd, prefix), cobra.ShellCompDirectiveNoFileComp
 	})
 	a.addNetworkViewFlag(cmd, &view, "only include ranges in this network view")
+	addIPAMColumnsFlag(cmd, &columnsRaw, fixedIPAMColumns(rangeColumns))
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "reload range metadata from Infoblox")
 	return cmd
 }
@@ -128,7 +133,7 @@ func (a *App) refreshRangeCache(profile Profile, client *WapiClient, view string
 	return rows, nil
 }
 
-func (a *App) runRangeList(query, network, view string, refresh bool) error {
+func (a *App) runRangeList(query, network, view string, refresh bool, columns []string) error {
 	if strings.TrimSpace(network) != "" {
 		var err error
 		network, err = normalizeNextIPNetwork(network)
@@ -162,10 +167,10 @@ func (a *App) runRangeList(query, network, view string, refresh bool) error {
 		}
 	}
 	sortRanges(rows)
-	return a.emitNetRows(fmt.Sprintf("IPAM Ranges (%d)", len(rows)), rangeColumns, rows)
+	return a.emitIPAMRows(fmt.Sprintf("IPAM Ranges (%d)", len(rows)), rangeColumns, columns, rows)
 }
 
-func (a *App) runRangeNextIP(name, network, view, start string, hasStart bool, num int, exclude []string) error {
+func (a *App) runRangeNextIP(name, network, view, start string, hasStart bool, num int, exclude []string, columns []string) error {
 	var err error
 	if network != "" {
 		network, err = normalizeNextIPNetwork(network)
@@ -241,7 +246,7 @@ func (a *App) runRangeNextIP(name, network, view, start string, hasStart bool, n
 	}); err != nil {
 		return err
 	}
-	return a.emitNetRows("Next Available IPs", rangeNextIPColumns, rows)
+	return a.emitIPAMRows("Next Available IPs", rangeNextIPColumns, columns, rows)
 }
 
 func (a *App) rangeNameCompletion(cmd *cobra.Command, args []string, prefix string) ([]string, cobra.ShellCompDirective) {

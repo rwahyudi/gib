@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -49,8 +50,10 @@ var (
 	networkOutputColumns           = []string{"network", "type", "assigned_vlan", "assigned_vlan_name", "comment", "extattrs"}
 	networkSelectableOutputColumns = []string{"network", "type", "network_view", "assigned_vlan", "assigned_vlan_name", "comment", "extattrs"}
 	networkDetailOutputColumns     = []string{"network", "type", "network_view", "assigned_vlan", "assigned_vlan_name", "comment"}
+	networkShowOutputColumns       = append(slices.Clone(networkDetailOutputColumns), "extattrs")
 	ipv4AddressOutputColumns       = []string{"ip", "network", "container", "network_view", "status", "types", "names", "mac_address", "lease_state", "comment", "extattrs"}
 	netNextIPOutputColumns         = []string{"network", "type", "ip"}
+	netCIDRNextIPSelectableColumns = append(slices.Clone(netNextIPOutputColumns), "network_view")
 	netSortFields                  = []string{"network", "type", "network_view", "assigned_vlan", "assigned_vlan_name", "comment"}
 	ipamTypeColors                 = map[string]lipgloss.Color{
 		ipamTypeNetwork:   lipgloss.Color("#22c55e"),
@@ -87,7 +90,7 @@ func (options netCacheOptions) notifyStaleServed() {
 	}
 }
 
-func (a *App) runNetViewList() error {
+func (a *App) runNetViewList(columns []string) error {
 	profile, client, err := a.configuredClient()
 	if err != nil {
 		return err
@@ -113,7 +116,7 @@ func (a *App) runNetViewList() error {
 	if len(rows) == 0 && a.isTableOutput() {
 		a.PrintWarning("No IPAM network views found.")
 	}
-	return a.emitNetRows(fmt.Sprintf("IPAM Network Views (%d)", len(rows)), networkViewOutputColumns, rows)
+	return a.emitIPAMRows(fmt.Sprintf("IPAM Network Views (%d)", len(rows)), networkViewOutputColumns, columns, rows)
 }
 
 func (a *App) runNetList(search string, networkView string, option NetSort, columns []string, refresh bool) error {
@@ -229,7 +232,7 @@ func (a *App) cachedNetworkObjectsForView(profile Profile, client *WapiClient, n
 	return networkObjectRows(networks, containers), nil
 }
 
-func (a *App) runNetShow(network string, networkView string) error {
+func (a *App) runNetShow(network string, networkView string, columns []string) error {
 	profile, client, err := a.configuredClient()
 	if err != nil {
 		return err
@@ -246,22 +249,30 @@ func (a *App) runNetShow(network string, networkView string) error {
 	title := ipamObjectTitle(row)
 	rawExtAttrs := matchedNetwork["extattrs"]
 	if a.isTableOutput() {
-		detailRows := networkDetailTableRows(networkDetailOutputColumns, row)
-		detailRows = append(detailRows, extAttrsDetailRows(rawExtAttrs)...)
+		var detailRows [][]string
+		if len(columns) == 0 {
+			detailRows = networkDetailTableRows(networkDetailOutputColumns, row)
+			detailRows = append(detailRows, extAttrsDetailRows(rawExtAttrs)...)
+		} else {
+			detailRows = networkDetailTableRows(columns, row)
+		}
 		fmt.Fprintln(a.Stdout, renderTable(title, []string{"Field", "Value"}, detailRows))
 		a.printNetTableFooter(1)
 		return nil
 	}
 	if a.Output == jsonOutput {
 		row["extattrs"] = rawExtAttrs
+		if len(columns) != 0 {
+			row = selectNetworkOutputColumns(row, columns)
+		}
 		encoder := json.NewEncoder(a.Stdout)
 		encoder.SetIndent("", "  ")
 		return encoder.Encode(row)
 	}
-	return a.emitRows(title, append(append([]string{}, networkDetailOutputColumns...), "extattrs"), []map[string]any{row})
+	return a.emitIPAMRows(title, networkShowOutputColumns, columns, []map[string]any{row})
 }
 
-func (a *App) runNetAddress(address string, networkView string) error {
+func (a *App) runNetAddress(address string, networkView string, columns []string) error {
 	ip, err := normalizeIPv4Address(address)
 	if err != nil {
 		return err
@@ -301,18 +312,14 @@ func (a *App) runNetAddress(address string, networkView string) error {
 		}
 		return compareCaseInsensitiveText(cleanString(rows[i]["network"]), cleanString(rows[j]["network"])) < 0
 	})
-	return a.emitNetRows(fmt.Sprintf("IPAM Addresses (%d)", len(rows)), ipv4AddressOutputColumns, rows)
+	return a.emitIPAMRows(fmt.Sprintf("IPAM Addresses (%d)", len(rows)), ipv4AddressOutputColumns, columns, rows)
 }
 
 func (a *App) runDNSNextIP(network string, networkView string, num int, exclude []string) error {
-	return a.runNextIP(network, networkView, num, exclude, true, false)
+	return a.runNextIP(network, networkView, num, exclude, true, false, nil)
 }
 
-func (a *App) runNetNextIP(network string, networkView string, num int, exclude []string) error {
-	return a.runNextIP(network, networkView, num, exclude, false, true)
-}
-
-func (a *App) runNextIP(network string, networkView string, num int, exclude []string, printContext bool, cachedLookup bool) error {
+func (a *App) runNextIP(network string, networkView string, num int, exclude []string, printContext bool, cachedLookup bool, columns []string) error {
 	profile, client, err := a.configuredClient()
 	if err != nil {
 		return err
@@ -342,6 +349,10 @@ func (a *App) runNextIP(network string, networkView string, num int, exclude []s
 	fields := nextIPOutputColumns
 	if cachedLookup {
 		fields = netNextIPOutputColumns
+		if len(columns) != 0 {
+			fields = columns
+			rows = selectNetworkOutputRows(rows, columns)
+		}
 		if a.isTableOutput() {
 			return a.emitNetworkRows("Next Available IPs", fields, rows)
 		}
@@ -925,6 +936,13 @@ func (a *App) emitNetRows(title string, fields []string, rows []map[string]any) 
 	return nil
 }
 
+func (a *App) emitIPAMRows(title string, defaults, columns []string, rows []map[string]any) error {
+	if len(columns) == 0 {
+		return a.emitNetRows(title, defaults, rows)
+	}
+	return a.emitNetRows(title, columns, selectNetworkOutputRows(rows, columns))
+}
+
 func (a *App) printNetTableFooter(count int) {
 	fmt.Fprintln(a.Stdout, a.netContextLine(count))
 }
@@ -1194,19 +1212,26 @@ func defaultNetworkColumns() []string {
 }
 
 func parseNetworkColumns(raw string) ([]string, error) {
+	if strings.TrimSpace(raw) == "" {
+		return defaultNetworkColumns(), nil
+	}
+	return parseIPAMColumns(raw, networkSelectableOutputColumns)
+}
+
+func parseIPAMColumns(raw string, allowed []string) ([]string, error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
-		return defaultNetworkColumns(), nil
+		return nil, nil
 	}
 	seen := map[string]bool{}
 	var columns []string
 	for _, part := range strings.Split(raw, ",") {
 		column := strings.ToLower(strings.TrimSpace(part))
 		if column == "" {
-			return nil, cliError("network column cannot be empty. Supported: %s", strings.Join(networkSelectableOutputColumns, ", "))
+			return nil, cliError("network column cannot be empty. Supported: %s", strings.Join(allowed, ", "))
 		}
-		if !isNetworkOutputColumn(column) {
-			return nil, cliError("unsupported network column %q. Supported: %s", column, strings.Join(networkSelectableOutputColumns, ", "))
+		if !slices.Contains(allowed, column) {
+			return nil, cliError("unsupported network column %q. Supported: %s", column, strings.Join(allowed, ", "))
 		}
 		if seen[column] {
 			return nil, cliError("duplicate network column %q", column)
@@ -1215,16 +1240,6 @@ func parseNetworkColumns(raw string) ([]string, error) {
 		columns = append(columns, column)
 	}
 	return columns, nil
-}
-
-func isNetworkOutputColumn(column string) bool {
-	column = strings.ToLower(strings.TrimSpace(column))
-	for _, candidate := range networkSelectableOutputColumns {
-		if column == candidate {
-			return true
-		}
-	}
-	return false
 }
 
 func selectNetworkOutputRows(rows []map[string]any, columns []string) []map[string]any {

@@ -724,21 +724,20 @@ var networkColumnDescriptions = map[string]string{
 	"network_view":       "IPAM network view",
 	"assigned_vlan":      "assigned VLAN ID",
 	"assigned_vlan_name": "assigned VLAN name",
-	"comment":            "network comment",
+	"comment":            "object comment",
+	"name":               "object name",
+	"ip":                 "IPv4 address",
+	"start_addr":         "range start address",
+	"end_addr":           "range end address",
 	"extattrs":           "extensible attributes (Name=Value, ...)",
 }
 
-func networkColumnFlagCompletion(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-	return networkColumnCompletions(toComplete), cobra.ShellCompDirectiveNoFileComp
-}
-
-func networkColumnCompletions(toComplete string) []string {
-	raw := strings.ToLower(strings.TrimSpace(toComplete))
-	parts := strings.Split(raw, ",")
-	prefix := parts[len(parts)-1]
+func ipamColumnCompletions(toComplete string, allowed []string) []string {
+	parts := strings.Split(toComplete, ",")
+	prefix := strings.ToLower(strings.TrimSpace(parts[len(parts)-1]))
 	selected := map[string]bool{}
 	for _, part := range parts[:len(parts)-1] {
-		part = strings.TrimSpace(part)
+		part = strings.ToLower(strings.TrimSpace(part))
 		if part != "" {
 			selected[part] = true
 		}
@@ -749,7 +748,7 @@ func networkColumnCompletions(toComplete string) []string {
 	}
 
 	var rows []string
-	for _, column := range networkSelectableOutputColumns {
+	for _, column := range allowed {
 		if selected[column] {
 			continue
 		}
