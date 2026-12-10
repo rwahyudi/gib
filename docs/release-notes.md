@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## v0.4.10 - 2026-12-10
+
+### IPAM
+
+- Select output fields on any `ib net` output command with `-C`, `--columns`,
+  or `--column`. Help lists all three spellings, and shell completion suggests
+  valid fields for the current command, including range-specific fields for
+  `net next-ip --range`. Default output is unchanged.
+
 ## v0.4.9 - 2026-12-10
 
 ### IPAM and DNS

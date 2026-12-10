@@ -9,7 +9,7 @@
 %global forgeurl https://github.com/rwahyudi/gib
 %global gomodulesmode GO111MODULE=on
 
-Version: 0.4.9
+Version: 0.4.10
 %global tag v%{version}
 %gometa
 
@@ -77,6 +77,9 @@ export CGO_ENABLED=0
 %{_mandir}/man1/ib.1*
 
 %changelog
+* Thu Dec 10 2026 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.10-1
+- Add output column selection and completion to all IPAM output commands
+
 * Thu Dec 10 2026 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.9-1
 - Add named IPv4 range lookup, discovery, and completion
 - Default bare IPv4 DNS list lookups to /24
