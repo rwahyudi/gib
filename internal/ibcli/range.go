@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/netip"
 	"net/url"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -18,6 +19,7 @@ const (
 
 var rangeColumns = []string{"name", "network", "network_view", "start_addr", "end_addr"}
 var rangeNextIPColumns = []string{"name", "network", "network_view", "start_addr", "end_addr", "ip"}
+var rangeNextIPSelectableColumns = append(slices.Clone(rangeNextIPColumns), "gateway")
 
 func (a *App) netRangeCommand() *cobra.Command {
 	cmd := &cobra.Command{Use: "range", Short: "Discover IPv4 ranges in IPAM"}
@@ -190,7 +192,7 @@ func (a *App) runRangeNextIP(name, network, view, start string, hasStart bool, n
 	if err != nil {
 		return err
 	}
-	_, client, err := a.configuredClient()
+	profile, client, err := a.configuredClient()
 	if err != nil {
 		return err
 	}
@@ -242,11 +244,18 @@ func (a *App) runRangeNextIP(name, network, view, start string, hasStart bool, n
 			row["ip"] = ip
 			rows = append(rows, row)
 		}
+		if a.wantsNextIPGateway(columns) {
+			a.addNextIPGateways(profile, client, rows)
+		}
 		return nil
 	}); err != nil {
 		return err
 	}
-	return a.emitIPAMRows("Next Available IPs", rangeNextIPColumns, columns, rows)
+	fields := rangeNextIPColumns
+	if a.isTableOutput() && len(columns) == 0 {
+		fields = nextIPGatewayFields(fields, rows)
+	}
+	return a.emitIPAMRows("Next Available IPs", fields, columns, rows)
 }
 
 func (a *App) rangeNameCompletion(cmd *cobra.Command, args []string, prefix string) ([]string, cobra.ShellCompDirective) {
