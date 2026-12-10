@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## v0.4.9 - 2026-12-10
+
+### IPAM and DNS
+
+- Find the next available IP in a named IPv4 range with `ib net next-ip --range NAME`. Use `ib net range list` and `ib net range search NAME` to discover ranges and warm the shell completion cache. Supply a subnet to narrow both lookup and completion.
+- A bare IPv4 address passed to `ib dns list` now selects its `/24` reverse DNS scope and prints an `INFO` notice to stderr without changing JSON or CSV output.
+- The README now groups command examples by workflow and shows when a network view or zone override is needed.
+
+### Dependencies
+
+- Build with Go 1.26.12 and update direct and transitive build dependencies on their current module paths. The Charmbracelet v2 migration is not part of this release.
+
 ## v0.4.8 - 2026-11-12
 
 ### Release Process

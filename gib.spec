@@ -9,7 +9,7 @@
 %global forgeurl https://github.com/rwahyudi/gib
 %global gomodulesmode GO111MODULE=on
 
-Version: 0.4.8
+Version: 0.4.9
 %global tag v%{version}
 %gometa
 
@@ -35,7 +35,7 @@ Source2:        go-vendor-tools.toml
 BuildRequires:  bash-completion
 BuildRequires:  go-rpm-macros
 BuildRequires:  go-vendor-tools
-BuildRequires:  golang >= 1.26.11
+BuildRequires:  golang >= 1.26.12
 
 Requires:       ca-certificates
 
@@ -77,6 +77,11 @@ export CGO_ENABLED=0
 %{_mandir}/man1/ib.1*
 
 %changelog
+* Thu Dec 10 2026 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.9-1
+- Add named IPv4 range lookup, discovery, and completion
+- Default bare IPv4 DNS list lookups to /24
+- Build with Go 1.26.12 and refresh Go dependencies
+
 * Thu Nov 12 2026 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.8-1
 - Block releases on reachable Go vulnerabilities with a pinned scan
 
