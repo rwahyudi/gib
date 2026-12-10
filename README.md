@@ -17,7 +17,7 @@ It is built for daily record and network tasks: compact tables for humans, plain
 - Manage local and Linux-global Infoblox profiles with encrypted credentials.
 - Work in the right DNS context from saved defaults, shell-session view/zone state, environment variables, or one-command `--view` and `--zone` overrides.
 - List, search, create, edit, and delete DNS records with type filters, exclusions, sorting, selected columns, duplicate selection, and confirmation.
-- Read IPAM network views, IPv4 networks and containers, addresses, VLAN assignments, and next available IPs.
+- Read IPAM network views, IPv4 networks, containers, named ranges, addresses, VLAN assignments, and next available IPs.
 - Manage DHCP fixed-address reservations with explicit IPv4 addresses or next-available IP allocation from an IPAM network.
 - Route read-only GET requests to a validated Grid Master Candidate with separate TLS trust while keeping POST, PUT, DELETE, and next-IP function calls on the primary Grid Master.
 - Use Badger-backed zone, record, IPAM, VLAN, and DHCP reservation caches with bounded workers and stale-while-revalidate refreshes.
@@ -122,61 +122,87 @@ Do not commit `~/.ib/config`, `~/.ib/key`, `/etc/ib/config`, `/etc/ib/key`, audi
 | Create records | `ib dns create host app 192.0.2.10 -c "Application host"` | Type-first syntax keeps A, AAAA, CNAME, host, MX, NS, PTR, SRV, and TXT workflows consistent. |
 | Edit or delete records | `ib dns edit host app 192.0.2.20` | Deletes match forward DNS names case-insensitively and prompts for confirmation unless `-y` is used. |
 | Delete a zone | `ib dns zone delete example.com` | Requires an interactive confirmation; use `-y` only for deliberate automation. |
-| Read IPAM | `ib net list prod --network-view default` | Lists or searches IPv4 networks and containers, including assigned VLAN fields when WAPI supports them. |
+| Read IPAM | `ib net list prod` | Lists or searches IPv4 networks and containers, including assigned VLAN fields when WAPI supports them. |
 | Find addresses | `ib net next-ip 192.0.2.0/24 -n 3` | Resolves networks and containers, then asks the primary server for current next-IP results. |
-| Discover named ranges | `ib net range search Lab` | Shows range names, subnets, network views, and start/end addresses. |
+| Discover named ranges | `ib net range search SDDCProd` | Shows range names, subnets, network views, and start/end addresses. |
 | Reserve DHCP addresses | `ib dhcp reservation create 00:11:22:33:44:55 --next-ip 192.0.2.0/24` | Creates a fixed-address reservation; use `IP MAC` when the address is already known. MACs accept colon, hyphen, Cisco-period, or 12-hex continuous formats. |
-| Inspect VLANs | `ib vlan list --network-view default` | Derives VLAN rows from IPAM network/container metadata; stock NIOS has no VLAN CRUD WAPI. |
+| Inspect VLANs | `ib vlan list` | Derives VLAN rows from IPAM network/container metadata; stock NIOS has no VLAN CRUD WAPI. |
 
-Common examples:
+## Examples
+
+### Browse and search DNS
+
+DNS record commands use your current view and zone unless you override them.
 
 ```bash
 ib dns view list
 ib dns zone list
+ib dns list
 ib dns list --sort name --columns name,value,ttl
-ib dns search web prd
-ib dns search web --or tst --or dev
 ib dns search web prd --any tst --or dev
 ib dns search "web app" prd
 ib dns search Web PRD --case-sensitive
-ib dns search app --global --sort zone --columns zone,name,value -o csv
+ib dns search app --global
+```
 
-Search terms are matched against each record's name, value, and comment fields. Terms can match different fields on the same record; for example, `web` may match the name while `prd` matches the comment. Quote a term containing spaces.
+Search terms can match different fields on the same record: `web` might match
+the name while `prd` matches the comment. Quote terms that contain spaces.
 
+### Create, edit, and delete DNS records
+
+These commands change records in your current DNS context. Delete prompts for
+confirmation by default.
+
+```bash
+ib dns create a app 192.0.2.10 -c "Application server"
+ib dns edit a app 192.0.2.20
 ib dns create ptr 192.0.2.10 app.example.com
 ib dns delete a app
-ib net address 192.0.2.10 --network-view default
-ib dhcp reservation list --network-view default
-ib dhcp lease list --state ACTIVE
-ib dhcp lease show 192.0.2.25 --network-view default
-ib dhcp reservation show 192.0.2.25 --network-view default
-ib dhcp reservation create 192.0.2.25 00:11:22:33:44:55 --network-view default --name printer -c "Lab printer"
-ib dhcp reservation create 00:11:22:33:44:66 --next-ip 192.0.2.0/24 --network-view default
-ib dhcp reservation edit 192.0.2.25 --name printer-new
-ib dhcp reservation delete 192.0.2.25 -y
-ib vlan show 123
+```
+
+### Inspect networks and addresses
+
+```bash
+ib net view list
+ib net list
+ib net search 192.0.2.0/24
+ib net show 192.0.2.0/24
+ib net address 192.0.2.10
+ib net next-ip 192.0.2.0/24 -n 3
 ```
 
 ### Named IPv4 ranges
 
+List ranges or search by part of the name, then use the exact name shown in the
+results to find an IP within that range:
+
 ```bash
 ib net range list
-ib net range search Lab --network 192.0.2.0/24 --network-view default
-ib net next-ip --range Lab_Private
-ib net next-ip 192.0.2.0/24 --network-view default --range Lab_Private -n 3
+ib net range search SDDCProd
+ib net next-ip --range SDDCProd_PrivRange
+
+# If the name matches multiple ranges, substitute the subnet from the search:
+ib net next-ip 192.0.2.0/24 --range SDDCProd_PrivRange
 ```
 
 List and search show one row per range. The label is the Infoblox range name,
-or its comment when no name is set. Search matches case-insensitive substrings;
-`next-ip` requires the exact displayed label. If more than one range matches,
-specify the subnet, network view, or `--range-start` with the range's first IP.
-`next-ip` checks availability live within the chosen range; it does not reserve an IP.
+or its comment when no name is set. Search is case-insensitive. `next-ip`
+checks availability live within the chosen range; it does not reserve an IP.
 
-Tab-complete `--range` from cached metadata. Put the subnet and network view
-before `--range` to narrow the suggestions. Run `ib net range list --refresh`
-to populate or reload that cache without waiting for background completion prefetch.
+Tab-complete `--range` from cached metadata. Put the subnet before `--range` to
+limit suggestions to that subnet. Run `ib net range list --refresh` to populate
+or reload the cache.
 
 ### DHCP reservations
+
+```bash
+ib dhcp reservation list
+ib dhcp reservation show 192.0.2.25
+ib dhcp reservation create 192.0.2.25 00:11:22:33:44:55 --name printer -c "Lab printer"
+ib dhcp reservation create 00:11:22:33:44:66 --next-ip 192.0.2.0/24
+ib dhcp reservation edit 192.0.2.25 --name printer-new
+ib dhcp reservation delete 192.0.2.25
+```
 
 Reservations use the Infoblox fixedaddress object. Reads use GET routing, while create, edit, delete, and next-IP allocation use the primary server.
 
@@ -193,11 +219,44 @@ create requires either positional IP MAC or positional MAC with --next-ip NETWOR
 
 ### DHCP leases
 
+```bash
+ib dhcp lease list --state ACTIVE
+ib dhcp lease show 192.0.2.25
+```
+
 Leases are read live from the WAPI `lease` object and are never cached. List supports `SEARCH`, `--network-view`, `--network`, `--mac`, `--hostname`, `--state`, `-C|--columns`, and `-s|--sort`; omitted network views use `default`.
 
 ```
 ib dhcp lease list [SEARCH] [--network-view VIEW] [--network NETWORK] [--mac MAC] [--hostname HOSTNAME] [--state STATE]
 ib dhcp lease show IP [--network-view VIEW]
+```
+
+### Inspect VLANs
+
+```bash
+ib vlan list
+ib vlan search lab
+ib vlan show 123
+```
+
+### Export results
+
+```bash
+ib dns search app --global --sort zone --columns zone,name,value -o csv > records.csv
+ib net range search SDDCProd -o json
+ib dhcp lease list --state ACTIVE -o csv > active-leases.csv
+```
+
+### Specify a zone or network view when needed
+
+Use `--zone` to override the current DNS zone for one command. Use
+`--network-view` if the same subnet and range name appear in more than one IPAM
+view. If a name still matches multiple ranges in that subnet and view, add
+`--range-start` with the exact first IP shown in the search results.
+
+```bash
+ib dns list --zone example.com
+ib net next-ip 192.0.2.0/24 --network-view default --range SDDCProd_PrivRange
 ```
 
 ## Output controls
@@ -247,7 +306,7 @@ On Windows, install native PowerShell completion for the current user:
 ib config completion windows
 ```
 
-The generated completion calls the live `ib` binary, so profiles, DNS views, zones, records, IPAM network views/networks, flags, and output formats are resolved dynamically.
+The generated completion calls the installed `ib` binary for profiles, DNS views, zones, records, IPAM network views, subnets, range names, flags, and output formats.
 
 To see what a command is doing and how long each step takes, add `--debug`. Debug output is written to stderr, so JSON and CSV stdout stay script-friendly:
 
