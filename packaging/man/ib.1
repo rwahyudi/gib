@@ -67,6 +67,11 @@ When duplicate forward records match, interactive table mode allows selecting
 one or more records and confirms the selection as one batch; cancellation is
 safe and deletes no records. PTR duplicate behavior is unchanged.
 .PP
+.B ib dns list
+treats a bare positional IPv4 address as an address in its /24 subnet and
+prints an INFO notice to stderr. Supply an explicit CIDR to use a different
+prefix.
+.PP
 DNS zone list supports `--type`, `--exclude`, `--sort`, and `--columns`; zone
 create accepts `--comment`, `--format`, and `--ns-group`, and zone delete accepts
 `--yes`.

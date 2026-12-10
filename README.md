@@ -138,12 +138,17 @@ DNS record commands use your current view and zone unless you override them.
 ib dns view list
 ib dns zone list
 ib dns list
+ib dns list 192.0.2.32
 ib dns list --sort name --columns name,value,ttl
 ib dns search web prd --any tst --or dev
 ib dns search "web app" prd
 ib dns search Web PRD --case-sensitive
 ib dns search app --global
 ```
+
+A bare IPv4 address uses its `/24` reverse DNS scope. For example,
+`ib dns list 192.0.2.32` looks up `192.0.2.0/24` and prints an `INFO` notice
+to stderr. Specify a CIDR to use a different prefix.
 
 Search terms can match different fields on the same record: `web` might match
 the name while `prd` matches the comment. Quote terms that contain spaces.

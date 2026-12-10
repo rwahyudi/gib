@@ -875,6 +875,10 @@ func (a *App) dnsListCommand() *cobra.Command {
 			if len(args) > 0 {
 				zone = args[0]
 			}
+			bareIP, _ := netip.ParseAddr(strings.TrimSpace(zone))
+			if bareIP.Is4() {
+				zone = netip.PrefixFrom(bareIP, 24).String()
+			}
 			profile, client, err := a.configuredClient()
 			if err != nil {
 				return err
@@ -886,6 +890,9 @@ func (a *App) dnsListCommand() *cobra.Command {
 			// Use the network address consistently for backend lookups and cache keys.
 			if prefix, err := netip.ParsePrefix(target); err == nil {
 				target = prefix.Masked().String()
+			}
+			if bareIP.Is4() {
+				fmt.Fprintf(a.Stderr, "INFO: No subnet prefix supplied for %s; using %s.\n", bareIP, target)
 			}
 			var records []TypedRecord
 			if err := a.withSpinner("Loading DNS records...", func() error {

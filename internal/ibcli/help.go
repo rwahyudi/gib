@@ -194,6 +194,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 	case "ib dns list":
 		return sectionWithRows("List Records Usage", [][]string{
 			{"scope", "current zone by default; use -r to include child zones"},
+			{"IPv4", "a bare IPv4 address uses its /24 subnet and prints an INFO notice to stderr"},
 			{"type", "-t host or --type a,txt filters record types"},
 			{"exclude", "-e keyword excludes matching name, value, or comment"},
 			{"sort", "-s name or --sort=-name sorts by field; blank --sort uses name"},

@@ -2105,7 +2105,7 @@ func TestDNSListCIDRParentScopeIncludesChildReverseZones(t *testing.T) {
 	}
 }
 
-func TestDNSListHostCIDRUsesCanonicalBackendQuery(t *testing.T) {
+func TestDNSListHostCIDRAndBareIPv4UseCanonicalBackendQuery(t *testing.T) {
 	var requestedZones []string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch trimWAPIPath(r.URL.Path) {
@@ -2116,19 +2116,40 @@ func TestDNSListHostCIDRUsesCanonicalBackendQuery(t *testing.T) {
 			}}})
 		case "allrecords":
 			requestedZones = append(requestedZones, r.URL.Query().Get("zone"))
-			_ = json.NewEncoder(w).Encode(map[string]any{"result": []map[string]any{}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"result": []map[string]any{{
+				"type": "record:ptr", "name": "32", "ptrdname": "host.example.com",
+				"zone": "10.128.48.0/24",
+			}}})
 		default:
 			http.NotFound(w, r)
 		}
 	}))
 	defer server.Close()
 
-	app, stdout := dnsWorkflowApp(t, server.URL, server.URL)
-	if err := app.Execute([]string{"-o", "json", "dns", "list", "10.128.0.1/24"}); err != nil {
-		t.Fatalf("dns list host CIDR: %v\nstdout:\n%s", err, stdout.String())
-	}
-	if len(requestedZones) != 1 || requestedZones[0] != "10.128.0.0/24" {
-		t.Fatalf("allrecords zones = %#v, want canonical 10.128.0.0/24", requestedZones)
+	for _, format := range []string{"json", "csv"} {
+		t.Run(format, func(t *testing.T) {
+			run := func(arg string) (string, string) {
+				t.Helper()
+				requestedZones = nil
+				app, stdout := dnsWorkflowApp(t, server.URL, server.URL)
+				if err := app.Execute([]string{"-o", format, "dns", "list", arg}); err != nil {
+					t.Fatalf("dns list %s: %v\nstdout:\n%s", arg, err, stdout.String())
+				}
+				if len(requestedZones) != 1 || requestedZones[0] != "10.128.48.0/24" {
+					t.Fatalf("allrecords zones = %#v, want canonical 10.128.48.0/24", requestedZones)
+				}
+				return stdout.String(), app.Stderr.(*bytes.Buffer).String()
+			}
+			explicitOut, explicitErr := run("10.128.48.32/24")
+			inferredOut, inferredErr := run("10.128.48.32")
+			const notice = "INFO: No subnet prefix supplied for 10.128.48.32; using 10.128.48.0/24.\n"
+			if strings.Contains(explicitErr, "No subnet prefix") || strings.Count(inferredErr, notice) != 1 {
+				t.Fatalf("expected one inference notice for bare IPv4 only; explicit stderr = %q, inferred stderr = %q", explicitErr, inferredErr)
+			}
+			if inferredOut != explicitOut || strings.Contains(inferredOut, "INFO:") || !strings.Contains(inferredOut, "host.example.com") {
+				t.Fatalf("expected identical record output; explicit = %q, inferred = %q", explicitOut, inferredOut)
+			}
+		})
 	}
 }
 
