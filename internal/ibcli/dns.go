@@ -886,16 +886,7 @@ func nextAvailableIPRowsForNetwork(client *WapiClient, matchedNetwork map[string
 	if ref == "" {
 		return nil, cliError("matched network %s does not include an _ref", cleanString(matchedNetwork["network"]))
 	}
-	payload := map[string]any{"num": num}
-	if len(excluded) > 0 {
-		payload["exclude"] = excluded
-	}
-	params := url.Values{"_function": []string{"next_available_ip"}}
-	response, err := client.Request(http.MethodPost, ref, params, payload)
-	if err != nil {
-		return nil, err
-	}
-	ips, err := nextAvailableIPResponseIPs(response)
+	ips, err := requestNextAvailableIPs(client, ref, num, excluded)
 	if err != nil {
 		return nil, err
 	}
@@ -915,6 +906,19 @@ func nextAvailableIPRowsForNetwork(client *WapiClient, matchedNetwork map[string
 		rows = append(rows, row)
 	}
 	return rows, nil
+}
+
+func requestNextAvailableIPs(client *WapiClient, ref string, num int, exclude []string) ([]string, error) {
+	payload := map[string]any{"num": num}
+	if len(exclude) > 0 {
+		payload["exclude"] = exclude
+	}
+	params := url.Values{"_function": []string{"next_available_ip"}}
+	response, err := client.Request(http.MethodPost, ref, params, payload)
+	if err != nil {
+		return nil, err
+	}
+	return nextAvailableIPResponseIPs(response)
 }
 
 func nextAvailableIPResponseIPs(response any) ([]string, error) {

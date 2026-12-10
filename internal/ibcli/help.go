@@ -228,6 +228,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"details", "ib net show NETWORK displays one network or container"},
 			{"address", "ib net address IP displays IPv4 address state"},
 			{"next-ip", "ib net next-ip NETWORK requests available IPv4 addresses"},
+			{"ranges", "ib net range list or search shows named IPv4 ranges and subnets"},
 		})
 	case "ib net view":
 		return sectionWithRows("Network View Usage", [][]string{
@@ -280,6 +281,8 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"network", "IPv4 CIDR such as 192.0.2.0/24"},
 			{"view", "--network-view chooses the IPAM network view when a CIDR is ambiguous"},
 			{"type", "networks and containers can both request next_available_ip"},
+			{"range", "--range NAME looks up an exact range label; add a CIDR, view, or --range-start to narrow matches"},
+			{"discover", "ib net range search NAME finds labels and their subnets"},
 			{"num", "-n 3 or --num 3 requests multiple addresses"},
 			{"exclude", "-e 192.0.2.10 excludes an address from allocation; repeatable"},
 			{"formats", "-o table, -o json, or -o csv"},

@@ -67,15 +67,20 @@ rows. Results only include network and container objects returned by Infoblox or
 already present in the selected cache.
 
 Shell completion never performs a foreground Infoblox refresh for zone names,
-record names, or IPAM network CIDRs. With `completion_cache_prefetch = true`,
+record names, IPAM network CIDRs, or range names. With `completion_cache_prefetch = true`,
 cache-backed completion starts only the matching detached refresh helper when
-the selected zone-list, record, network-list, or container-list cache row is
+the selected zone-list, record, network-list, container-list, or range-list cache row is
 missing or stale. Cheap completions for commands, flags, output formats,
 columns, sorts, and record types skip Badger entirely. PTR delete completion
 reads cached PTR records from cached reverse zones and completes owner IPs
 instead of forward-zone names. With `completion_cache_prefetch = false`,
 completion only reads selected cache rows and does not start background refresh
 helpers.
+
+`ib net range list` and `ib net range search` populate the range metadata cache.
+Range-name completion filters those rows to the exact positional subnet and
+`--network-view`, if supplied. `next-ip --range` resolves the range live and
+asks the primary Grid Master for available IPs; no available IPs are cached.
 
 ## Read, Write, And Worker Flow
 
@@ -131,7 +136,7 @@ name, normalized endpoint, and username, so repointing a profile or changing
 its credentials cannot reuse another Grid's rows. `zones` caches authoritative
 zone-list payloads per identity and view. `records` stores `/allrecords`
 payloads per identity, view, and zone. `network_views`, `networks`,
-`network_containers`, `ipv4_addresses`, and `dhcp_reservations` store IPAM and
+`network_containers`, `network_ranges`, `ipv4_addresses`, and `dhcp_reservations` store IPAM and
 DHCP reservation read payloads. DHCP reservation writes invalidate both the
 affected network-view row and the unscoped row before queuing refreshes.
 IPAM cache rows include extensible attributes (`extattrs`) when the WAPI returns them.

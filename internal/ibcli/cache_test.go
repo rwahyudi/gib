@@ -39,12 +39,20 @@ func TestCacheStatusAndClear(t *testing.T) {
 	if err := app.writeCachedDHCPReservations(profile, "default", []map[string]any{{"ipv4addr": "192.0.2.25", "network_view": "default"}}, time.Now()); err != nil {
 		t.Fatalf("write DHCP reservation cache: %v", err)
 	}
+	profileKey := cacheProfileName(profile)
+	if err := app.writeBadgerCacheEntry(cacheEntryKey(netCacheKindRanges, profileKey, "default"), badgerCacheEntry{
+		Kind: netCacheKindRanges, Profile: profileKey, NetworkView: "default",
+		CachedAt: time.Now().Unix(), StaleExpiresAt: time.Now().Add(time.Hour).Unix(),
+		Rows: []map[string]any{{"name": "Office"}},
+	}); err != nil {
+		t.Fatalf("write range cache: %v", err)
+	}
 
 	rows, err := app.cacheStatusRows()
 	if err != nil {
 		t.Fatalf("cache status: %v", err)
 	}
-	if len(rows) != 7 {
+	if len(rows) != 8 {
 		t.Fatalf("status rows = %#v", rows)
 	}
 	var foundDHCP bool

@@ -263,6 +263,7 @@ func (a *App) netCommand() *cobra.Command {
 	cmd.AddCommand(a.netShowCommand())
 	cmd.AddCommand(a.netAddressCommand())
 	cmd.AddCommand(a.netNextIPCommand())
+	cmd.AddCommand(a.netRangeCommand())
 	return cmd
 }
 
@@ -757,10 +758,38 @@ func (a *App) dnsNextIPCommand() *cobra.Command {
 
 func (a *App) netNextIPCommand() *cobra.Command {
 	cmd := a.nextIPCommand(a.runNetNextIP)
-	cmd.Short = "Find the next available IP in a network or container"
-	if flag := cmd.Flags().Lookup("network-view"); flag != nil {
-		flag.Usage = "network view for the target network or container"
+	runCIDR := cmd.RunE
+	var name, start string
+	cmd.Use = "next-ip [NETWORK] [--range NAME]"
+	cmd.Short = "Find available IPs in a network, container, or named range"
+	cmd.Args = cobra.MaximumNArgs(1)
+	cmd.RunE = func(cmd *cobra.Command, args []string) error {
+		if !cmd.Flags().Changed("range") {
+			if cmd.Flags().Changed("range-start") {
+				return cliError("--range-start requires --range")
+			}
+			if len(args) != 1 {
+				return cliError("specify an IPv4 subnet or --range NAME")
+			}
+			return runCIDR(cmd, args)
+		}
+		name = strings.TrimSpace(name)
+		if name == "" {
+			return cliError("--range requires a name")
+		}
+		var network string
+		if len(args) == 1 {
+			network = args[0]
+		}
+		view, _ := cmd.Flags().GetString("network-view")
+		num, _ := cmd.Flags().GetInt("num")
+		exclude, _ := cmd.Flags().GetStringArray("exclude")
+		return a.runRangeNextIP(name, network, view, start, cmd.Flags().Changed("range-start"), num, exclude)
 	}
+	cmd.Flags().Lookup("network-view").Usage = "network view for the target network, container, or range"
+	cmd.Flags().StringVar(&name, "range", "", "exact name of the target IPv4 range")
+	cmd.Flags().StringVar(&start, "range-start", "", "start IP to disambiguate matching ranges")
+	_ = cmd.RegisterFlagCompletionFunc("range", a.rangeNameCompletion)
 	return cmd
 }
 

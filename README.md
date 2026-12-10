@@ -124,6 +124,7 @@ Do not commit `~/.ib/config`, `~/.ib/key`, `/etc/ib/config`, `/etc/ib/key`, audi
 | Delete a zone | `ib dns zone delete example.com` | Requires an interactive confirmation; use `-y` only for deliberate automation. |
 | Read IPAM | `ib net list prod --network-view default` | Lists or searches IPv4 networks and containers, including assigned VLAN fields when WAPI supports them. |
 | Find addresses | `ib net next-ip 192.0.2.0/24 -n 3` | Resolves networks and containers, then asks the primary server for current next-IP results. |
+| Discover named ranges | `ib net range search Lab` | Shows range names, subnets, network views, and start/end addresses. |
 | Reserve DHCP addresses | `ib dhcp reservation create 00:11:22:33:44:55 --next-ip 192.0.2.0/24` | Creates a fixed-address reservation; use `IP MAC` when the address is already known. MACs accept colon, hyphen, Cisco-period, or 12-hex continuous formats. |
 | Inspect VLANs | `ib vlan list --network-view default` | Derives VLAN rows from IPAM network/container metadata; stock NIOS has no VLAN CRUD WAPI. |
 
@@ -155,6 +156,25 @@ ib dhcp reservation edit 192.0.2.25 --name printer-new
 ib dhcp reservation delete 192.0.2.25 -y
 ib vlan show 123
 ```
+
+### Named IPv4 ranges
+
+```bash
+ib net range list
+ib net range search Lab --network 192.0.2.0/24 --network-view default
+ib net next-ip --range Lab_Private
+ib net next-ip 192.0.2.0/24 --network-view default --range Lab_Private -n 3
+```
+
+List and search show one row per range. The label is the Infoblox range name,
+or its comment when no name is set. Search matches case-insensitive substrings;
+`next-ip` requires the exact displayed label. If more than one range matches,
+specify the subnet, network view, or `--range-start` with the range's first IP.
+`next-ip` checks availability live within the chosen range; it does not reserve an IP.
+
+Tab-complete `--range` from cached metadata. Put the subnet and network view
+before `--range` to narrow the suggestions. Run `ib net range list --refresh`
+to populate or reload that cache without waiting for background completion prefetch.
 
 ### DHCP reservations
 
@@ -244,7 +264,7 @@ If a DNS write reports a non-JSON WAPI response, `ib` prints the WAPI object, HT
 | --- | --- | --- |
 | `config` | Manage profiles, encrypted credentials, completion, and cache. | `ib config new --default` |
 | `dns` | Manage Infoblox DNS views, zones, records, searches, next-IP lookups, and context overrides. | `ib dns list` |
-| `net` | Manage IPAM network views, IPv4 networks and containers, addresses, and next-IP lookups. | `ib net list` |
+| `net` | Manage IPAM network views, IPv4 networks, containers and ranges, addresses, and next-IP lookups. | `ib net list` |
 | `dhcp` | Manage DHCP fixed-address reservations with list, show, create, edit, and delete workflows. | `ib dhcp reservation list` |
 | `vlan` | List, search, inspect, and select VLANs derived from IPAM VLAN metadata. | `ib vlan list` |
 

@@ -703,6 +703,8 @@ func (a *App) runNetCacheRefresh(profileName string, kind string, networkView st
 		_, err = a.refreshNetworkCache(profile, client, networkView)
 	case netCacheKindContainers:
 		_, err = a.refreshNetworkContainerCache(profile, client, networkView)
+	case netCacheKindRanges:
+		_, err = a.refreshRangeCache(profile, client, networkView)
 	case netCacheKindAddresses:
 		if strings.TrimSpace(ip) == "" {
 			err = cliError("--ip is required for %s refresh", netCacheKindAddresses)

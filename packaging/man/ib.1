@@ -23,8 +23,8 @@ Manage DNS views, zones, records, searches, and next-IP lookups (`create`,
 `edit`, `delete`, `list`, `next-ip`, `search`, `view`, and `zone`).
 .TP
 .B ib net
-Manage IPAM network views, IPv4 networks and containers, address details, and
-next available IP lookups (`view`, `list`, `search`, `show`, `address`, and
+Manage IPAM network views, IPv4 networks, containers and ranges, address details,
+and next available IP lookups (`view`, `list`, `search`, `show`, `address`, `range`, and
 `next-ip`).
 .TP
 .B ib dhcp
@@ -82,6 +82,20 @@ reservation between views, while the other fields are updates; delete accepts
 `--yes`. VLAN list and search use the
 same filter, refresh, sort, and column controls; VLAN details use
 `--network-view`, and `use` takes a VLAN ID or name.
+.PP
+.B ib net range list
+and
+.B ib net range search NAME
+show the range label, subnet, view, and start/end IPs. The label is the
+Infoblox range name, or the comment when no name is set. Search matches a
+case-insensitive substring. Both commands accept `--network`, `--network-view`,
+and `--refresh` and populate the range metadata used by shell completion.
+.PP
+.B ib net next-ip [NETWORK] --range NAME
+requires an exact range label. Specify the subnet, `--network-view`, or
+`--range-start` to disambiguate duplicate names. Place the subnet and view
+before `--range` to restrict cached completion suggestions. The lookup
+checks availability within the live range but does not reserve an IP.
 .SH EXAMPLES
 .TP
 .B ib

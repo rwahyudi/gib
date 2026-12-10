@@ -883,6 +883,7 @@ func (a *App) clearCache() error {
 			"network_views",
 			"networks",
 			"network_containers",
+			netCacheKindRanges,
 			"ipv4_addresses",
 			"net_refresh_locks",
 			"vlans",
@@ -928,6 +929,7 @@ func (a *App) clearProfileCache(profileName string) error {
 		"network_views",
 		"networks",
 		"network_containers",
+		netCacheKindRanges,
 		"ipv4_addresses",
 		"net_refresh_locks",
 		"vlans",
@@ -1272,7 +1274,7 @@ func (a *App) cacheStatusSnapshot() (cacheStatusSnapshot, error) {
 	now := nowTime.Unix()
 	snapshot := cacheStatusSnapshot{Entries: []map[string]any{}}
 	if err := db.View(func(txn *badger.Txn) error {
-		for _, kind := range []string{"zones", "records", "network_views", "networks", "network_containers", "ipv4_addresses", "vlans", dhcpReservationCacheKind} {
+		for _, kind := range []string{"zones", "records", "network_views", "networks", "network_containers", netCacheKindRanges, "ipv4_addresses", "vlans", dhcpReservationCacheKind} {
 			options := badger.DefaultIteratorOptions
 			options.PrefetchValues = true
 			iterator := txn.NewIterator(options)

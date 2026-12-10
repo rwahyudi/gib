@@ -137,7 +137,8 @@ func TestNetModuleHelpShowsIPAMCommands(t *testing.T) {
 		"address",
 		"Show IPAM address details",
 		"next-ip",
-		"Find the next available IP in a network or container",
+		"Find available IPs in a network, container, or named range",
+		"Discover IPv4 ranges in IPAM",
 		"view",
 		"Manage IPAM network views",
 	} {
