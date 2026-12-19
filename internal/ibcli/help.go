@@ -89,6 +89,9 @@ func (a *App) helpHeader(cmd *cobra.Command) string {
 
 func (a *App) usageBlock(cmd *cobra.Command) string {
 	lines := []string{cmd.UseLine()}
+	if cmd.CommandPath() == "ib dns ensure" {
+		lines = append(lines, "ib dns ensure ptr IP TARGET [flags]")
+	}
 	if cmd.HasAvailableSubCommands() {
 		lines = append(lines, cmd.CommandPath()+" <"+childArgumentName(cmd)+">")
 	}
@@ -106,6 +109,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			"ib net list  ->  ib net next-ip 192.0.2.0/24 -n 3",
 			"ib vlan list  ->  ib vlan show 123",
 			`ib dns create host app 192.0.2.10 -c "Application host"`,
+			"ib dns ensure a app 192.0.2.10",
 		})
 	case "ib config":
 		a.ensureConfigPathDefaults()
@@ -199,6 +203,20 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			{"ttl", "optional; omit to use the zone default"},
 			{"example", `ib dns create host app 192.0.2.10 -c "Application host"`},
 			{"creates", "HOST app.example.com with IPv4 address 192.0.2.10"},
+		})
+	case "ib dns ensure":
+		return sectionWithRows("Ensure Record Usage", [][]string{
+			{"types", "A, AAAA, CNAME, and PTR"},
+			{"args", "ib dns ensure TYPE NAME VALUE; for PTR, NAME is the IP address and VALUE is the target"},
+			{"forward", "A/AAAA reconcile PTR by default; --noptr makes the operation forward-only"},
+			{"metadata", "--ttl and --comment affect only the specified record; omitted values are preserved"},
+			{"clear", "--comment '' clears the specified record's comment"},
+			{"safety", "automatic A/AAAA PTR reconciliation refuses unrelated PTR targets; direct ensure ptr may replace its matched PTR"},
+			{"old PTR", "an address change reports the old address and does not remove its PTR"},
+			{"result", "JSON reports created/updated/unchanged status, changed, and separate forward/PTR outcomes"},
+			{"failure", "exits nonzero; preflight may have no JSON, later partial failures report structured outcomes"},
+			{"automation", "serialize writers for conflicting desired state; WAPI forward and PTR writes are separate"},
+			{"example", "ib dns ensure a app 192.0.2.10"},
 		})
 	case "ib dns list":
 		return sectionWithRows("List Records Usage", [][]string{

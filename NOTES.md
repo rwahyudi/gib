@@ -94,6 +94,21 @@ During `ib config new` and `ib config edit`, DNS View and Default DNS Zone are o
 
 ## DNS Search Progress
 
+`ib dns ensure TYPE NAME VALUE` is the idempotent DNS reconciliation path for A,
+AAAA, CNAME, and PTR. Forward A/AAAA operations reconcile PTR by default;
+`--noptr` makes them forward-only. TTL/comment flags affect only the selected
+record, omitted metadata is preserved, and `--comment ''` explicitly clears a
+comment. Automatic A/AAAA PTR reconciliation must refuse unrelated PTR targets;
+direct `ib dns ensure ptr IP TARGET` may replace the PTR matched for that IP.
+When the forward address changes, report the prior address without deleting
+its PTR. Preserve separate forward/PTR outcomes and report partial success on
+failure; JSON includes a `changed` decision for automation. Forward and PTR
+changes are separate WAPI writes, not atomic: advise automation to serialize
+conflicting desired-state writers. Validation/preflight failures may produce no
+JSON result; partial failures after a successful forward write report the
+partial outcome in structured output. Ansible examples must check `rc == 0`
+before parsing stdout as JSON.
+
 `ib dns delete a`, `ib dns delete aaaa`, and `ib dns delete host` remove related PTR records from discovered reverse zones after the forward/host delete succeeds. Keep the forward/host and PTR cleanup paths aligned with create/edit PTR side-effect auditing and reverse-zone cache refreshes.
 
 PTR cleanup after A/AAAA/host delete probes the primary first, then falls back to the configured read endpoint when the primary does not return a matching PTR. This handles appliances where direct PTR delete can find the reverse record via the read endpoint while an immediate primary lookup after forward/host delete is empty or missing address fields.

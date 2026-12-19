@@ -4118,12 +4118,18 @@ func ptrMatchesInZone(client *WapiClient, address netip.Addr, reverseZone string
 
 func ptrMatchesInZoneByParams(client *WapiClient, address netip.Addr, reverseZone string, extra map[string]string) ([]TypedRecord, error) {
 	spec := recordTypes["ptr"]
-	results, err := pagedQuery(client, spec.Object, objectQueryParams(spec, client, extra))
+	results, complete, err := pagedQueryWithPageSizeComplete(client, spec.Object, objectQueryParams(spec, client, extra), wapiPageSize)
 	if err != nil {
 		return nil, err
 	}
+	if !complete {
+		return nil, cliError("incomplete PTR lookup for %s", address)
+	}
 	var matches []TypedRecord
 	for _, item := range results {
+		if view := cleanString(item["view"]); view != "" && view != client.View {
+			continue
+		}
 		if zone := cleanString(item["zone"]); zone != "" && !reverseZonesEquivalent(zone, reverseZone) {
 			continue
 		}

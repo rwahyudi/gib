@@ -20,7 +20,7 @@ Manage profiles, completion, and cache data (`new`, `edit`, `delete`, `list`,
 .TP
 .B ib dns
 Manage DNS views, zones, records, searches, and next-IP lookups (`create`,
-`edit`, `delete`, `list`, `next-ip`, `search`, `view`, and `zone`).
+`edit`, `ensure`, `delete`, `list`, `next-ip`, `search`, `view`, and `zone`).
 .TP
 .B ib net
 Manage IPAM network views, IPv4 networks, containers and ranges, address details,
@@ -63,6 +63,18 @@ Positional search terms are required together (AND); `--any`/`--or` terms form a
 OR group. Matching is
 case-insensitive by default across name, value, and comment. Record create and edit accept
 `--comment`, `--ttl`, and `--noptr`; delete accepts `--yes`.
+`ib dns ensure TYPE NAME VALUE` idempotently manages A, AAAA, CNAME, or PTR.
+A/AAAA ensure also reconciles PTR by default; `--noptr` makes it forward-only.
+Ensure applies `--ttl` and `--comment` only to the specified record, preserves
+omitted metadata, and accepts `--comment ''` to clear a comment. Automatic
+A/AAAA PTR reconciliation refuses unrelated PTR targets; direct `ensure ptr`
+may replace the matched PTR. JSON output reports `status` (`created`, `updated`,
+or `unchanged`), `changed`, and separate forward/PTR outcomes. A failed
+operation exits nonzero and reports partial success when applicable. Forward
+and PTR writes are separate WAPI operations, not atomic; serialize automation
+that can write conflicting desired state. Validation/preflight failures may
+exit without a JSON result; partial failures after a successful forward write
+report the partial outcome in structured output.
 When duplicate forward records match, interactive table mode allows selecting
 one or more records and confirms the selection as one batch; cancellation is
 safe and deletes no records. PTR duplicate behavior is unchanged.
@@ -184,6 +196,20 @@ still scans all zones but also matches the relative owner in that forward zone.
 .B ib dns create ptr 192.0.2.10 app.example.com
 Create a PTR record by IP address. The reverse zone is discovered automatically
 unless an explicit zone override is supplied.
+.TP
+.B ib dns ensure a app 192.0.2.10 --output json
+Idempotently create or update the A record and reconcile its PTR. JSON provides
+a `changed` boolean and status; use `--noptr` for forward-only reconciliation.
+An unrelated PTR is never replaced based on an assumed ownership relationship.
+When the forward address changes, ensure reports the old address and leaves
+its PTR untouched.
+.TP
+.B ib dns ensure ptr 192.0.2.10 app.example.com
+Idempotently create or update the PTR for the supplied IP and target. TTL and
+comment options apply only to this specified PTR; omitted metadata is preserved,
+and `--comment ''` clears its comment. This direct operation may replace the
+matched PTR, unlike automatic A/AAAA PTR reconciliation, which refuses unrelated
+targets.
 .TP
 .B ib dns create ns child ns1.example.com
 Create an Infoblox delegated zone for child.example.com through zone_delegated

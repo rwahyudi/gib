@@ -17,6 +17,7 @@ It is built for daily record and network tasks: compact tables for humans, plain
 - Manage local and Linux-global Infoblox profiles with encrypted credentials.
 - Work in the right DNS context from saved defaults, shell-session view/zone state, environment variables, or one-command `--view` and `--zone` overrides.
 - List, search, create, edit, and delete DNS records with type filters, exclusions, sorting, selected columns, duplicate selection, and confirmation.
+- Reconcile A, AAAA, CNAME, and PTR records idempotently with `ib dns ensure`, including conservative forward/PTR synchronization and machine-readable change status.
 - Read IPAM network views, IPv4 networks, containers, named ranges, addresses, VLAN assignments, and next available IPs.
 - Manage DHCP fixed-address reservations with explicit IPv4 addresses or next-available IP allocation from an IPAM network.
 - Route read-only GET requests to a validated Grid Master Candidate with separate TLS trust while keeping POST, PUT, DELETE, and next-IP function calls on the primary Grid Master.
@@ -120,6 +121,7 @@ Do not commit `~/.ib/config`, `~/.ib/key`, `/etc/ib/config`, `/etc/ib/key`, audi
 | List records | `ib dns list` | Uses the current DNS view/zone unless a positional zone, `--view`, or `--zone` is supplied. CIDR inputs are normalized to their network address: `ib dns list 10.128.0.1/24` looks up `10.128.0.0/24`. |
 | Search records | `ib dns search app` | Searches record name, value, and comment fields case-insensitively by default. Multiple positional terms must all match; repeated `--any` or `--or` terms require at least one match. Use `--case-sensitive` to preserve case. Add `--global` for all searchable zones or `-r` for child zones under the current/root zone. |
 | Create records | `ib dns create host app 192.0.2.10 -c "Application host"` | Type-first syntax keeps A, AAAA, CNAME, host, MX, NS, PTR, SRV, and TXT workflows consistent. |
+| Ensure records | `ib dns ensure a app 192.0.2.10` | Idempotently creates or updates A, AAAA, CNAME, or PTR records; JSON reports status, `changed`, and forward/PTR outcomes. |
 | Edit or delete records | `ib dns edit host app 192.0.2.20` | Deletes match forward DNS names case-insensitively and prompts for confirmation unless `-y` is used. |
 | Delete a zone | `ib dns zone delete example.com` | Requires an interactive confirmation; use `-y` only for deliberate automation. |
 | Read IPAM | `ib net list prod` | Lists or searches IPv4 networks and containers, including assigned VLAN fields when WAPI supports them. |
@@ -193,6 +195,51 @@ ib dns create a app 192.0.2.10 -c "Application server"
 ib dns edit a app 192.0.2.20
 ib dns create ptr 192.0.2.10 app.example.com
 ib dns delete a app
+```
+
+### Ensure DNS records
+
+`ib dns ensure TYPE NAME VALUE` is an idempotent reconciliation command for A,
+AAAA, CNAME, and PTR records. For PTR, `NAME` is the IP address and `VALUE` is
+the PTR target. A and AAAA ensures reconcile the corresponding PTR by default;
+use `--noptr` to manage only the forward record. CNAME and direct PTR ensures
+manage only the specified record.
+The command checks current state on the primary Infoblox server instead of
+using the local cache or a read replica.
+
+```bash
+ib dns ensure a app 192.0.2.10
+ib dns ensure aaaa app 2001:db8::10 --ttl 3600 --comment "Application host"
+ib dns ensure cname www app.example.com
+ib dns ensure ptr 192.0.2.10 app.example.com -t 5
+ib dns ensure a app 192.0.2.10 --noptr
+```
+
+`--ttl` and `--comment` apply only to the specified record; omitting either
+leaves that record's existing metadata unchanged. Pass `--comment ''` to clear
+its comment. Automatic PTR reconciliation for A/AAAA does not infer ownership
+from a PTR target: if preflight finds an unrelated PTR at the requested address,
+it refuses to replace it. A direct `ib dns ensure ptr IP TARGET` may replace the
+PTR record matched for that IP.
+When changing an A/AAAA address, `ensure` does not delete the old PTR: matching
+its target would not establish ownership. The result reports the old address
+so you can review that PTR separately.
+
+Use JSON when a script needs an exact change decision. The result reports
+`status` (`created`, `updated`, or `unchanged`), a boolean `changed`, and
+separate `forward` and `ptr` outcomes. Failures exit nonzero. Validation and
+preflight failures may emit no JSON; if a forward write succeeds before a PTR
+write fails, the JSON result reports `status: "partial"`. The two writes are
+not atomic, so serialize automation that manages the same records.
+
+Ansible can use the JSON change bit to report idempotence accurately:
+
+```yaml
+- name: Ensure application DNS address
+  ansible.builtin.command:
+    argv: [ib, dns, ensure, a, app, 192.0.2.10, -o, json]
+  register: dns_ensure
+  changed_when: dns_ensure.rc == 0 and (dns_ensure.stdout | from_json).changed
 ```
 
 ### Inspect networks and addresses
@@ -369,7 +416,7 @@ If a DNS write reports a non-JSON WAPI response, `ib` prints the WAPI object, HT
 | Module | Purpose | Start here |
 | --- | --- | --- |
 | `config` | Manage profiles, encrypted credentials, completion, and cache. | `ib config new --default` |
-| `dns` | Manage Infoblox DNS views, zones, records, searches, next-IP lookups, and context overrides. | `ib dns list` |
+| `dns` | Manage Infoblox DNS views, zones, records (including idempotent `ensure`), searches, next-IP lookups, and context overrides. | `ib dns list` |
 | `net` | Manage IPAM network views, IPv4 networks, containers and ranges, addresses, and next-IP lookups. | `ib net list` |
 | `dhcp` | Manage DHCP fixed-address reservations with list, show, create, edit, and delete workflows. | `ib dhcp reservation list` |
 | `vlan` | List, search, inspect, and select VLANs derived from IPAM VLAN metadata. | `ib vlan list` |

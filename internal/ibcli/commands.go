@@ -245,6 +245,7 @@ func (a *App) dnsCommand() *cobra.Command {
 	cmd.AddCommand(a.dnsZoneCommand())
 	cmd.AddCommand(a.dnsNextIPCommand())
 	cmd.AddCommand(a.dnsCreateCommand())
+	cmd.AddCommand(a.dnsEnsureCommand())
 	cmd.AddCommand(a.dnsEditCommand())
 	cmd.AddCommand(a.dnsListCommand())
 	cmd.AddCommand(a.dnsSearchCommand())
