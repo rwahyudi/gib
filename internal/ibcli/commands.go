@@ -545,6 +545,7 @@ func (a *App) netAddressCommand() *cobra.Command {
 
 func (a *App) dnsViewCommand() *cobra.Command {
 	cmd := &cobra.Command{Use: "view", Short: "Manage active DNS views"}
+	cmd.AddCommand(a.dnsViewDiffCommand())
 	cmd.AddCommand(&cobra.Command{
 		Use:   "list",
 		Short: "List DNS views",

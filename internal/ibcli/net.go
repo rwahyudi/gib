@@ -24,6 +24,7 @@ const (
 	networkViewReturnFields   = "name,comment"
 	ipv4AddressReturnFields   = "ip_address,network,network_view,status,types,names,mac_address,lease_state,usage,comment,extattrs"
 	defaultNetSortField       = "network"
+	dnsZoneCatalogCacheKind   = "dns_zone_catalog"
 	netCacheKindViews         = "network_views"
 	netCacheKindNetworks      = "networks"
 	netCacheKindContainers    = "network_containers"
@@ -708,6 +709,8 @@ func (a *App) runNetCacheRefresh(profileName string, kind string, networkView st
 		client.ForcePrimaryReads = true
 	}
 	switch kind {
+	case dnsZoneCatalogCacheKind:
+		err = a.refreshDNSZoneCatalogCache(profile, client)
 	case netCacheKindViews:
 		_, err = a.refreshNetworkViewCache(profile, client)
 	case netCacheKindNetworks:
@@ -730,6 +733,64 @@ func (a *App) runNetCacheRefresh(profileName string, kind string, networkView st
 		err = cliError("unsupported net cache refresh kind %q", kind)
 	}
 	return err
+}
+
+func (a *App) refreshDNSZoneCatalogCache(profile Profile, client *WapiClient) error {
+	views, err := queryViewNames(client)
+	if err != nil {
+		return err
+	}
+	var refreshedViews []string
+	var firstRefreshErr error
+	for _, view := range views {
+		viewProfile := profile
+		viewProfile.DNSView = view
+		entry, readErr := a.readCachedZones(viewProfile)
+		if readErr != nil {
+			if firstRefreshErr == nil {
+				firstRefreshErr = readErr
+			}
+			continue
+		}
+		if !entry.CacheFound || !a.cacheEntryFresh(entry, time.Now()) {
+			viewClient := *client
+			viewClient.View = view
+			zones, queryErr := queryZones(&viewClient, "")
+			if queryErr != nil {
+				if firstRefreshErr == nil {
+					firstRefreshErr = queryErr
+				}
+				continue
+			}
+			if writeErr := a.writeCachedZones(viewProfile, zones, time.Now()); writeErr != nil {
+				if firstRefreshErr == nil {
+					firstRefreshErr = writeErr
+				}
+				continue
+			}
+		}
+		refreshedViews = append(refreshedViews, view)
+	}
+	if len(refreshedViews) == 0 && firstRefreshErr != nil {
+		return firstRefreshErr
+	}
+	return a.writeBadgerCacheEntry(
+		cacheEntryKey(dnsZoneCatalogCacheKind, cacheProfileName(profile)),
+		badgerCacheEntry{
+			Kind:     dnsZoneCatalogCacheKind,
+			Profile:  cacheProfileName(profile),
+			CachedAt: time.Now().Unix(),
+			Rows:     dnsViewCatalogRows(refreshedViews),
+		},
+	)
+}
+
+func dnsViewCatalogRows(views []string) []map[string]any {
+	rows := make([]map[string]any, 0, len(views))
+	for _, view := range views {
+		rows = append(rows, map[string]any{"name": view})
+	}
+	return rows
 }
 
 func filterNetworks(networks []map[string]any, search string) []map[string]any {

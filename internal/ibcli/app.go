@@ -294,6 +294,9 @@ Common usage:
 			return cliError("--zone/-z cannot be used with ib dns zone list; use --view to choose a DNS view")
 		}
 		if commandDisablesViewOverride(cmd) && commandFlagChanged(cmd, "view") {
+			if cmd.CommandPath() == "ib dns view diff" {
+				return cliError("--view/-v cannot be used with %s; specify VIEW1 and VIEW2 as arguments", cmd.CommandPath())
+			}
 			return cliError("--view/-v cannot be used with %s; use --network-view to choose an IPAM network view", cmd.CommandPath())
 		}
 		return nil

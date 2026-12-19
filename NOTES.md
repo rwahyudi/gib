@@ -116,6 +116,8 @@ For non-interactive stderr, `-o json`, or `-o csv`, the progress view is disable
 
 Only `ib dns list` infers a `/24` from a bare positional IPv4 address. It uses the same canonical reverse scope and cache key as an explicit `/24` and prints the inference notice to stderr.
 
+`ib dns view diff ZONE VIEW1 VIEW2` compares one exact zone using independent view-scoped record caches. It warns on stderr if either side uses stale cached records. Use `--refresh` for live reads of both sides or `--details` to include available TTLs and comments.
+
 For record sorting, a blank `--sort` uses `name`, and a leading minus sorts descending, for example `--sort=-name` or `-s -ttl`. Sorting by `name` or `value` uses numeric IP ordering when the selected field contains an IP address, so `192.0.2.2` sorts before `192.0.2.10`. IP values sort before non-IP values in both ascending and descending order. When `--sort` is omitted, plain `ib dns list` keeps the historical default order for forward zones and uses numeric IP ordering for reverse-zone records that display IP names.
 
 For record columns, the default output remains `type,name,value,zone,ttl,comment`. `--columns name,value` filters and orders output fields for table, JSON, and CSV. DNS table output uses presentation-only NS type labels (`NS-AUTH` and `NS-DELEGATION`); JSON, CSV, filters, completions, and sorting continue to use the underlying `ns` type. Duplicate or unknown column names are rejected.

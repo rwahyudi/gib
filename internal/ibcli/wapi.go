@@ -375,12 +375,29 @@ func pagedQueryWithPageSizeComplete(client *WapiClient, objectType string, param
 		switch typed := response.(type) {
 		case []any:
 			rows := mapSliceFromAny(typed)
+			if len(rows) != len(typed) {
+				return results, false, nil
+			}
 			if len(rows) == pageSize {
 				return nil, false, cliError("WAPI returned an ambiguous plain list of exactly %d rows; the result may be incomplete", pageSize)
 			}
 			return append(results, rows...), true, nil
 		case map[string]any:
-			results = append(results, mapSliceFromAny(typed["result"])...)
+			raw, exists := typed["result"]
+			if !exists {
+				return results, false, nil
+			}
+			if raw != nil {
+				page, ok := raw.([]any)
+				if !ok {
+					return results, false, nil
+				}
+				rows := mapSliceFromAny(page)
+				if len(rows) != len(page) {
+					return results, false, nil
+				}
+				results = append(results, rows...)
+			}
 			pageID = strings.TrimSpace(fmt.Sprint(typed["next_page_id"]))
 			if pageID == "" || pageID == "<nil>" {
 				return results, true, nil

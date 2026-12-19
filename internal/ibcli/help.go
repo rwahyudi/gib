@@ -42,7 +42,7 @@ func (a *App) installHelp(root *cobra.Command) {
 func (a *App) renderHelp(cmd *cobra.Command) string {
 	var blocks []string
 	blocks = append(blocks, a.helpHeader(cmd))
-	if isDNSCommand(cmd) {
+	if isDNSCommand(cmd) && cmd.CommandPath() != "ib dns view diff" {
 		blocks = append(blocks, a.helpContext())
 	}
 	blocks = append(blocks, a.usageBlock(cmd))
@@ -136,6 +136,16 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 		return sectionWithRows("Context Overrides", [][]string{
 			{"zone", "--zone/-z overrides ib dns zone use, IB_ZONE, and configured default for one command"},
 			{"view", "--view/-v overrides ib dns view use, IB_VIEW, and configured view for one command"},
+		})
+	case "ib dns view diff":
+		return sectionWithRows("View Diff Usage", [][]string{
+			{"scope", "compare one exact zone in VIEW1 and VIEW2; child zones are not included"},
+			{"direction", "only_view1 and only_view2 refer to the first and second view arguments"},
+			{"context", "does not change the active view or zone"},
+			{"cache", "reuse cached records when available; --refresh fetches both sides live"},
+			{"details", "--details also compares available TTLs and comments"},
+			{"completion", "Tab suggests cached zones shared by two or more views, then views for that zone"},
+			{"formats", "-o table, -o json, or -o csv"},
 		})
 	case "ib config new":
 		return sectionWithRows("Create Profile", [][]string{

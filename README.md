@@ -153,6 +153,36 @@ to stderr. Specify a CIDR to use a different prefix.
 Search terms can match different fields on the same record: `web` might match
 the name while `prd` matches the comment. Quote terms that contain spaces.
 
+### Compare a DNS zone across views
+
+```bash
+# Reuse cached records when available
+ib dns view diff example.com internal external
+
+# Fetch both views live
+ib dns view diff example.com internal external --refresh
+
+# Include available TTLs and comments, and export for a script
+ib dns view diff example.com internal external --details -o json
+```
+
+The diff reports records unique to either view and record values that differ.
+The order of values does not matter. `--details` compares explicit TTLs and
+comments returned by Infoblox; it does not calculate inherited TTLs. For example:
+
+| Status | Record | Internal | External |
+| --- | --- | --- | --- |
+| Only in internal | `admin.example.com` A | `192.0.2.10` | — |
+| Only in external | `public.example.com` A | — | `198.51.100.20` |
+| Changed | `www.example.com` A | `192.0.2.30` | `198.51.100.30` |
+
+Tab suggests only zones known to exist in at least two views. If `example.com`
+exists in `internal`, `test`, and `external`, selecting `internal` first leaves
+`test` and `external` for the second view. On a cold cache, type the arguments
+directly or try Tab again after background prefetch has populated the cache.
+The command compares one exact zone and does not change your active view. A missing
+or unreadable side is reported as an error, not an empty zone.
+
 ### Create, edit, and delete DNS records
 
 These commands change records in your current DNS context. Delete prompts for

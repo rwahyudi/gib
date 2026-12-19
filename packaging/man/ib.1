@@ -76,6 +76,12 @@ DNS zone list supports `--type`, `--exclude`, `--sort`, and `--columns`; zone
 create accepts `--comment`, `--format`, and `--ns-group`, and zone delete accepts
 `--yes`.
 .PP
+.B ib dns view diff ZONE VIEW1 VIEW2
+compares records for the same zone across two views. The result shows records
+unique to either view and records with differing values. Use `--refresh` to
+bypass cached records and `--details` to also compare available TTLs and comments.
+Shell completion suggests shared zones and then the views containing that zone.
+.PP
 IPAM list and search support `--network-view`, `--refresh`, and `--sort`.
 All `ib net` output commands accept `-C`, `--columns`, or `--column` to select
 comma-separated fields. Shell completion suggests fields for the current

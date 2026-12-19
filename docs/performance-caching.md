@@ -82,6 +82,11 @@ Range-name completion filters those rows to the exact positional subnet and
 `--network-view`, if supplied. `next-ip --range` resolves the range live and
 asks the primary Grid Master for available IPs; no available IPs are cached.
 
+`ib dns view diff` reads records through the existing per-view caches and
+notifies on stderr when either side uses stale rows. `--refresh` fetches both
+views live. Completion uses cached zone membership only; background prefetch
+can populate missing view lists without a foreground Infoblox request.
+
 ## Read, Write, And Worker Flow
 
 ![Nord read/write and worker cache flow](assets/cache-workers.svg)

@@ -2144,9 +2144,12 @@ func allRecordRowsForZone(client *WapiClient, zoneName string, enrich bool) ([]m
 	// /allrecords is the fast path for large zones because it returns mixed
 	// record types in one paged query. Detail enrichment is optional because it
 	// requires per-record GETs and can be much slower.
-	rows, err := pagedQuery(client, allRecordsObject, allRecordsQueryParams(client, zoneName))
+	rows, complete, err := pagedQueryWithPageSizeComplete(client, allRecordsObject, allRecordsQueryParams(client, zoneName), wapiPageSize)
 	if err != nil {
 		return nil, err
+	}
+	if !complete {
+		return nil, cliError("Infoblox returned an incomplete record listing for %s", zoneName)
 	}
 	if enrich {
 		enrichAllRecordRows(client, rows)

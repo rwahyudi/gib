@@ -351,6 +351,50 @@ func (a *App) readCachedZones(profile Profile) (cachedPayload, error) {
 	return payload, nil
 }
 
+// readCachedZoneViews returns the zone cache entries already stored for this
+// exact profile. Reading keys by prefix keeps view discovery cache-only and
+// prevents completion from crossing profile/server cache namespaces.
+func (a *App) readCachedZoneViews(profile Profile) (map[string]cachedPayload, error) {
+	profileName := cacheProfileName(profile)
+	prefix := cacheEntryKey("zones", profileName)
+	prefix = append(prefix, '\x1f')
+	db, err := a.openCacheDB()
+	if err != nil {
+		return nil, err
+	}
+	entries := make(map[string]cachedPayload)
+	err = db.View(func(txn *badger.Txn) error {
+		opts := badger.DefaultIteratorOptions
+		opts.Prefix = prefix
+		opts.PrefetchValues = false
+		it := txn.NewIterator(opts)
+		defer it.Close()
+		for it.Seek(prefix); it.ValidForPrefix(prefix); it.Next() {
+			item := it.Item()
+			key := string(item.Key())
+			view := strings.TrimPrefix(key, string(prefix))
+			if view == "" {
+				continue
+			}
+			var entry badgerCacheEntry
+			if err := item.Value(func(raw []byte) error {
+				return json.Unmarshal(raw, &entry)
+			}); err != nil {
+				return err
+			}
+			if entry.Kind != "zones" || entry.Profile != profileName || strings.TrimSpace(entry.View) != view {
+				continue
+			}
+			entries[view] = cachedPayloadFromBadger(entry)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return entries, nil
+}
+
 func (a *App) writeCachedZones(profile Profile, rows []map[string]any, now time.Time) error {
 	started := time.Now()
 	profileName, view := cacheScope(profile)
@@ -878,6 +922,7 @@ func (a *App) clearCache() error {
 		}
 		for _, prefix := range []string{
 			"zones",
+			dnsZoneCatalogCacheKind,
 			"records",
 			"record_refresh_locks",
 			"network_views",
@@ -924,6 +969,7 @@ func (a *App) clearProfileCache(profileName string) error {
 	}
 	for _, prefix := range []string{
 		"zones",
+		dnsZoneCatalogCacheKind,
 		"records",
 		"record_refresh_locks",
 		"network_views",
