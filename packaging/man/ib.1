@@ -290,11 +290,11 @@ Show VLAN 123 and the networks assigned to it.
 Search VLANs by id, name, network view, network, or comment.
 .TP
 .B ib grid status
-Show overall Grid health, followed by service status rows under each member
-hostname. JSON and CSV return only the Grid-wide summary.
+Show Grid identity and overall service health.
 .TP
 .B ib grid members [HOSTNAME]
 Show member inventory and available node, HA, and service health details.
+Table output groups service rows under each member hostname.
 .TP
 .B ib grid restart-status
 Read the existing per-member DNS, DHCP, and reporting restart status without

@@ -9,21 +9,8 @@ import (
 
 const gridStatusNotReported = "Not reported"
 
-func (a *App) emitGridStatusTable(gridRows, memberRows []map[string]any) error {
+func (a *App) emitGridMembersTable(memberRows []map[string]any) error {
 	var out strings.Builder
-	for _, grid := range gridRows {
-		name := gridStatusText(grid["name"], gridStatusNotReported)
-		status := gridStatusText(grid["service_status"], gridStatusNotReported)
-		fmt.Fprintf(&out, "%s %s | Status: %s", tableHeaderStyle.Render("Grid:"), name, gridStatusStyle(status).Render(status))
-		if zone := gridStatusText(grid["time_zone"], ""); zone != "" {
-			fmt.Fprintf(&out, " | Time zone: %s", zone)
-		}
-		out.WriteByte('\n')
-	}
-	if out.Len() > 0 {
-		out.WriteByte('\n')
-	}
-
 	if len(memberRows) == 0 {
 		out.WriteString("No Grid members reported.\n")
 	}

@@ -13,40 +13,12 @@ import (
 // not initiate a restart or poll for changes.
 func (a *App) addGridHealthCommands(root *cobra.Command) {
 	root.AddCommand(
-		a.gridHealthStatusCommand(),
+		a.gridHealthListCommand("status", "Show the current Grid status snapshot", "grid", []string{"name", "service_status", "time_zone"}),
 		a.gridHealthMembersCommand(),
 		a.gridHealthListCommand("restart-status", "Show per-service restart status by member", "restartservicestatus", []string{"member", "dns_status", "dhcp_status", "reporting_status", "snapshot"}),
 		a.gridHealthListCommand("restart-requests", "Show objects changed by service restart requests", "grid:servicerestart:request:changedobject", []string{"action", "changed_properties", "changed_time", "object_name", "object_type", "user_name", "snapshot"}),
 		a.gridHealthListCommand("restart-progress", "Show the current service restart progress snapshot (not refreshed or polled)", "grid:servicerestart:status", []string{"parent", "grouped", "pending", "needed_restart", "pending_restart", "processing", "restarting", "finished", "success", "no_restart", "failures", "timeouts", "snapshot"}),
 	)
-}
-
-func (a *App) gridHealthStatusCommand() *cobra.Command {
-	columns := []string{"name", "service_status", "time_zone"}
-	return &cobra.Command{
-		Use:   "status",
-		Short: "Show Grid health and services by member",
-		Long:  "Show overall Grid health and per-member service status in tables. JSON and CSV show the Grid-wide summary only.",
-		Args:  cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, _ []string) error {
-			client, err := a.gridClient(cmd.Context())
-			if err != nil {
-				return err
-			}
-			rows, err := gridQuery(client, "grid", url.Values{"_return_fields": {strings.Join(columns, ",")}})
-			if err != nil {
-				return err
-			}
-			if a.Output != "" && a.Output != tableOutput {
-				return a.emitGridRows(columns, gridHealthRows(rows, columns), gridHealthJSONRows(rows, columns))
-			}
-			members, err := gridQuery(client, "member", url.Values{"_return_fields": {"host_name,service_status"}})
-			if err != nil {
-				return err
-			}
-			return a.emitGridStatusTable(rows, members)
-		},
-	}
 }
 
 func (a *App) gridHealthListCommand(name, short, object string, columns []string) *cobra.Command {
@@ -98,6 +70,9 @@ func (a *App) gridHealthMembersCommand() *cobra.Command {
 			rows, err := gridQuery(client, object, params)
 			if err != nil {
 				return err
+			}
+			if a.Output == "" || a.Output == tableOutput {
+				return a.emitGridMembersTable(rows)
 			}
 			displayRows, jsonRows := gridHealthMemberRows(rows)
 			return a.emitGridRows(displayColumns, displayRows, jsonRows)

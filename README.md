@@ -340,12 +340,7 @@ ib grid licenses members
 ib grid licenses grid-wide
 ```
 
-Grid commands only read WAPI data. `ib grid status` shows overall Grid
-health, then lists services and their statuses under each member's hostname.
-For `status`, JSON and CSV still return only the Grid-wide summary; use
-`ib grid members -o json` for structured per-member service status.
-
-`restart-status` shows the appliance's
+Grid commands only read WAPI data. `restart-status` shows the appliance's
 last reported restart-needed state without requesting a fresh poll.
 `NO_REQUEST` is not the same as `NO`. Changed objects and restart progress
 are separate views; a listed change by itself does not prove a service needs

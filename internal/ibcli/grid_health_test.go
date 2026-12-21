@@ -52,44 +52,42 @@ func TestGridHealthCommandNamesAndSnapshotHelp(t *testing.T) {
 	}
 }
 
-func TestGridHealthStatusTableGroupsServiceRowsByHostname(t *testing.T) {
+func TestGridMembersTableGroupsServicesByHostname(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			t.Errorf("request method = %s, want GET", r.Method)
 		}
-		switch trimWAPIPath(r.URL.Path) {
-		case "grid":
-			_, _ = w.Write([]byte(`[{"name":"grid-a","service_status":"WARNING","time_zone":"UTC"}]`))
-		case "member":
-			if got := r.URL.Query().Get("_return_fields"); got != "host_name,service_status" {
-				t.Errorf("member return fields = %q", got)
-			}
-			_, _ = w.Write([]byte(`[
-				{"host_name":"member-a.example.test","service_status":[{"service":"DNS","status":"WORKING"},{"service":"DHCP","status":"UNKNOWN"}]},
-				{"host_name":"member-b.example.test","service_status":[{"service":"DNS","status":"OFFLINE"},{"service":"NTP"}]},
-				{"host_name":"member-c.example.test","service_status":[]}
-			]`))
-		default:
+		if trimWAPIPath(r.URL.Path) != "member" {
 			t.Errorf("unexpected request path: %s", r.URL.Path)
 			http.NotFound(w, r)
+			return
 		}
+		if got := r.URL.Query().Get("_return_fields"); got != "host_name,platform,service_status,node_info" {
+			t.Errorf("member return fields = %q", got)
+		}
+		_, _ = w.Write([]byte(`[
+			{"host_name":"member-a.example.test","platform":"NIOS","service_status":[{"service":"DNS","status":"WORKING"},{"service":"DHCP","status":"UNKNOWN"}],"node_info":[{"ha_status":"ACTIVE","service_status":[{"service":"DNS","status":"WORKING"}]}]},
+			{"host_name":"member-b.example.test","platform":"NIOS","service_status":[{"service":"DNS","status":"OFFLINE"},{"service":"NTP"}],"node_info":[]},
+			{"host_name":"member-c.example.test","platform":"NIOS","service_status":[],"node_info":[]}
+		]`))
 	}))
 	defer server.Close()
 
 	app := dnsCommandTestApp(t, server.URL, "")
 	app.Output = tableOutput
-	cmd := app.gridHealthStatusCommand()
+	cmd := app.gridHealthMembersCommand()
 	cmd.SetArgs(nil)
 	if err := cmd.Execute(); err != nil {
 		t.Fatal(err)
 	}
 	output := app.Stdout.(*bytes.Buffer).String()
-	summary, rest, foundA := strings.Cut(output, "member-a.example.test")
+	prefixA, rest, foundA := strings.Cut(output, "member-a.example.test")
 	memberA, rest, foundB := strings.Cut(rest, "member-b.example.test")
 	memberB, memberC, foundC := strings.Cut(rest, "member-c.example.test")
-	if !foundA || !foundB || !foundC || !strings.Contains(summary, "grid-a") || !strings.Contains(summary, "WARNING") ||
-		!strings.Contains(memberC, "No services reported.") || strings.Count(output, "Current Context:") != 1 {
-		t.Fatalf("unexpected status sections:\n%s", output)
+	memberA = prefixA + memberA
+	if !foundA || !foundB || !foundC || !strings.Contains(memberC, "No services reported.") ||
+		strings.Count(output, "Current Context:") != 1 {
+		t.Fatalf("unexpected member sections:\n%s", output)
 	}
 	for _, tt := range []struct{ section, service, status string }{
 		{memberA, "DNS", "WORKING"},
@@ -107,29 +105,6 @@ func TestGridHealthStatusTableGroupsServiceRowsByHostname(t *testing.T) {
 		if !found {
 			t.Errorf("no row for %s / %s in:\n%s", tt.service, tt.status, tt.section)
 		}
-	}
-}
-
-func TestGridHealthStatusCSVKeepsGridSummary(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodGet || trimWAPIPath(r.URL.Path) != "grid" {
-			t.Errorf("unexpected request: %s %s", r.Method, r.URL)
-			http.NotFound(w, r)
-			return
-		}
-		_, _ = w.Write([]byte(`[{"name":"grid-a","service_status":"WORKING","time_zone":"UTC"}]`))
-	}))
-	defer server.Close()
-
-	app := dnsCommandTestApp(t, server.URL, "")
-	app.Output = csvOutput
-	cmd := app.gridHealthStatusCommand()
-	cmd.SetArgs(nil)
-	if err := cmd.Execute(); err != nil {
-		t.Fatal(err)
-	}
-	if got, want := app.Stdout.(*bytes.Buffer).String(), "name,service_status,time_zone\ngrid-a,WORKING,UTC\n"; got != want {
-		t.Fatalf("CSV = %q, want %q", got, want)
 	}
 }
 
