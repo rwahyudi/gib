@@ -340,7 +340,12 @@ ib grid licenses members
 ib grid licenses grid-wide
 ```
 
-Grid commands only read WAPI data. `restart-status` shows the appliance's
+Grid commands only read WAPI data. `ib grid status` shows overall Grid
+health, then lists services and their statuses under each member's hostname.
+For `status`, JSON and CSV still return only the Grid-wide summary; use
+`ib grid members -o json` for structured per-member service status.
+
+`restart-status` shows the appliance's
 last reported restart-needed state without requesting a fresh poll.
 `NO_REQUEST` is not the same as `NO`. Changed objects and restart progress
 are separate views; a listed change by itself does not prove a service needs
@@ -352,8 +357,8 @@ status type. Member licenses are identified by hardware ID, as returned by WAPI.
 
 Tables use green for healthy or successful states, yellow for warnings or
 pending work, and red for failures or expired licenses. Status labels are
-always shown, even without color. A dash marks missing table data; use
-`-o json` for structured details or `-o csv` for the flat table columns.
+always shown, even without color. Missing values are shown as a dash or
+`Not reported`.
 Available data depends on the profile's WAPI version and permissions.
 
 ### Export results

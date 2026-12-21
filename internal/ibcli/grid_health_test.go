@@ -52,6 +52,87 @@ func TestGridHealthCommandNamesAndSnapshotHelp(t *testing.T) {
 	}
 }
 
+func TestGridHealthStatusTableGroupsServiceRowsByHostname(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			t.Errorf("request method = %s, want GET", r.Method)
+		}
+		switch trimWAPIPath(r.URL.Path) {
+		case "grid":
+			_, _ = w.Write([]byte(`[{"name":"grid-a","service_status":"WARNING","time_zone":"UTC"}]`))
+		case "member":
+			if got := r.URL.Query().Get("_return_fields"); got != "host_name,service_status" {
+				t.Errorf("member return fields = %q", got)
+			}
+			_, _ = w.Write([]byte(`[
+				{"host_name":"member-a.example.test","service_status":[{"service":"DNS","status":"WORKING"},{"service":"DHCP","status":"UNKNOWN"}]},
+				{"host_name":"member-b.example.test","service_status":[{"service":"DNS","status":"OFFLINE"},{"service":"NTP"}]},
+				{"host_name":"member-c.example.test","service_status":[]}
+			]`))
+		default:
+			t.Errorf("unexpected request path: %s", r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	app := dnsCommandTestApp(t, server.URL, "")
+	app.Output = tableOutput
+	cmd := app.gridHealthStatusCommand()
+	cmd.SetArgs(nil)
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	output := app.Stdout.(*bytes.Buffer).String()
+	summary, rest, foundA := strings.Cut(output, "member-a.example.test")
+	memberA, rest, foundB := strings.Cut(rest, "member-b.example.test")
+	memberB, memberC, foundC := strings.Cut(rest, "member-c.example.test")
+	if !foundA || !foundB || !foundC || !strings.Contains(summary, "grid-a") || !strings.Contains(summary, "WARNING") ||
+		!strings.Contains(memberC, "No services reported.") || strings.Count(output, "Current Context:") != 1 {
+		t.Fatalf("unexpected status sections:\n%s", output)
+	}
+	for _, tt := range []struct{ section, service, status string }{
+		{memberA, "DNS", "WORKING"},
+		{memberA, "DHCP", "UNKNOWN"},
+		{memberB, "DNS", "OFFLINE"},
+		{memberB, "NTP", "Not reported"},
+	} {
+		found := false
+		for _, line := range strings.Split(tt.section, "\n") {
+			if strings.Contains(line, tt.service) && strings.Contains(line, tt.status) {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("no row for %s / %s in:\n%s", tt.service, tt.status, tt.section)
+		}
+	}
+}
+
+func TestGridHealthStatusCSVKeepsGridSummary(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet || trimWAPIPath(r.URL.Path) != "grid" {
+			t.Errorf("unexpected request: %s %s", r.Method, r.URL)
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte(`[{"name":"grid-a","service_status":"WORKING","time_zone":"UTC"}]`))
+	}))
+	defer server.Close()
+
+	app := dnsCommandTestApp(t, server.URL, "")
+	app.Output = csvOutput
+	cmd := app.gridHealthStatusCommand()
+	cmd.SetArgs(nil)
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := app.Stdout.(*bytes.Buffer).String(), "name,service_status,time_zone\ngrid-a,WORKING,UTC\n"; got != want {
+		t.Fatalf("CSV = %q, want %q", got, want)
+	}
+}
+
 func TestGridHealthCommandsUseDocumentedReadOnlyWAPIFields(t *testing.T) {
 	tests := []struct {
 		name, object, args, fields, fixture string
