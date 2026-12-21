@@ -214,7 +214,7 @@ func (a *App) RootCommand() *cobra.Command {
 	showVersion := false
 	root := &cobra.Command{
 		Use:               "ib",
-		Short:             "Infoblox DNS and IPAM command line client",
+		Short:             "Infoblox DNS, IPAM, and Grid command line client",
 		Args:              cobra.NoArgs,
 		SilenceUsage:      true,
 		SilenceErrors:     true,
@@ -228,7 +228,7 @@ func (a *App) RootCommand() *cobra.Command {
 			a.PrintContext()
 			return nil
 		},
-		Long: strings.TrimSpace(`Infoblox DNS and IPAM command line client.
+		Long: strings.TrimSpace(`Infoblox DNS, IPAM, and Grid command line client.
 
 Run "ib config new [PROFILE]" first to save an Infoblox profile with server,
 credentials, DNS view, and default zone.
@@ -307,6 +307,7 @@ Common usage:
 	root.AddCommand(a.netCommand())
 	root.AddCommand(a.dhcpCommand())
 	root.AddCommand(a.vlanCommand())
+	root.AddCommand(a.gridCommand())
 	a.installHelp(root)
 	return root
 }

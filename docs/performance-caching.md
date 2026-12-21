@@ -16,6 +16,7 @@ worker pool.
 | IPAM/DHCP refresh | IPAM and DHCP reservation cache refreshes skip serial checks and re-download the target WAPI data. Unqualified network list/search merges unscoped network/container rows with per-view rows so all visible IPAM objects are represented. DHCP reservation rows are keyed by requested network view, including an unscoped list; an ambiguous plain response exactly at the 20,000-row page limit fails as incomplete and is never displayed or cached. |
 | Read endpoint | GET requests use `read_server` when configured, with `read_server_verify_ssl` and an optional `read_tls_fingerprint` pin controlling that endpoint's TLS trust; high-parallel DNS search can spread a configured share back to primary. |
 | Write endpoint | POST, PUT, and DELETE always use the primary Grid Master. |
+| Grid operations | Grid commands query WAPI directly without the local cache. Restart status is still a NIOS snapshot: `ib` does not request a fresh Grid poll. |
 | Workers | Global and recursive search load multiple zones in parallel, limited by `dns_search_worker_limit`; the active/root zone is submitted first, then remaining zones descend by cached record count. |
 | Connections | The WAPI HTTP client keeps an idle connection pool sized from `dns_search_worker_limit` for better TLS reuse. |
 

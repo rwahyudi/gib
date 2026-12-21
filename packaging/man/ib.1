@@ -288,6 +288,32 @@ Show VLAN 123 and the networks assigned to it.
 .TP
 .B ib vlan search Users
 Search VLANs by id, name, network view, network, or comment.
+.TP
+.B ib grid status
+Show Grid identity and overall service health.
+.TP
+.B ib grid members [HOSTNAME]
+Show member inventory and available node, HA, and service health details.
+.TP
+.B ib grid restart-status
+Read the existing per-member DNS, DHCP, and reporting restart status without
+triggering a new poll. NO_REQUEST does not mean no restart is needed.
+.TP
+.B ib grid restart-requests
+Show configuration changes reported by the restart workflow.
+.TP
+.B ib grid restart-progress
+Show restart workflow counts, outcomes, and failures.
+.TP
+.B ib grid upgrades [status|groups|schedules|distributions]
+Inspect software versions, upgrade and distribution state, groups, and schedules.
+The default is status. Use \fBstatus --type\fR to select GRID, GROUP, VNODE,
+or PNODE.
+.TP
+.B ib grid licenses [pools|members|grid-wide]
+Inspect license usage and expiration. The default is pools. Grid tables
+color-code status; JSON and CSV output are plain. Grid commands do not change
+appliance state.
 .SH FILES
 .TP
 .I ~/.ib/config

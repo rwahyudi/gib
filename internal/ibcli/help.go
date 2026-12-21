@@ -108,6 +108,7 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 			"ib config new --default  ->  ib dns zone use example.com  ->  ib dns list",
 			"ib net list  ->  ib net next-ip 192.0.2.0/24 -n 3",
 			"ib vlan list  ->  ib vlan show 123",
+			"ib grid status  ->  ib grid members",
 			`ib dns create host app 192.0.2.10 -c "Application host"`,
 			"ib dns ensure a app 192.0.2.10",
 		})
@@ -140,6 +141,21 @@ func (a *App) commandDetails(cmd *cobra.Command) string {
 		return sectionWithRows("Context Overrides", [][]string{
 			{"zone", "--zone/-z overrides ib dns zone use, IB_ZONE, and configured default for one command"},
 			{"view", "--view/-v overrides ib dns view use, IB_VIEW, and configured view for one command"},
+		})
+	case "ib grid":
+		return sectionWithRows("Grid reads", [][]string{
+			{"scope", "Uses the configured Infoblox profile; no DNS view or zone is needed"},
+			{"output", "Tables color-code status; use -o json for structured details or -o csv for table columns"},
+			{"safety", "Does not start restarts, status polls, or upgrades"},
+		})
+	case "ib grid restart-status":
+		return sectionWithLines("Status interpretation", []string{
+			"Reads the existing NIOS snapshot without requesting a fresh member poll.",
+			"NO_REQUEST is not the same as NO (no restart needed).",
+		})
+	case "ib grid restart-requests":
+		return sectionWithLines("Changed objects", []string{
+			"A listed change alone does not establish that another service restart is needed.",
 		})
 	case "ib dns view diff":
 		return sectionWithRows("View Diff Usage", [][]string{
