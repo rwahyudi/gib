@@ -8,6 +8,7 @@
     "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/anybody": "^6.0.1",
     "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource-variable/bodoni-moda": "^6.0.0",

@@ -5,9 +5,28 @@ interface Props {
   title: string;
   description: string;
   bodyClass?: string;
+  indexable?: boolean;
+  socialImage?: string;
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description, bodyClass = "" } = Astro.props;
+const {
+  title,
+  description,
+  bodyClass = "",
+  indexable = false,
+  socialImage,
+  structuredData,
+} = Astro.props;
+const canonicalURL = indexable && Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : undefined;
+const socialImageURL = indexable && socialImage
+  ? new URL(socialImage, Astro.url)
+  : undefined;
+const pageSchema = structuredData && canonicalURL
+  ? { ...structuredData, url: canonicalURL.href }
+  : undefined;
 ---
 
 <!doctype html>
@@ -15,9 +34,30 @@ const { title, description, bodyClass = "" } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={indexable ? "index, follow" : "noindex, nofollow"} />
     <meta name="description" content={description} />
     <title>{title}</title>
+    {indexable && (
+      <>
+        {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        {canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
+        {socialImageURL && <meta property="og:image" content={socialImageURL.href} />}
+        <meta name="twitter:card" content={socialImageURL ? "summary_large_image" : "summary"} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        {socialImageURL && <meta name="twitter:image" content={socialImageURL.href} />}
+        {pageSchema && (
+          <script
+            type="application/ld+json"
+            set:html={JSON.stringify(pageSchema).replace(/</g, "\\u003c")}
+          />
+        )}
+      </>
+    )}
   </head>
   <body class={bodyClass}>
     <slot />

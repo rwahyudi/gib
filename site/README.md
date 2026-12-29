@@ -1,9 +1,9 @@
-# `ib` design gallery
+# `ib` homepage and design gallery
 
-This Astro project is an exploratory gallery of 24 visual directions for the
-`gib` project and its `ib` Infoblox DNS/IPAM CLI. Every page uses the same
-README-backed product facts and the same CLI demonstration; only the visual
-system and page composition change.
+This Astro project serves the selected Quickstart as the primary `ib` homepage
+at `/` and keeps the 24 exploratory visual directions in a separate gallery.
+The homepage is indexable; gallery pages remain `noindex`. Pages use the same
+README-backed product facts and CLI demonstration.
 
 ## Run locally
 
@@ -12,8 +12,9 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:4321/designs/` to compare the concepts. Each design has
-its own route under `/designs/<slug>/`.
+Open `http://127.0.0.1:4321/` for the homepage or
+`http://127.0.0.1:4321/designs/` to compare the concepts. Each design has its
+own route under `/designs/<slug>/`.
 
 ## Build
 
@@ -22,9 +23,8 @@ npm run build
 npm run preview
 ```
 
-The static output is written to `dist/`. Pages are marked `noindex` because
-these are design options, not the selected production page yet. Choose one
-design before removing that flag and connecting the custom domain.
+The static output is written to `dist/`. The sitemap includes only the
+homepage; the gallery and its concept pages are marked `noindex`.
 
 ## Content source
 

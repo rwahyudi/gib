@@ -2,7 +2,7 @@ export const PRODUCT = {
   project: "gib",
   command: "ib",
   description:
-    "A shell-first CLI for Infoblox DNS and IPAM work, built for operators and automation teams.",
+    "gib installs ib, a shell-first Go CLI for Infoblox DNS, IPAM, and DHCP workflows.",
   repository: "https://github.com/rwahyudi/gib",
   releases: "https://github.com/rwahyudi/gib/releases/latest",
   readme: "https://github.com/rwahyudi/gib#readme",
@@ -30,7 +30,7 @@ export const PRODUCT = {
       command: "ib dns zone use example.com",
     },
     {
-      label: "Read records",
+      label: "List DNS records",
       command: "ib dns list",
     },
   ],

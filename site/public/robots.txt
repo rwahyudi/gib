@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ib.rwahyudi.com/sitemap-index.xml

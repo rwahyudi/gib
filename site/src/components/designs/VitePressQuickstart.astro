@@ -3,11 +3,42 @@ import ConceptLayout from "../../layouts/ConceptLayout.astro";
 import Demo from "../Demo.astro";
 import { PRODUCT } from "../../data/product";
 
+interface Props {
+  indexable?: boolean;
+}
+
+const { indexable = false } = Astro.props;
 const features = PRODUCT.capabilities.slice(0, 3);
 const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
+const title = indexable
+  ? "ib — Infoblox DNS, IPAM, and DHCP CLI | gib"
+  : "VitePress Quickstart · ib";
+const description = indexable
+  ? "gib installs ib, a Go CLI for Infoblox DNS, IPAM, and DHCP. Manage DNS records, inspect IPv4 networks, manage DHCP reservations, read live leases, and use JSON or CSV output."
+  : PRODUCT.description;
+const structuredData = indexable
+  ? {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: PRODUCT.command,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: ["Linux", "macOS", "Windows"],
+      description,
+      downloadUrl: PRODUCT.releases,
+      sameAs: PRODUCT.repository,
+      featureList: PRODUCT.capabilities.map((feature) => feature.title),
+    }
+  : undefined;
 ---
 
-<ConceptLayout title="VitePress Quickstart · ib" description={PRODUCT.description} bodyClass="vitepress-quickstart">
+<ConceptLayout
+  title={title}
+  description={description}
+  indexable={indexable}
+  socialImage={PRODUCT.demo.poster}
+  structuredData={structuredData}
+  bodyClass="vitepress-quickstart"
+>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="nav-inner">
@@ -25,10 +56,14 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
       <div class="hero-copy">
         <p class="notice"><span aria-hidden="true"></span> INFOBLOX COMMAND-LINE GUIDE</p>
         <h1 id="hero-title"><span>ib</span><br />Infoblox from<br class="hero-break" /> your shell.</h1>
-        <p class="tagline">{PRODUCT.description}</p>
+        <p class="tagline">gib installs <strong>ib</strong>, a Go command-line tool for Infoblox DNS, IPAM, and DHCP.</p>
+        <p class="hero-details">
+          List and manage DNS records, inspect IPv4 networks, manage DHCP reservations and read live leases,
+          then use JSON or CSV output in scripts.
+        </p>
         <div class="actions">
-          <a class="button primary" href="#getting-started">Get started <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#demo">Watch the demo</a>
+          <a class="button primary" href="#getting-started">Install and run a first lookup <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#demo">View terminal demo</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -52,6 +87,7 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
         </a>
       ))}
     </section>
+    <p class="feature-more"><a href="#capabilities">See all command examples <span aria-hidden="true">→</span></a></p>
 
     <section id="getting-started" class="guide" aria-labelledby="guide-title">
       <div>
@@ -59,7 +95,14 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
         <h2 id="guide-title">From install to first lookup.</h2>
         <h3>Install on {PRODUCT.install.label}</h3>
         <pre><code>{PRODUCT.install.command}</code></pre>
-        <p class="subtle">{PRODUCT.install.note} <a href={PRODUCT.readme}>Open README <span aria-hidden="true">↗</span></a></p>
+        <p class="subtle">
+          Linux: tarball, RPM, DEB, or Copr for Fedora/EPEL. Windows: ZIP.
+          <a href={`${PRODUCT.repository}#install`}>All installation instructions <span aria-hidden="true">↗</span></a>
+          · <a href={PRODUCT.releases}>Latest release downloads <span aria-hidden="true">↗</span></a>
+        </p>
+        <p class="subtle">
+          The DNS view and zone below are examples. Replace them with values from your Infoblox Grid.
+        </p>
         <ol class="steps">
           {PRODUCT.firstRun.map((step) => (
             <li><strong>{step.label}</strong><pre><code>{step.command}</code></pre></li>
@@ -75,7 +118,7 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
 
     <section id="capabilities" class="reference" aria-labelledby="reference-title">
       <p class="eyebrow">THE COMMANDS</p>
-      <h2 id="reference-title">What you can do with ib.</h2>
+      <h2 id="reference-title">Infoblox command examples.</h2>
       <div class="reference-grid">
         {PRODUCT.capabilities.map((feature) => (
           <article id={feature.id}>
@@ -90,7 +133,7 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
   </main>
 
   <footer class="page footer">
-    <a href="/designs/">← All designs</a>
+    <a href="/designs/">Browse design concepts</a>
     <p>Layout inspiration: <a href="https://github.com/vuejs/vitepress">VitePress default theme</a> · <a href="https://github.com/vuejs/vitepress/blob/main/LICENSE">MIT license</a></p>
   </footer>
 </ConceptLayout>
@@ -126,6 +169,8 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
   h1 { margin: 0; font-size: clamp(2.9rem, 6.3vw, 5.65rem); line-height: .99; letter-spacing: -.076em; }
   h1 span { color: var(--brand); }
   .tagline { max-width: 32ch; margin-block: 1.25rem 1.5rem; font-size: clamp(1.05rem, 1.75vw, 1.3rem); color: var(--muted); }
+  .tagline strong { color: var(--ink); }
+  .hero-details { max-width: 54ch; margin: -0.8rem 0 1.5rem; color: var(--muted); font-size: .94rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
   .button { padding: .68rem 1rem; border: 1px solid transparent; border-radius: 99px; font-size: .88rem; font-weight: 710; text-decoration: none; }
   .button span { margin-left: .35rem; }
@@ -151,6 +196,8 @@ const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
   .feature h2 { margin-top: .85rem; font-size: 1.2rem; letter-spacing: -.025em; }
   .feature p, .reference p:not(.eyebrow) { font-size: .92rem; color: var(--muted); }
   .feature-jump { margin-top: auto; color: var(--brand); font-size: .8rem; font-weight: 740; }
+  .feature-more { margin: .9rem 0 0; text-align: right; font-size: .87rem; font-weight: 700; }
+  .feature-more a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
   .guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); margin-top: clamp(2.25rem, 6vw, 4rem); }
   .eyebrow { margin: 0 0 .65rem; }
