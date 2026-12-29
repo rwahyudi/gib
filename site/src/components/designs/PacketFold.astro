@@ -1,0 +1,156 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="Packet Fold — ib" description={PRODUCT.description} bodyClass="packet-fold">
+  <div class="packet">
+    <header class="mast page-width">
+      <a href="/designs/" class="imprint" aria-label="ib design gallery">ib<span> / </span>gib</a>
+      <span class="issue">Sheet 08 · Packet Fold</span>
+      <nav aria-label="Page links"><a href="#install">Install</a><a href={PRODUCT.repository}>GitHub ↗</a></nav>
+    </header>
+
+    <main>
+      <section class="cover page-width" aria-labelledby="packet-title">
+        <div class="hero-copy">
+          <p class="marginal"><span>FIG. 01</span> / FIELD REFERENCE</p>
+          <h1 id="packet-title">Know where<br />it goes.</h1>
+          <p class="lede"><strong>ib</strong> is a shell-first CLI for Infoblox DNS and IPAM work, built for operators and automation teams.</p>
+          <a class="install-link" href="#install">Install ib <span aria-hidden="true">↘</span></a>
+        </div>
+
+        <figure class="fold">
+          <figcaption>Routing reference · Not a packet capture</figcaption>
+          <div class="context">
+            <p class="marginal">01 / Select DNS context</p>
+            <ol class="context-flow"><li>Profile</li><li>DNS view</li><li>Zone</li></ol>
+          </div>
+          <div class="routes">
+            <div class="route read">
+              <p class="stamp">READ-ONLY GET</p>
+              <h2>Validated candidate</h2>
+              <p>Read-only GET requests can use an optional, validated Grid Master Candidate. Otherwise they use the primary Grid Master.</p>
+            </div>
+            <div class="route write">
+              <p class="stamp">WRITES + NEXT-IP</p>
+              <h2>Primary Grid Master</h2>
+              <p>Write requests and next-IP function calls stay on the primary Grid Master.</p>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="demo-band" aria-labelledby="packet-demo">
+        <div class="page-width demo">
+          <div class="caption">
+            <p class="marginal">FIG. 02 / PLAYBACK</p>
+            <h2 id="packet-demo">Follow the commands.</h2>
+            <p>Watch the project’s terminal demo.</p>
+          </div>
+          <Demo />
+        </div>
+      </section>
+
+      <div class="page-width details">
+        <section class="install" id="install" aria-labelledby="packet-install">
+          <p class="marginal"><span>01–04</span> / QUICK START</p>
+          <h2 id="packet-install">Open a shell.</h2>
+          <div class="install-block">
+            <p class="marginal">{PRODUCT.install.label}</p>
+            <code>{PRODUCT.install.command}</code>
+            <a href={PRODUCT.readme}>{PRODUCT.install.note}</a>
+          </div>
+          <h3>First run</h3>
+          <ol class="steps">
+            {PRODUCT.firstRun.map((step, index) => (
+              <li><span aria-hidden="true">0{index + 1}</span><div><strong>{step.label}</strong><code>{step.command}</code></div></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="capabilities" aria-labelledby="packet-capabilities">
+          <p class="marginal"><span>A–F</span> / COMMAND INDEX</p>
+          <h2 id="packet-capabilities">Look it up.</h2>
+          <dl>
+            {PRODUCT.capabilities.map((item, index) => (
+              <div>
+                <dt><span aria-hidden="true">{String.fromCharCode(65 + index)}.</span>{item.title}</dt>
+                <dd><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="mast page-width">
+      <a href="/designs/">← Design gallery</a>
+      <nav aria-label="Project links"><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></nav>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .packet{--paper:#f7f1e8;--ink:#26324a;--blue:#3455b5;--red:#b43d31;--line:#ada79d;--sheet:#fffbf2;--display:"Newsreader Variable",Georgia,serif;--mono:"IBM Plex Mono",monospace;color:var(--ink);background:var(--paper);line-height:1.55}
+  .page-width{width:min(1230px,calc(100% - 3rem));margin-inline:auto}
+  .mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.3rem;padding:.65rem 0;border-bottom:1px solid var(--ink);font:.79rem/1.4 var(--mono)}
+  .mast a{text-decoration:none}.mast a:hover{text-decoration:underline}
+  .mast nav{display:flex;flex-wrap:wrap;gap:.75rem 1.45rem}
+  .imprint{font:630 1.65rem/1 var(--display);letter-spacing:-.04em}
+  .imprint span{color:var(--red)}
+  .issue{letter-spacing:.13em;text-transform:uppercase}
+  .cover{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:clamp(1.25rem,4.8vw,4.5rem);padding-block:clamp(2.8rem,7vw,6.3rem)}
+  .marginal{font:.73rem/1.45 var(--mono);letter-spacing:.095em;text-transform:uppercase;margin:0 0 1.03rem}
+  .marginal span{color:var(--red)}
+  h1,h2,h3{font-family:var(--display);font-weight:510;letter-spacing:-.055em;line-height:1;margin:0}
+  h1{font-size:clamp(4rem,8.8vw,8.5rem);line-height:.79;letter-spacing:-.074em}
+  h2{font-size:clamp(2.5rem,5vw,4.8rem)}
+  .lede{max-width:35ch;font-size:clamp(1rem,1.7vw,1.22rem);margin:1.5rem 0}
+  .install-link{display:inline-flex;align-items:center;gap:2.6rem;background:var(--blue);color:white;padding:.7rem .9rem;text-decoration:none;font:.84rem/1.4 var(--mono)}
+  .install-link:hover{background:var(--ink)}
+  .install-link:focus-visible{outline-color:var(--blue)}
+  .fold{--fold-size:clamp(1.7rem,4.2vw,3.7rem);margin:0;position:relative;min-width:0;isolation:isolate;filter:drop-shadow(0 .65rem .5rem #49372628);padding:clamp(1.05rem,2.8vw,2.1rem);background:var(--sheet);clip-path:polygon(0 0,calc(100% - var(--fold-size)) 0,100% var(--fold-size),100% 100%,0 100%);border:1px solid var(--line)}
+  .fold::after{content:"";position:absolute;right:0;top:0;width:var(--fold-size);height:var(--fold-size);clip-path:polygon(0 0,100% 100%,0 100%);background:#ded5c7;box-shadow:inset 1px -1px #a69c8b;pointer-events:none}
+  .fold figcaption{width:calc(100% - var(--fold-size) / 2);padding-bottom:.75rem;border-bottom:1px solid var(--ink);font:.68rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+  .context{padding-block:1.1rem;border-bottom:1px dashed #9e978e}
+  .context .marginal{margin-bottom:.5rem;color:var(--blue)}
+  .context-flow{display:flex;flex-wrap:wrap;gap:.35rem .55rem;list-style:none;padding:0;margin:0;font:.8rem/1.45 var(--mono)}
+  .context-flow li+li::before{content:"→";color:var(--blue);margin-right:.55rem}
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:0;padding-top:.25rem}
+  .route{padding:1rem .9rem .2rem 0}
+  .route+.route{border-left:1px dashed #9e978e;padding:1rem 0 .2rem .9rem}
+  .stamp{display:inline-block;width:fit-content;border:1px solid currentColor;padding:.2rem .42rem;margin:0 0 .7rem;text-transform:uppercase;font:.68rem/1.4 var(--mono);letter-spacing:.065em}
+  .read .stamp{color:var(--blue);transform:rotate(-2deg)}
+  .write .stamp{color:var(--red);transform:rotate(2deg)}
+  .route h2{font-size:clamp(1.3rem,2.45vw,2.15rem)}
+  .route p:last-child{font-size:.85rem;line-height:1.55;margin:.4rem 0 0}
+  .demo-band{background:var(--ink);color:var(--paper);padding-block:clamp(1.5rem,4.5vw,3.6rem)}
+  .demo{display:grid;grid-template-columns:minmax(10rem,.42fr) minmax(0,1fr);gap:1.5rem clamp(1rem,4vw,4rem)}
+  .demo .marginal{color:#ecc2b8}
+  .caption p:last-child{font-size:.93rem}
+  .demo :global(.demo-frame){border:1px solid #8090b4}
+  .details{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.8rem,7vw,6rem);padding-block:clamp(2.6rem,6.5vw,5.7rem)}
+  .install-block{padding:1rem;border:1px solid var(--blue);border-left:.28rem solid var(--blue);margin:1.1rem 0 1.6rem;background:var(--sheet)}
+  .install-block .marginal{color:var(--blue);margin:0 0 .4rem}
+  .install-block code,.install-block a{display:block;overflow-wrap:anywhere}
+  .install-block code{font-size:.87rem}
+  .install-block a{font-size:.82rem;margin-top:.45rem}
+  h3{font-size:1.68rem}
+  .steps{list-style:none;margin:.35rem 0 0;padding:0}
+  .steps li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.7rem;border-bottom:1px solid var(--line);padding:.58rem 0}
+  .steps li span{font:.71rem/2 var(--mono);color:var(--red)}
+  .steps code{display:block;font-size:.79rem;overflow-wrap:anywhere}
+  dl{margin:1.1rem 0 0}
+  dl>div{border-top:1px solid var(--line);padding:.95rem 0}
+  dt{font:560 1.62rem/1.08 var(--display);letter-spacing:-.045em}
+  dt span{font:.72rem var(--mono);color:var(--red);margin-right:.65rem}
+  dd{margin:.35rem 0 0}
+  dd p{margin:0}
+  dd code{display:block;color:var(--blue);font-size:.8rem;overflow-wrap:anywhere;margin:.35rem 0}
+  dd small{display:block}
+  footer.mast{border-bottom:0;border-top:1px solid var(--ink)}
+  @media(max-width:790px){.cover,.demo,.details{grid-template-columns:1fr}.fold{max-width:38rem}.demo h2{max-width:none}}
+  @media(max-width:450px){.page-width{width:calc(100% - 2rem)}.issue{display:none}.routes{grid-template-columns:1fr}.route+.route{margin-top:.7rem;border-left:0;border-top:1px dashed #9e978e;padding:1rem 0 .2rem}}
+</style>

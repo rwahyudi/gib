@@ -1,0 +1,207 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+import { DESIGNS } from "../../data/designs";
+
+const direction = DESIGNS.find((design) => design.slug === "prompt-proof")!;
+const readCommand = PRODUCT.firstRun.at(-1)?.command;
+---
+
+<ConceptLayout title={`ib · ${direction.title}`} description={PRODUCT.description} bodyClass={direction.slug}>
+  <div class="surface">
+    <header class="rail top">
+      <a class="wordmark" href={PRODUCT.repository} aria-label="ib repository"><span aria-hidden="true">$</span> {PRODUCT.command}</a>
+      <nav aria-label="Page links">
+          <a href="../">Design gallery</a>
+        <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="rail">
+      <section class="lead" aria-labelledby="prompt-title">
+        <div class="prompt">
+          <p class="label">01 / Prompt</p>
+          <h1 id="prompt-title">Infoblox at<br />the prompt.</h1>
+          <p class="description"><strong>{PRODUCT.command}</strong> — {PRODUCT.description}</p>
+          <a class="primary" href="#install">Install ib <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="proof">
+          <div class="screenline">
+            <code><span aria-hidden="true">$</span> {readCommand}</code>
+            <span class="label">02 / Proof</span>
+          </div>
+          <Demo />
+        </div>
+      </section>
+
+      <section class="setup" id="install" aria-labelledby="setup-title">
+        <div class="installation">
+          <p class="label">Setup</p>
+          <h2 id="setup-title">Install ib.</h2>
+          <p class="label install-label">{PRODUCT.install.label}</p>
+          <code class="install-command">{PRODUCT.install.command}</code>
+          <p class="install-note">{PRODUCT.install.note}</p>
+          <a class="text-link" href={PRODUCT.readme}>Installation in the README <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="first-run">
+          <h3>First run</h3>
+          <ol>
+            {PRODUCT.firstRun.map((item) => (
+              <li><div><strong>{item.label}</strong><code>{item.command}</code></div></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="reference" aria-labelledby="reference-title">
+        <header class="reference-heading">
+          <p class="label">Reference</p>
+          <h2 id="reference-title">What ib does.</h2>
+          <p class="label format">{PRODUCT.output.human}<br />{PRODUCT.output.machine}</p>
+        </header>
+        <ul>
+          {PRODUCT.capabilities.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <div>
+                <p>{item.body.split("`").map((part, index) => index % 2 ? <code>{part}</code> : part)}</p>
+                <code class="reference-command">{item.example}</code>
+                <small>{item.note}</small>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="rail end">
+      <span><code>{PRODUCT.command}</code> / {direction.title}</span>
+      <nav aria-label="Project links">
+        <a href={PRODUCT.repository}>Repository <span aria-hidden="true">↗</span></a>
+        <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .surface {
+    --paper: #fafaf5;
+    --ink: #101c18;
+    --green: #27664c;
+    --wash: #dfeae3;
+    --line: #b7c6bc;
+    --display: "Instrument Serif", Georgia, serif;
+    --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .rail { width: min(100% - 4rem, 83rem); margin-inline: auto; }
+  .top, .end, nav { display: flex; justify-content: space-between; align-items: center; gap: .7rem 1.25rem; flex-wrap: wrap; }
+  .top, .end { min-height: 4.25rem; padding-block: .75rem; font: .78rem/1.4 var(--mono); }
+  .top { border-bottom: 1px solid var(--line); }
+  .wordmark { font-size: 1.16rem; text-decoration: none; }
+  .wordmark span { color: var(--green); margin-right: .14em; }
+  .wordmark:hover, nav a:hover, .text-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .label { font: .73rem/1.4 var(--mono); letter-spacing: .085em; text-transform: uppercase; color: var(--green); margin: 0; }
+
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.47fr);
+    gap: clamp(1.4rem, 3.2vw, 3.7rem);
+    align-items: center;
+    padding-block: clamp(2.3rem, 6vw, 6.6rem);
+  }
+  .prompt { padding-bottom: .65rem; }
+  h1, h2, h3 { font-weight: 400; }
+  h1 {
+    font: 400 clamp(3.8rem, 7.9vw, 8.5rem)/.82 var(--display);
+    letter-spacing: -.045em;
+    margin: .22em 0 .18em;
+  }
+  .description { max-width: 32ch; font-size: clamp(.98rem, 1.3vw, 1.13rem); line-height: 1.55; margin: 0 0 1.45rem; }
+  .description strong { font-family: var(--mono); font-weight: 400; color: var(--green); }
+  .primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.7rem;
+    min-height: 2.85rem;
+    padding: .75rem .95rem;
+    color: var(--paper);
+    background: var(--green);
+    text-decoration: none;
+    font: .85rem/1.3 var(--mono);
+    transition: background-color .18s ease;
+  }
+  .primary:hover { background: var(--ink); }
+  .primary:focus-visible { outline-color: var(--green); }
+  .proof { min-width: 0; border-left: 1px solid var(--green); padding-left: clamp(.9rem, 2.25vw, 2rem); }
+  .screenline {
+    min-height: 2.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+    padding: .6rem .8rem;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .screenline code { font-size: .83rem; }
+  .screenline code span { color: var(--green); margin-right: .3em; }
+  .proof :global(.demo-frame) { background: var(--ink); border: 1px solid var(--ink); }
+  .proof :global(.cli-demo figcaption) { color: var(--green); font-size: .73rem; margin-top: .65rem; }
+
+  .setup { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: clamp(1.4rem, 5vw, 6rem); background: var(--wash); padding: clamp(1.2rem, 4vw, 3.5rem); scroll-margin: 1rem; }
+  h2 { margin: .08em 0 .3em; font: 400 clamp(2.85rem, 6.7vw, 6.35rem)/.88 var(--display); letter-spacing: -.04em; }
+  .install-label { margin-bottom: .45rem; }
+  code { line-height: 1.45; overflow-wrap: anywhere; }
+  .install-command { display: inline-block; max-width: 100%; padding: .55rem .72rem; font-size: .92rem; background: var(--paper); border-left: 2px solid var(--green); }
+  .install-note { font-size: .9rem; line-height: 1.5; margin: .8rem 0 .4rem; }
+  .text-link { font-size: .9rem; }
+  .first-run { border-left: 1px solid var(--line); padding-left: clamp(1rem, 3.5vw, 3rem); }
+  .first-run h3 { margin: 0; font: 400 2.55rem/.9 var(--display); }
+  .first-run ol { margin: .65rem 0 0; padding: 0; list-style: none; counter-reset: steps; }
+  .first-run li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding-block: .55rem; border-bottom: 1px solid var(--line); counter-increment: steps; }
+  .first-run li::before { content: counter(steps, decimal-leading-zero); color: var(--green); font: .72rem var(--mono); }
+  .first-run li:last-child { border: 0; padding-bottom: 0; }
+  .first-run li strong { font-size: .88rem; }
+  .first-run code { display: block; font-size: .8rem; margin-top: .14rem; }
+
+  .reference { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.58fr); align-items: start; gap: clamp(1rem, 5vw, 5rem); padding-block: clamp(3rem, 7vw, 7rem); }
+  .reference-heading h2 { font-size: clamp(2.85rem, 5.75vw, 5.4rem); }
+  .format { margin-top: 1.2rem; line-height: 1.65; }
+  .reference ul { padding: 0; margin: 0; list-style: none; }
+  .reference li { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: .55rem 1.05rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .reference li:last-child { border-bottom: 1px solid var(--line); }
+  .reference h3 { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.75rem)/.96 var(--display); }
+  .reference li p { margin: 0; font-size: .94rem; line-height: 1.48; }
+  .reference-command, .reference li small { display: block; margin-top: .5rem; font-size: .8rem; line-height: 1.45; }
+  .reference li p code { font-size: .92em; }
+  .reference li code { color: var(--green); }
+  .end { border-top: 1px solid var(--line); }
+
+  @media (max-width: 850px) {
+    .rail { width: calc(100% - 2.6rem); }
+    h1 { font-size: clamp(3.2rem, 8.2vw, 5.4rem); }
+  }
+  @media (max-width: 660px) {
+    .rail { width: calc(100% - 2rem); }
+    .lead, .setup, .reference { grid-template-columns: minmax(0, 1fr); }
+    .lead { padding-top: 1.9rem; }
+    .prompt { padding: 0; }
+    h1 { font-size: clamp(3.8rem, 15vw, 6.3rem); }
+    .first-run { border-left: 0; border-top: 1px solid var(--line); padding: 1.2rem 0 0; }
+    .format { margin-top: .55rem; }
+  }
+  @media (max-width: 400px) {
+    .reference li { grid-template-columns: minmax(0, 1fr); }
+    .top nav { gap: .65rem; font-size: .71rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .primary { transition: none; }
+  }
+</style>

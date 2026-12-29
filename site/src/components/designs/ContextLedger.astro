@@ -1,0 +1,81 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="ib · Context Ledger" description={PRODUCT.description} bodyClass="context-ledger">
+  <main class="ledger">
+    <header class="masthead"><a href="../">← Design gallery</a><span>GIB / OPERATIONS REGISTER</span><a href={PRODUCT.repository}>Repository ↗</a></header>
+    <section class="opening" aria-labelledby="title">
+      <div class="heading">
+        <div class="folio"><span>FOLIO 04</span><span>REFERENCE COPY</span></div>
+        <h1 id="title"><span>{PRODUCT.command}</span> Context Ledger</h1>
+        <p>{PRODUCT.description}</p>
+      </div>
+      <div class="start" id="install">
+        <h2>Install ib</h2>
+        <p class="field-label">{PRODUCT.install.label}</p>
+        <code>{PRODUCT.install.command}</code>
+        <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>Open README ↗</a></p>
+      </div>
+    </section>
+    <section class="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-label"><span class="field-label">EXHIBIT 01</span><h2 id="evidence-title">Terminal record</h2></div>
+      <Demo />
+    </section>
+    <div class="rules">
+      <section aria-labelledby="safeguards-title">
+        <div class="section-head"><span>§ 01</span><h2 id="safeguards-title">Read and write safeguards</h2></div>
+        <dl class="register">
+          <div><dt class="read">Read</dt><dd>Read-only requests can use an optional, validated Grid Master Candidate.</dd></div>
+          <div><dt class="write">Write</dt><dd>Writes stay on the primary Grid Master. DNS deletion prompts for confirmation by default.</dd></div>
+          <div><dt>Next-IP</dt><dd>Next-IP requests use the primary. Looking up an address does not reserve it.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="output-title">
+        <div class="section-head"><span>§ 02</span><h2 id="output-title">Output modes</h2></div>
+        <dl class="register">
+          <div><dt>People</dt><dd>{PRODUCT.output.human}</dd></div>
+          <div><dt>Scripts</dt><dd>{PRODUCT.output.machine}</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-head"><span>§ 03</span><h2 id="catalog-title">Capability register</h2></div>
+      <div class="catalog-labels field-label" aria-hidden="true"><span>Entry</span><span>Purpose</span><span>Command / operating note</span></div>
+      <ol>
+        {PRODUCT.capabilities.map((item, index) => (
+          <li>
+            <h3><span>{String(index + 1).padStart(2, "0")}</span>{item.title}</h3>
+            <p>{item.body}</p>
+            <div><code>{item.example}</code><small>{item.note}</small></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="first-run" aria-labelledby="first-title">
+      <div class="section-head"><span>§ 04</span><h2 id="first-title">First-run entries</h2></div>
+      <ol>{PRODUCT.firstRun.map((item, index) => <li><span aria-hidden="true">0{index + 1}</span><b>{item.label}</b><code>{item.command}</code></li>)}</ol>
+    </section>
+    <footer class="masthead"><span>CLOSE OF REGISTER / {PRODUCT.project}</span><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </main>
+</ConceptLayout>
+
+<style>
+  .ledger{--paper:#f8f4e8;--ink:#232b27;--green:#25654d;--red:#a12d38;--rule:#9e9d8e;--serif:"Libre Baskerville Variable",Georgia,serif;--mono:"IBM Plex Mono",monospace;background:var(--paper);color:var(--ink);min-height:100vh;padding:0 max(1rem,calc((100% - 73rem)/2)) 1rem}
+  .masthead{display:flex;justify-content:space-between;gap:.6rem 1rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:1rem 0;font:.72rem/1.42 var(--mono);letter-spacing:.075em;text-transform:uppercase}.masthead a:hover,.start a:hover{color:var(--green);text-decoration-thickness:3px}
+  .opening{display:grid;grid-template-columns:1.4fr minmax(16rem,1fr);gap:clamp(1rem,4vw,4rem);align-items:end;margin:clamp(1.3rem,4vw,3.5rem) 0 1.75rem;padding:0 0 1.6rem;border-bottom:4px double var(--ink)}
+  .folio{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font:.72rem/1.4 var(--mono);letter-spacing:.08em}.folio span:first-child{background:var(--green);color:var(--paper);padding:.28rem .5rem}
+  h1{font:650 clamp(2.4rem,6vw,5.3rem)/.98 var(--serif);letter-spacing:-.058em;margin:.23em 0 .28em}h1 span{color:var(--green);font-weight:750}.heading p{font:600 clamp(.95rem,2.5vw,1.22rem)/1.4 "Public Sans Variable",sans-serif;margin:0;max-width:43ch}
+  .start{padding:.85rem 0 .15rem 1rem;border-left:4px solid var(--green)}.start h2,.evidence-label h2{font:650 1.6rem/1.12 var(--serif);margin:0}.start p{margin:.48rem 0 0;font-size:.9rem;line-height:1.5}.field-label,.start .field-label{font:.73rem/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase}.start code{color:var(--green);margin:.48rem 0}
+  code{display:block;font:.84rem/1.48 var(--mono);overflow-wrap:anywhere}
+  .evidence{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:clamp(1rem,3vw,2rem); align-items:start}.evidence-label{padding-top:.8rem;border-top:1px solid var(--ink)}.evidence-label h2{margin:.28em 0 0}.evidence :global(.demo-frame){border:1px solid var(--ink);padding:clamp(.25rem,.85vw,.65rem)}.evidence :global(figcaption){padding-bottom:.45rem;border-bottom:1px solid var(--rule)}
+  .rules{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1rem,4vw,3rem);margin-top:2.5rem}
+  .section-head{display:flex;align-items:baseline;gap:.85rem;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:.6rem 0}.section-head span{color:var(--green);font:.75rem/1 var(--mono);white-space:nowrap}.section-head h2{font:650 clamp(1.12rem,3vw,1.7rem)/1.2 var(--serif);margin:0}
+  .register{margin:0}.register div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.6rem;padding:.6rem .1rem;border-bottom:1px solid var(--rule);align-items:baseline}.register dt{font:.81rem/1 var(--mono);text-transform:uppercase}.register .read{color:var(--green)}.register .write{color:var(--red)}.register dd{margin:0;font-size:.9rem;line-height:1.4}
+  .catalog,.first-run{margin-top:2.5rem}.catalog-labels,.catalog li{display:grid;grid-template-columns:minmax(7.5rem,.77fr) minmax(0,1.18fr) minmax(0,1.25fr);gap:0 .85rem}.catalog-labels{padding:.65rem 0;border-bottom:1px solid var(--rule)}.catalog ol,.first-run ol{margin:0;padding:0;list-style:none}.catalog li{border-bottom:1px solid var(--rule);padding:.85rem 0;font-size:.92rem;line-height:1.45}.catalog li > *:not(:first-child){border-left:1px solid var(--rule);padding-left:.75rem}.catalog h3{font-size:1.01rem;line-height:1.27;margin:0}.catalog h3 span{display:block;font:.72rem/1 var(--mono);color:var(--green);margin-bottom:.4rem}.catalog p{margin:0}.catalog small{display:block;margin-top:.45rem;font-size:.8rem}
+  .first-run li{display:grid;grid-template-columns:2.5rem minmax(9rem,.55fr) minmax(0,1fr);gap:.6rem;padding:.65rem 0;border-bottom:1px solid var(--rule);align-items:baseline}.first-run li > span{font:.74rem/1 var(--mono);color:var(--green)}.first-run b{font-size:.87rem}
+  footer.masthead{margin-top:2.2rem;border-bottom:none;border-top:4px double var(--ink)}
+  @media(max-width:680px){.opening,.rules,.evidence{grid-template-columns:1fr}.opening,.evidence{gap:1.2rem}.masthead span{width:100%;order:3}.evidence-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .65rem}.evidence-label h2{margin:0}.catalog-labels{display:none}.catalog li{grid-template-columns:1fr;gap:.5rem}.catalog li > *:not(:first-child){border-left:0;padding-left:0}.catalog h3 span{display:inline;margin:0 .65rem 0 0}.catalog li > div{margin-left:0;padding:.55rem .65rem!important;background:#efecdf}.first-run li{grid-template-columns:1.5rem 1fr;gap:.22rem .5rem}.first-run li code{grid-column:2}}
+</style>

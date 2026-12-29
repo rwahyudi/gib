@@ -1,0 +1,29 @@
+{
+  "name": "ib-design-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/chakra-petch": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/libre-baskerville": "^6.0.1",
+    "@fontsource-variable/literata": "^6.0.2",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@fontsource-variable/sora": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "@fontsource/vt323": "^6.0.1",
+    "astro": "^7.5.4"
+  }
+}

@@ -1,0 +1,139 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="ib · Shell Manual" description={PRODUCT.description} bodyClass="shell-manual">
+  <div class="manual">
+    <header class="running-head">
+      <a href="/">← Design gallery</a>
+      <span>GIB MANUAL / USER COMMANDS</span>
+      <a href={PRODUCT.repository}>Repository ↗</a>
+    </header>
+    <nav class="contents" aria-label="On this page">
+      <a href="#name">Name</a>
+      <a href="#synopsis">Synopsis</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#install">Installation</a>
+    </nav>
+
+    <main>
+      <section class="row opening" id="name" aria-labelledby="manual-title">
+        <span class="margin" aria-hidden="true">01 / Name</span>
+        <div class="intro">
+          <p class="kicker">GIB reference · Infoblox command line</p>
+          <h1 id="manual-title">{PRODUCT.command}<sup>(1)</sup></h1>
+          <p class="pitch">{PRODUCT.description}</p>
+          <div class="quick-links"><a class="button" href="#install">Install ib ↓</a><a href={PRODUCT.releases}>Latest release ↗</a></div>
+        </div>
+      </section>
+
+      <section class="row synopsis" id="synopsis" aria-labelledby="synopsis-title">
+        <span class="margin" aria-hidden="true">02 / Synopsis</span>
+        <div class="synopsis-body">
+          <div class="summary">
+            <h2 id="synopsis-title">Synopsis</h2>
+            <div class="syntax">
+              <span class="kicker">Install · {PRODUCT.install.label}</span>
+              <code>{PRODUCT.install.command}</code>
+              <span class="kicker">Example · {PRODUCT.firstRun[3].label}</span>
+              <code>{PRODUCT.firstRun[3].command}</code>
+            </div>
+            <p>Work in {PRODUCT.output.human.toLowerCase()} or pass {PRODUCT.output.machine.toLowerCase()} to your scripts.</p>
+          </div>
+          <Demo />
+        </div>
+      </section>
+
+      <section class="row" id="capabilities" aria-labelledby="capabilities-title">
+        <span class="margin" aria-hidden="true">03 / Reference</span>
+        <div class="ref">
+          <h2 id="capabilities-title">Capabilities</h2>
+          <dl>
+            {PRODUCT.capabilities.map((item) => (
+              <div id={item.id}>
+                <dt>{item.title}</dt>
+                <dd><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="row" id="install" aria-labelledby="install-title">
+        <span class="margin" aria-hidden="true">04 / Setup</span>
+        <div class="install">
+          <h2 id="install-title">Installation</h2>
+          <p>{PRODUCT.install.label}</p>
+          <code class="install-command">{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>Read the installation guide ↗</a></p>
+          <h3>First run</h3>
+          <ol>
+            {PRODUCT.firstRun.map((item) => <li><strong>{item.label}</strong><code>{item.command}</code></li>)}
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="running-head"><span>IB(1) / SEE ALSO</span><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .manual {
+    --paper: #fbf9f2; --text: #202525; --indigo: #353a79; --ochre: #815b24;
+    --rule: #2025253b; --rule-light: #20252521; --display: "Literata Variable", Georgia, serif;
+    --sans: "Public Sans Variable", sans-serif; --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh; background: var(--paper); color: var(--text); font-family: var(--sans);
+    padding-inline: max(1.2rem, calc((100% - 71rem) / 2));
+  }
+  .running-head, .contents { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.45rem; flex-wrap: wrap; }
+  .running-head { padding-block: .84rem; border-bottom: 1px solid var(--text); font: .7rem/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+  .running-head span { color: var(--ochre); }
+  footer.running-head { border-top: 1px solid var(--text); border-bottom: 0; }
+  .contents { justify-content: flex-start; border-bottom: 1px solid var(--rule); padding: .54rem 0; font: .82rem/1.4 var(--mono); }
+  .contents a { text-decoration: none; padding-block: .22rem; color: var(--indigo); }
+  .contents a:hover, a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .row { display: grid; grid-template-columns: minmax(7.55rem, .2fr) minmax(0, 1fr); gap: clamp(.8rem, 3vw, 2.7rem); border-bottom: 1px solid var(--rule); padding: clamp(1.4rem, 3vw, 2.5rem) 0; scroll-margin-top: .8rem; }
+  .row:last-child { border-bottom: 0; }
+  .margin, .kicker { font: .68rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ochre); }
+  .margin { align-self: start; padding-top: .55rem; border-top: 1px solid var(--ochre); }
+  .opening { padding-block: clamp(2rem, 5.2vw, 4rem) clamp(1.9rem, 4vw, 3.2rem); }
+  .kicker { margin: 0; }
+  h1 { font: 615 clamp(5.8rem, 13vw, 11rem)/.98 var(--display); letter-spacing: -.095em; margin: -.03em 0 .03em; color: var(--indigo); }
+  h1 sup { font: .19em/1 var(--mono); letter-spacing: -.07em; vertical-align: super; margin-left: .38em; }
+  .pitch { font: 480 clamp(1.3rem, 2.4vw, 1.92rem)/1.39 var(--display); max-width: 35ch; margin: 0; }
+  .quick-links { display: flex; gap: .65rem 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 1.2rem; font-size: .9rem; color: var(--indigo); }
+  .button { background: var(--indigo); color: var(--paper); outline-color: var(--indigo); padding: .62em .9em; text-decoration: none; }
+  .button:hover { background: var(--ochre); text-decoration: none; }
+  h2 { font: 650 clamp(1.85rem, 3.45vw, 3rem)/1.2 var(--display); letter-spacing: -.043em; margin: -.16em 0 .4em; color: var(--indigo); }
+  .synopsis-body { display: grid; grid-template-columns: minmax(13rem, .61fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+  .summary p { max-width: 32ch; line-height: 1.56; margin: .75rem 0 0; }
+  .syntax { border-left: 3px solid var(--ochre); background: #ede9df; padding: .75rem .85rem; }
+  .syntax span { display: block; margin: 0 0 .25em; }
+  .syntax code + span { margin-top: .8em; }
+  code { display: block; overflow-wrap: anywhere; color: var(--indigo); font-size: .82rem; }
+  .synopsis :global(.demo-frame) { border: 1px solid var(--indigo); }
+  .ref dl { margin: 0; }
+  .ref dl > div { display: grid; grid-template-columns: minmax(8rem, .4fr) minmax(0, 1fr); gap: .3rem 1.2rem; border-top: 1px solid var(--rule-light); padding-block: .8rem; }
+  dt { font-weight: 740; }
+  dd, dd p { margin: 0; }
+  dd p, .install p { line-height: 1.55; }
+  dd code { margin-top: .36rem; }
+  small { display: block; line-height: 1.55; margin-top: .35rem; }
+  .install p { margin: .6rem 0; }
+  .install a { color: var(--indigo); }
+  .install-command { display: inline-block; max-width: 100%; background: #ede9df; border-left: 3px solid var(--ochre); padding: .63rem .78rem; }
+  h3 { font: 640 1.42rem/1.2 var(--display); margin: 1.35rem 0 .45rem; }
+  ol { padding-inline-start: 1.4rem; margin: 0; }
+  li { padding: .36rem 0 .5rem .3rem; }
+  li::marker { color: var(--ochre); font: .81rem/1.2 var(--mono); }
+  li code { margin-top: .27rem; }
+  @media (max-width: 860px) { .synopsis-body { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) {
+    header.running-head > span { order: 3; width: 100%; }
+    .row, .ref dl > div { grid-template-columns: 1fr; }
+    .margin { border-top: 0; padding-top: 0; }
+    .contents { gap: .3rem 1rem; }
+  }
+</style>

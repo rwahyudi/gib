@@ -1,0 +1,453 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import { DESIGNS } from "../../data/designs";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout
+  title="14 design directions for ib"
+  description="Compare 14 visual directions for the ib Infoblox DNS and IPAM CLI."
+  bodyClass="design-gallery"
+>
+  <main class="gallery">
+    <header class="gallery-header">
+      <a class="wordmark" href={PRODUCT.repository} aria-label="gib repository"
+        >gib<span>/</span>ib</a
+      >
+      <p>Visual exploration · 14 directions</p>
+    </header>
+
+    <section class="intro">
+      <h1>One CLI.<br />Fourteen ways in.</h1>
+      <p>
+        Each page keeps the same real CLI demo, product facts, install path, and
+        first-run commands. The composition and visual world change.
+      </p>
+    </section>
+
+    <nav class="design-grid" aria-label="Choose a design direction">
+      {
+        DESIGNS.map((design) => (
+          <a
+            class="design-option"
+            href={`/designs/${design.slug}/`}
+            style={`--swatch-1:${design.palette[0]};--swatch-2:${design.palette[1]};--swatch-3:${design.palette[2]};--swatch-4:${design.palette[3]};`}
+          >
+            <div class:list={["option-preview", `preview-${design.slug}`]} aria-hidden="true">
+              <div class="preview-art">
+                {design.slug === "fillmore-handbill" && (
+                  <div class="mini-handbill"><span>DNS&nbsp; ✶ &nbsp;IPAM</span><b>ib</b><span>THE INFOBLOX HANDBILL</span></div>
+                )}
+                {design.slug === "teletext-service" && (
+                  <div class="mini-teletext"><span>GIB TEXT</span><b>100</b><div><span>110 DEMO</span><span>200 INSTALL</span><span>210 FIRST RUN</span></div></div>
+                )}
+                {design.slug === "route-atlas" && (
+                  <div class="mini-atlas"><b>Route Atlas</b><div class="mini-stations"><span>Profile</span><span>View</span><span>Zone</span></div><div class="mini-destinations"><span>Primary</span><span>Candidate</span></div></div>
+                )}
+                {design.slug === "context-ledger" && (
+                  <div class="mini-ledger"><span>FOLIO 04 / REGISTER</span><b>Context Ledger</b><div><span>01&nbsp; READ</span><span>Candidate</span><span>02&nbsp; WRITE</span><span>Primary</span></div></div>
+                )}
+                {design.slug === "scope-stack" && (
+                  <div class="mini-stack"><span>01 / Profile</span><div><span>02 / DNS view</span><div><span>03 / Zone</span><b>$ ib dns list</b></div></div></div>
+                )}
+                {design.slug === "two-outputs" && (
+                  <div class="mini-outputs"><div><span>01 / TABLE</span><b>NAME&nbsp; RANGE</b><i /><i /></div><div><span>02 / JSON</span><b>{'{"name":"…"}'}</b><i /><i /></div></div>
+                )}
+                {design.slug === "rack-face" && (
+                  <div class="mini-rack"><span>01 / OPERATOR CONSOLE</span><div><b>ib<span>_</span></b><code>$ ib dns list<br />NAME&nbsp; TYPE&nbsp; VALUE</code></div><i /></div>
+                )}
+                {design.slug === "packet-fold" && (
+                  <div class="mini-fold"><b>Know where it goes.</b><div><span>READ-ONLY GET</span><span>WRITES + NEXT-IP</span></div><div><span>Candidate</span><span>Primary</span></div></div>
+                )}
+                {design.slug === "zone-typesetter" && (
+                  <div class="mini-type"><span>01 / DNS RECORD TYPES</span><div><b>A</b><b>AAAA</b><b>CNAME</b><b>PTR</b></div><span>02 / IPAM</span></div>
+                )}
+                {design.slug === "night-shift-log" && (
+                  <div class="mini-log"><b><span>&gt;</span> ib<span>_</span></b><div><span>01 / CONTEXT</span><span>02 / INSPECT</span><span>03 / RECONCILE</span><span>04 / HAND OFF</span></div></div>
+                )}
+                {design.slug === "address-plot" && (
+                  <div class="mini-plot"><b>192.0.2.0/24</b><div>{[".0", ".64", ".128", ".192"].map((address) => <span>{address}<i /></span>)}</div></div>
+                )}
+                {design.slug === "shell-manual" && (
+                  <div class="mini-manual"><span>01 / NAME</span><b>ib<sup>(1)</sup></b><span>02 / SYNOPSIS</span><code>ib dns list</code></div>
+                )}
+                {design.slug === "dispatch-board" && (
+                  <div class="mini-dispatch"><b>What’s the job?</b><div><span>01 / DNS<strong>Browse records</strong></span><span>02 / IPAM<strong>Find an address</strong></span></div></div>
+                )}
+                {design.slug === "prompt-proof" && (
+                  <div class="mini-proof"><b>Infoblox at<br />the prompt.</b><div><code>$ ib dns list</code><i /><i /></div></div>
+                )}
+              </div>
+              <div class="preview-palette">
+                {design.palette.map((color) => <i style={`--chip:${color}`} />)}
+              </div>
+            </div>
+            <div class="option-copy">
+              <div class="option-title-row">
+                <span class="option-number">{design.number}</span>
+                <h2>{design.title}</h2>
+              </div>
+              <p>{design.thesis}</p>
+              <span class="option-open">Open design <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        ))
+      }
+    </nav>
+
+    <footer class="gallery-footer">
+      <p>All 14 routes are previews; none is selected as the production design.</p>
+      <a href={PRODUCT.readme}>Product details in the README ↗</a>
+    </footer>
+  </main>
+</ConceptLayout>
+
+<style>
+  :global(body.design-gallery) {
+    background: #eef0ed;
+    color: #18221d;
+  }
+
+  .gallery {
+    width: min(1440px, 100%);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .gallery-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #a4aba4;
+    padding-bottom: 1rem;
+    font: 0.75rem/1.4 "IBM Plex Mono", monospace;
+  }
+
+  .wordmark {
+    color: inherit;
+    font: 700 1.4rem/1 "Anybody Variable", sans-serif;
+    text-decoration: none;
+  }
+
+  .wordmark span {
+    color: #27664c;
+  }
+
+  .gallery-header p,
+  .gallery-footer p {
+    margin: 0;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr);
+    align-items: end;
+    gap: 2rem;
+    padding-block: clamp(3.5rem, 8vw, 7rem) 2.5rem;
+  }
+
+  .intro h1 {
+    max-width: 9ch;
+    margin: 0;
+    font: 600 clamp(3.25rem, 8vw, 7.5rem) / 0.88 "Unbounded Variable",
+      sans-serif;
+    letter-spacing: -0.075em;
+  }
+
+  .intro p {
+    max-width: 34ch;
+    margin: 0 0 0.4rem;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .design-option {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid #b4bab4;
+    color: inherit;
+    background: #f8f9f5;
+    text-decoration: none;
+    transition:
+      transform 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  .design-option:hover {
+    border-color: #27664c;
+    transform: translateY(-3px);
+  }
+
+  .option-preview {
+    position: relative;
+    display: grid;
+    min-height: 11rem;
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+    gap: 0.65rem;
+    overflow: hidden;
+    padding: 1rem clamp(0.8rem, 2vw, 1.2rem) 0.7rem;
+    color: var(--swatch-2);
+    background: var(--swatch-1);
+  }
+
+  .preview-art {
+    display: grid;
+    min-width: 0;
+    align-items: center;
+    font: 0.62rem/1.2 "IBM Plex Mono", monospace;
+  }
+
+  .preview-art > div {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+
+  .mini-handbill {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    gap: 0.2rem;
+    padding: 0.45rem;
+    border: 3px double currentColor;
+  }
+
+  .mini-handbill::before {
+    position: absolute;
+    z-index: -1;
+    width: 5.2rem;
+    aspect-ratio: 1;
+    background: var(--swatch-3);
+    clip-path: polygon(50% 0, 59% 26%, 82% 10%, 81% 36%, 100% 32%, 89% 50%, 100% 69%, 78% 65%, 80% 91%, 59% 76%, 50% 100%, 41% 76%, 20% 90%, 22% 65%, 0 69%, 11% 50%, 0 32%, 20% 36%, 19% 10%, 41% 26%);
+    content: "";
+  }
+
+  .mini-handbill b {
+    color: var(--swatch-1);
+    font: 900 4.8rem/0.94 "Fraunces Variable", serif;
+    letter-spacing: -0.12em;
+    transform: rotate(-9deg);
+  }
+
+  .mini-teletext {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    font: 1.2rem/1 "VT323", monospace;
+  }
+
+  .mini-teletext > span {
+    grid-column: 1 / -1;
+    border-bottom: 3px solid currentColor;
+    color: var(--swatch-3);
+  }
+
+  .mini-teletext b { color: var(--swatch-4); font: 3rem/1 "VT323", monospace; }
+  .mini-teletext div { display: grid; gap: 0.15rem; }
+  .mini-teletext div span { border-bottom: 1px solid #ffffff4a; }
+
+  .mini-atlas {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--swatch-2);
+    background: repeating-linear-gradient(90deg, #16324f14 0 1px, transparent 1px 12px);
+  }
+
+  .mini-atlas b { font: 700 1.65rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+  .mini-stations { display: grid; grid-template-columns: repeat(3, 1fr); margin-block: 0.45rem; text-align: center; color: var(--swatch-3); }
+  .mini-stations span { position: relative; }
+  .mini-stations span::before { position: relative; z-index: 1; display: block; width: 0.5rem; height: 0.5rem; margin: 0 auto 0.18rem; border: 2px solid; border-radius: 50%; background: var(--swatch-1); content: ""; }
+  .mini-stations span:not(:last-child)::after { position: absolute; inset: 0.2rem -50% auto 50%; border-top: 2px solid; content: ""; }
+  .mini-destinations { display: flex; justify-content: space-between; gap: 0.5rem; }
+  .mini-destinations span { padding-left: 0.28rem; border-left: 3px solid var(--swatch-4); }
+  .mini-destinations span + span { border-left: 3px dashed var(--swatch-3); }
+
+  .mini-ledger { display: grid; gap: 0.37rem; border-block: 3px double currentColor; padding-block: 0.38rem; }
+  .mini-ledger > span { color: var(--swatch-3); }
+  .mini-ledger b { font: 650 1.35rem/1.15 "Libre Baskerville Variable", Georgia, serif; letter-spacing: -0.05em; }
+  .mini-ledger div { display: grid; grid-template-columns: auto 1fr; }
+  .mini-ledger div span { padding: 0.26rem 0.4rem; border-top: 1px solid #232b275c; }
+  .mini-ledger div span:nth-child(2n) { border-left: 1px solid #232b275c; }
+
+  .mini-stack, .mini-stack div { display: grid; gap: 0.3rem; padding: 0.38rem 0.56rem; border: 1px solid var(--swatch-2); box-shadow: 2px 2px 0 var(--swatch-2); }
+  .mini-stack { background: #e7ebe0; }
+  .mini-stack > div { background: var(--swatch-4); }
+  .mini-stack > div > div { color: white; background: var(--swatch-3); }
+  .mini-stack b { font-weight: 400; }
+
+  .mini-outputs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--swatch-2); }
+  .mini-outputs > div { display: grid; gap: 0.45rem; padding: 0.65rem 0.5rem; background: var(--swatch-4); }
+  .mini-outputs > div + div { color: white; background: var(--swatch-3); }
+  .mini-outputs b { border-block: 1px solid currentColor; padding-block: 0.3rem; font-weight: 400; }
+  .mini-outputs i { width: 80%; height: 0.17rem; background: currentColor; }
+  .mini-outputs i:last-child { width: 58%; }
+
+  .preview-rack-face { color: var(--swatch-3); }
+  .mini-rack { position: relative; border: 1px solid #68767d; padding: 0.55rem 0.8rem; background: var(--swatch-2); box-shadow: inset 0.24rem 0 #242e34, inset -0.24rem 0 #242e34; }
+  .mini-rack > span, .mini-rack b span { color: var(--swatch-4); }
+  .mini-rack div { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-block: 0.35rem; }
+  .mini-rack b { font: 600 2.6rem/0.9 "Chakra Petch", sans-serif; letter-spacing: -0.08em; }
+  .mini-rack code { padding: 0.32rem; border: 1px solid #68767d; background: var(--swatch-1); }
+  .mini-rack i { display: block; width: 37%; height: 0.4rem; background: repeating-linear-gradient(90deg, var(--swatch-1) 0 4px, transparent 4px 7px); }
+
+  .mini-fold { position: relative; display: grid; gap: 0.35rem; padding: 0.65rem 0.8rem; background: #fffbf2; clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%); }
+  .mini-fold::after { position: absolute; top: 0; right: 0; width: 1.1rem; aspect-ratio: 1; background: #ded5c7; content: ""; }
+  .mini-fold b { padding-right: 0.5rem; font: 510 1.65rem/0.95 "Newsreader Variable", Georgia, serif; }
+  .mini-fold div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; border-top: 1px dashed #26324a67; padding-top: 0.28rem; }
+  .mini-fold div:nth-child(2) span:first-child { color: var(--swatch-3); }
+  .mini-fold div:nth-child(2) span:last-child { color: var(--swatch-4); }
+
+  .mini-type { border-block: 1px solid var(--swatch-3); color: var(--swatch-3); }
+  .mini-type > span { display: block; padding: 0.25rem 0.4rem; }
+  .mini-type > span:last-child { color: var(--swatch-4); }
+  .mini-type div { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+  .mini-type b { border-top: 1px solid #5d345760; padding: 0.15rem 0.2rem; font: 570 clamp(1.15rem, 2.5vw, 1.85rem)/1 "Bodoni Moda Variable", Georgia, serif; letter-spacing: -0.08em; }
+  .mini-type b:nth-child(odd) { border-right: 1px solid #5d345760; }
+  .mini-type b:nth-child(n + 3) { border-bottom: 1px solid #5d345760; }
+
+  .mini-log b { font: 590 2.6rem/1 "Unbounded Variable", sans-serif; letter-spacing: -0.08em; }
+  .mini-log b span { color: var(--swatch-3); font: 0.53em "IBM Plex Mono", monospace; }
+  .mini-log b span:first-child { color: var(--swatch-4); }
+  .mini-log div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; margin-top: 0.35rem; border-top: 2px solid var(--swatch-4); }
+  .mini-log div span { padding-block: 0.4rem; border-bottom: 1px dashed #d9d7f679; }
+
+  .mini-plot { border: 1px solid var(--swatch-2); }
+  .mini-plot b { display: block; padding: 0.32rem 0.5rem; color: var(--swatch-3); background: var(--swatch-2); font-weight: 400; }
+  .mini-plot div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.26rem; padding: 0.33rem; }
+  .mini-plot span { display: grid; gap: 0.1rem; padding: 0.2rem; border: 1px solid #133a3854; color: var(--swatch-4); }
+  .mini-plot i { height: 0.85rem; background: repeating-linear-gradient(90deg, transparent 0 7px, var(--swatch-1) 7px 9px), repeating-linear-gradient(0deg, var(--swatch-3) 0 3px, var(--swatch-1) 3px 5px); }
+
+  .mini-manual { display: grid; grid-template-columns: 4.9rem minmax(0, 1fr); align-items: baseline; column-gap: 0.6rem; }
+  .mini-manual > * { padding-block: 0.4rem; border-top: 1px solid #20252557; }
+  .mini-manual span { color: var(--swatch-4); }
+  .mini-manual b { color: var(--swatch-3); font: 615 2.55rem/0.95 "Literata Variable", Georgia, serif; letter-spacing: -0.07em; }
+  .mini-manual sup { margin-left: 0.3em; font: 0.7rem "IBM Plex Mono", monospace; }
+  .mini-manual code { padding-inline: 0.4rem; color: var(--swatch-3); background: #ede9df; box-shadow: inset 2px 0 var(--swatch-4); }
+
+  .mini-dispatch > b { display: block; margin-bottom: 0.45rem; font: 850 1.45rem/1 "Anybody Variable", sans-serif; letter-spacing: -0.07em; }
+  .mini-dispatch div { display: grid; grid-template-columns: 1.16fr 1fr; gap: 0.35rem; }
+  .mini-dispatch span { padding: 0.45rem; color: var(--swatch-1); background: var(--swatch-4); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%); }
+  .mini-dispatch span + span { background: var(--swatch-3); }
+  .mini-dispatch strong { display: block; margin-top: 0.3rem; padding-top: 0.27rem; border-top: 1px dashed; font: 760 0.78rem/1.12 "Anybody Variable", sans-serif; }
+
+  .mini-proof { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+  .mini-proof b { font: 400 clamp(1.3rem, 2.8vw, 2.45rem)/0.88 "Instrument Serif", Georgia, serif; letter-spacing: -0.04em; }
+  .mini-proof div { display: grid; gap: 0.36rem; border-left: 1px solid var(--swatch-3); padding: 0.45rem; color: var(--swatch-4); background: var(--swatch-2); }
+  .mini-proof code { overflow-wrap: anywhere; }
+  .mini-proof i { width: 85%; height: 0.14rem; background: currentColor; }
+  .mini-proof i:last-child { width: 56%; }
+
+  .preview-palette {
+    display: flex;
+    justify-self: end;
+    gap: 0.24rem;
+  }
+
+  .preview-palette i {
+    width: 0.68rem;
+    height: 0.68rem;
+    border: 1px solid #818680;
+    border-radius: 50%;
+    background: var(--chip);
+  }
+
+  .option-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+
+  .option-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+
+  .option-number {
+    color: #27664c;
+    font: 0.75rem "IBM Plex Mono", monospace;
+  }
+
+  .option-title-row h2 {
+    margin: 0;
+    font: 650 clamp(1.15rem, 1.6vw, 1.5rem) / 1.15 "Public Sans Variable",
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  .option-copy p {
+    max-width: 42ch;
+    margin: 0.9rem 0 1.3rem;
+    color: #3d4740;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .option-open {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    border-top: 1px solid #d3d7d2;
+    padding-top: 0.8rem;
+    color: #185539;
+    font: 0.76rem "IBM Plex Mono", monospace;
+  }
+
+  .gallery-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid #a4aba4;
+    padding-top: 1rem;
+    color: #3d4740;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .design-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 780px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 1.2rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-header,
+    .gallery-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .intro h1 {
+      font-size: clamp(2.65rem, 12.5vw, 5.2rem);
+    }
+
+    .design-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .design-option:hover {
+      transform: none;
+    }
+  }
+</style>

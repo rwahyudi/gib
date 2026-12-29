@@ -1,0 +1,148 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const [dns, ipam, dhcp, grid, automation, routing] = PRODUCT.capabilities;
+const logIndex = [
+  { id: "context", label: "Establish context" },
+  { id: "inspect", label: "Inspect" },
+  { id: "reconcile", label: "Reconcile deliberately" },
+  { id: "handoff", label: "Hand off output" },
+];
+---
+
+<ConceptLayout title="ib · Night Shift Log" description={PRODUCT.description} bodyClass="night-shift-log">
+  <div class="logbook">
+    <header class="mast">
+      <a href="/">← Design gallery</a>
+      <span>GIB / OPERATOR LOG</span>
+      <a href={PRODUCT.repository}>Repository ↗</a>
+    </header>
+
+    <main>
+      <section class="title-block" aria-labelledby="night-title">
+        <div>
+          <p class="tag"><span aria-hidden="true">▰</span> Infoblox / DNS + IPAM</p>
+          <h1 id="night-title"><span class="prompt" aria-hidden="true">&gt;</span> {PRODUCT.command}<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="lede">{PRODUCT.description}</p>
+        </div>
+        <aside id="install" class="get" aria-labelledby="get-title">
+          <div class="tag slip">Setup slip <span aria-hidden="true">↘</span></div>
+          <h2 id="get-title">Install ib</h2>
+          <p>{PRODUCT.install.label}</p>
+          <code>{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>README ↗</a></p>
+          <a class="release" href={PRODUCT.releases}>Latest release ↗</a>
+        </aside>
+      </section>
+
+      <div class="recording">
+        <div class="record-caption"><span>REFERENCE / TERMINAL FOOTAGE</span><span>NOT LIVE GRID DATA</span></div>
+        <Demo />
+      </div>
+
+      <div class="log-layout">
+        <nav class="log-nav" aria-label="Operator log sequence">
+          <p class="tag">Handoff index</p>
+          <ol>
+            {logIndex.map(({ id, label }, index) => <li><a href={`#${id}`}><span aria-hidden="true">0{index + 1}</span>{label}</a></li>)}
+          </ol>
+        </nav>
+        <div class="entries">
+          <section id="context" aria-labelledby="context-title">
+            <p class="tag">Entry 01 / First run</p>
+            <h2 id="context-title">{logIndex[0].label}</h2>
+            <ol class="commands">
+              {PRODUCT.firstRun.map((item) => <li><strong>{item.label}</strong><code>{item.command}</code></li>)}
+            </ol>
+          </section>
+          <section id="inspect" aria-labelledby="inspect-title">
+            <p class="tag">Entry 02 / Read</p>
+            <h2 id="inspect-title">{logIndex[1].label}</h2>
+            <dl class="entries-list">
+              {[ipam, grid, routing].map((item) => <div><dt>{item.title}</dt><dd><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></dd></div>)}
+            </dl>
+          </section>
+          <section id="reconcile" aria-labelledby="reconcile-title">
+            <p class="tag">Entry 03 / Write</p>
+            <h2 id="reconcile-title">{logIndex[2].label}</h2>
+            <dl class="entries-list">
+              {[dns, dhcp].map((item) => <div><dt>{item.title}</dt><dd><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></dd></div>)}
+            </dl>
+          </section>
+          <section id="handoff" aria-labelledby="handoff-title">
+            <p class="tag">Entry 04 / Export</p>
+            <h2 id="handoff-title">{logIndex[3].label}</h2>
+            <dl class="entries-list">
+              <div><dt>{automation.title}</dt><dd><p>{automation.body}</p><code>{automation.example}</code><small>{automation.note}</small></dd></div>
+            </dl>
+            <div class="output" aria-label="Output formats"><span>{PRODUCT.output.human}</span><span>{PRODUCT.output.machine}</span></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="mast"><span>END OF LOG</span><a href="#install">Installation ↑</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .logbook {
+    --night: #171730; --light: #d9d7f6; --amber: #ffca80; --mint: #88dec4;
+    --rule: #d9d7f646; --face: "Unbounded Variable", sans-serif; --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh; color: var(--light); background: var(--night); padding-inline: max(1.15rem, calc((100% - 74rem) / 2));
+  }
+  .mast { display: flex; justify-content: space-between; gap: .65rem 1rem; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--rule); padding: 1.05rem 0; text-transform: uppercase; font: .7rem/1.4 var(--mono); letter-spacing: .09em; }
+  .mast span { color: var(--mint); }
+  .mast a:hover, .get a:not(.release):hover { color: var(--amber); text-decoration-thickness: 2px; }
+  footer.mast { border-bottom: 0; border-top: 1px solid var(--rule); }
+  .title-block { display: grid; grid-template-columns: 1fr minmax(19rem, .53fr); gap: 2rem clamp(1.5rem, 7vw, 7rem); align-items: end; padding: clamp(2rem, 5vw, 4.35rem) 0 clamp(1.75rem, 4vw, 3rem); }
+  .tag { color: var(--amber); font: .73rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .11em; margin: 0; }
+  .tag > span { color: var(--mint); }
+  h1 { display: flex; align-items: baseline; gap: .13em; font: 590 clamp(5.4rem, 13.2vw, 11rem)/.98 var(--face); letter-spacing: -.09em; margin: .08em 0 .08em; }
+  .prompt { font: .58em/1 var(--mono); color: var(--mint); }
+  .cursor { display: inline-block; width: .28em; height: .065em; background: var(--amber); }
+  .lede { font-size: clamp(1.1rem, 2.15vw, 1.7rem); line-height: 1.44; max-width: 29ch; margin: 0; }
+  .get { position: relative; border: 1px solid var(--rule); border-left: 3px solid var(--amber); padding: .8rem clamp(1rem, 2.2vw, 1.45rem) 1.15rem; background: #21213e; }
+  .get .slip { display: flex; justify-content: space-between; padding-bottom: .5rem; border-bottom: 1px dashed var(--rule); }
+  .get h2 { margin-top: .65rem; font-size: 1.12rem; }
+  .get p { font-size: .85rem; margin: .5rem 0; line-height: 1.45; }
+  code { overflow-wrap: anywhere; color: var(--mint); font-size: .83rem; }
+  .release { display: inline-block; margin-top: .45rem; padding: .55em .85em; color: var(--night); background: var(--amber); outline-color: var(--amber); text-decoration: none; font: .75rem/1.35 var(--mono); }
+  .release:hover { background: var(--mint); outline-color: var(--mint); }
+  .recording { margin: 0 0 clamp(3.5rem, 7vw, 6rem); }
+  .record-caption { display: flex; justify-content: space-between; gap: .65rem 1rem; padding: .55rem .85rem; font: .68rem/1.25 var(--mono); letter-spacing: .075em; background: var(--light); color: var(--night); }
+  .recording :global(.demo-frame) { border: 1px solid var(--rule); }
+  .log-layout { display: grid; grid-template-columns: minmax(11rem, .35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin-bottom: clamp(2.4rem, 5vw, 5rem); }
+  .log-nav { align-self: start; position: sticky; top: 1.3rem; padding-top: .85rem; border-top: 2px solid var(--mint); }
+  .log-nav ol { list-style: none; padding: 0; margin: .4rem 0 0; }
+  .log-nav a { display: flex; gap: .6rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding: .65rem .25rem .65rem 0; text-decoration: none; font: .79rem/1.35 var(--mono); }
+  .log-nav a:hover { color: var(--amber); text-decoration: underline; }
+  .log-nav a span { color: var(--mint); }
+  .entries { border-top: 2px solid var(--mint); }
+  .entries section { padding: 1.15rem 0 clamp(1.6rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  h2 { font: 600 clamp(1.2rem, 3vw, 2.3rem)/1.17 var(--face); letter-spacing: -.035em; margin: .45em 0 .7em; }
+  .commands { margin: 0; padding-inline-start: 2.3rem; list-style: decimal-leading-zero; }
+  .commands li { padding: .55rem 0 .6rem .3rem; border-bottom: 1px dashed var(--rule); }
+  .commands li::marker { color: var(--amber); font: .72rem/1.3 var(--mono); }
+  .commands strong, dt { font: 400 .88rem/1.38 var(--mono); }
+  .commands code { display: block; margin-top: .27rem; }
+  .entries-list { margin: 0; }
+  .entries-list > div { display: grid; grid-template-columns: minmax(7rem, .35fr) 1fr; gap: .55rem 1.4rem; padding-block: .65rem; border-top: 1px dashed var(--rule); }
+  dt { color: var(--amber); }
+  dd { margin: 0; }
+  dd p { margin: 0 0 .35rem; line-height: 1.5; }
+  dd small { display: block; margin-top: .35rem; line-height: 1.5; }
+  .output { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+  .output span { border: 1px solid var(--rule); padding: .4rem .55rem; font: .73rem/1.4 var(--mono); }
+  @media (max-width: 720px) {
+    .title-block, .log-layout { grid-template-columns: 1fr; }
+    .log-nav { position: static; }
+    .log-nav ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; }
+  }
+  @media (max-width: 420px) {
+    header.mast span { order: 3; width: 100%; }
+    .entries-list > div { grid-template-columns: 1fr; }
+    .record-caption { font-size: .59rem; }
+  }
+</style>

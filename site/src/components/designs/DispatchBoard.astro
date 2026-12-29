@@ -1,0 +1,235 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+import { DESIGNS } from "../../data/designs";
+
+const direction = DESIGNS.find((design) => design.slug === "dispatch-board")!;
+const jobs: Record<(typeof PRODUCT.capabilities)[number]["id"], string> = {
+  dns: "Browse and reconcile DNS records",
+  ipam: "Find available IP addresses",
+  dhcp: "Reserve an address or check a lease",
+  grid: "Inspect the Grid",
+  automation: "Send results to a script",
+  routing: "List records in the current zone",
+};
+---
+
+<ConceptLayout title={`ib · ${direction.title}`} description={PRODUCT.description} bodyClass={direction.slug}>
+  <div class="board">
+    <header class="topline shell">
+      <a href="../">← Design gallery</a>
+      <span>Operator dispatch / {direction.number}</span>
+      <a href={PRODUCT.repository}>Repository <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="dispatch-title">
+        <div class="ramp">
+          <p class="label"><span class="square" aria-hidden="true"></span> {PRODUCT.project} / CLI</p>
+          <h1 id="dispatch-title">{PRODUCT.command}<span>On the job.</span></h1>
+          <p class="pitch">{PRODUCT.description}</p>
+          <a class="entry" href="#install">Install ib <span aria-hidden="true">↘</span></a>
+        </div>
+
+        <div class="screening">
+          <div class="label strip"><span>Exhibit 01</span><span>CLI demonstration</span></div>
+          <Demo />
+        </div>
+      </section>
+
+      <section class="jobs" aria-labelledby="jobs-title">
+        <header class="section-heading">
+          <div><p class="label">Job index / 01–06</p><h2 id="jobs-title">What’s the job?</h2></div>
+          <p class="notice">Documentation examples<br />Not live work orders</p>
+        </header>
+        <ol class="tickets">
+          {PRODUCT.capabilities.map((item, index) => (
+            <li class:list={["ticket", { featured: index < 2 }]}>
+              <div class="ticket-meta label"><span>Job 0{index + 1}</span><span>{item.title}</span></div>
+              <div class="ticket-copy">
+                <h3>{jobs[item.id]}</h3>
+                <p>{item.body.split("`").map((part, position) => position % 2 ? <code class="inline">{part}</code> : part)}</p>
+              </div>
+              <div class="ticket-example">
+                <code>{item.example}</code>
+                <small>{item.note}</small>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="install" id="install" aria-labelledby="install-title">
+        <div class="pickup">
+          <p class="label">Start here / Setup</p>
+          <h2 id="install-title">Install ib.</h2>
+          <p>{PRODUCT.install.label}</p>
+          <code>{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note}</p>
+          <a href={PRODUCT.readme}>Installation in the README <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="checklist">
+          <h3>First run</h3>
+          <ol>
+            {PRODUCT.firstRun.map((item) => (
+              <li><strong>{item.label}</strong><code>{item.command}</code></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="topline shell">
+      <span>{direction.title} / {PRODUCT.project}</span>
+      <nav aria-label="Project links">
+        <a href={PRODUCT.repository}>Repository <span aria-hidden="true">↗</span></a>
+        <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .board {
+    --stock: #f0e6d7;
+    --ink: #292622;
+    --brick: #a13228;
+    --pine: #245449;
+    --white-stock: #faf2e5;
+    --rule: #b4a797;
+    --display: "Anybody Variable", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh;
+    background: var(--stock);
+    color: var(--ink);
+  }
+
+  .shell { width: min(100% - 3rem, 84rem); margin-inline: auto; }
+  .topline, .label, .notice {
+    font: .72rem/1.45 var(--mono);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem 1.5rem;
+    flex-wrap: wrap;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .topline a:hover, .pickup a:hover { text-decoration-thickness: 2px; }
+  .label { margin: 0; }
+  .square { display: inline-block; width: .64em; height: .64em; margin-right: .25em; background: var(--brick); }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr);
+    align-items: center;
+    gap: clamp(1.75rem, 6vw, 6.5rem);
+    padding-block: clamp(2.6rem, 6vw, 6.75rem);
+    border-bottom: 2px solid var(--ink);
+  }
+  .ramp h1 {
+    font: 900 clamp(7.25rem, 14vw, 13.5rem)/.76 var(--display);
+    letter-spacing: -.105em;
+    color: var(--brick);
+    margin: .16em 0 0;
+  }
+  .ramp h1 span {
+    display: block;
+    margin-top: .56em;
+    font: 800 clamp(2rem, 4.5vw, 5rem)/.94 var(--display);
+    letter-spacing: -.07em;
+    color: var(--ink);
+  }
+  .pitch { font-size: clamp(1rem, 1.45vw, 1.24rem); line-height: 1.52; max-width: 32ch; margin: .95rem 0 1.35rem; }
+  .entry {
+    display: inline-flex;
+    gap: 2rem;
+    align-items: center;
+    padding: .8rem 1rem;
+    min-height: 2.75rem;
+    background: var(--brick);
+    color: var(--white-stock);
+    text-decoration: none;
+    font: .83rem/1.2 var(--mono);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .entry:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .entry:focus-visible { outline-color: var(--ink); }
+  .screening { min-width: 0; border: 1px solid var(--pine); background: var(--white-stock); box-shadow: 6px 6px 0 var(--pine); }
+  .strip { display: flex; justify-content: space-between; gap: .5rem; padding: .65rem .85rem; background: var(--pine); color: var(--white-stock); }
+  .screening :global(.cli-demo figcaption) { margin: 0; padding: .72rem .85rem; border-top: 1px solid var(--pine); }
+
+  .jobs { padding: clamp(3rem, 7vw, 6.5rem) 0; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .75rem 2rem; margin-bottom: 1.5rem; }
+  h2 { margin: .2em 0 0; font: 850 clamp(2.45rem, 7vw, 6.25rem)/.93 var(--display); letter-spacing: -.075em; }
+  .section-heading .label { color: var(--brick); }
+  .notice { margin: 0; border-left: 3px solid var(--brick); padding-left: .65rem; }
+  .tickets { display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr); gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; }
+  .ticket { grid-column: 1 / -1; display: grid; grid-template-columns: 8rem minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.25rem; padding: 1.15rem .3rem; border-bottom: 1px solid var(--rule); min-width: 0; }
+  .ticket-meta { display: flex; flex-direction: column; gap: .3rem; }
+  .ticket-meta span:first-child { color: var(--brick); }
+  .ticket h3, .checklist h3 { margin: 0; font: 770 clamp(1.23rem, 2.5vw, 2rem)/1.05 var(--display); letter-spacing: -.04em; }
+  .ticket p { margin: .4rem 0 0; line-height: 1.5; }
+  code { display: block; font-size: .84rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .ticket-example code { padding: .53rem .65rem; background: var(--white-stock); border-left: 2px solid var(--pine); color: var(--pine); }
+  code.inline { display: inline; font-size: .92em; }
+  .ticket small { display: block; margin-top: .55rem; font-size: .81rem; line-height: 1.45; }
+  .featured {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    gap: .95rem;
+    padding: .9rem clamp(.9rem, 2.4vw, 2rem) 1.35rem;
+    margin-bottom: .5rem;
+    border: 0;
+    background: var(--pine);
+    color: var(--white-stock);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  }
+  .featured:nth-child(2) { background: var(--brick); }
+  .featured .ticket-meta { flex-direction: row; justify-content: space-between; gap: 1rem; padding-bottom: .62rem; border-bottom: 1px dashed currentColor; }
+  .featured .ticket-meta span { color: inherit; }
+  .featured h3 { font-size: clamp(1.8rem, 3.9vw, 3.75rem); line-height: .99; letter-spacing: -.065em; max-width: 14ch; }
+  .featured .ticket-example { margin-top: auto; }
+
+  .install { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); border: 2px solid var(--brick); margin-bottom: clamp(3rem, 7vw, 6.5rem); scroll-margin: 1rem; }
+  .pickup, .checklist { padding: clamp(1.15rem, 3.2vw, 3.1rem); }
+  .pickup { background: var(--brick); color: var(--white-stock); }
+  .pickup h2 { font-size: clamp(2.5rem, 5.2vw, 5rem); }
+  .pickup p:not(.label) { line-height: 1.45; }
+  .pickup code { border-block: 1px dashed currentColor; padding: .68rem 0; }
+  .checklist { background: var(--white-stock); }
+  .checklist ol { margin: .7rem 0 0; padding-left: 1.7rem; }
+  .checklist li { border-bottom: 1px solid var(--rule); padding: .65rem 0 .65rem .3rem; }
+  .checklist li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .checklist li::marker { font: .8rem var(--mono); color: var(--brick); }
+  .checklist li code { margin-top: .2rem; }
+  footer.topline { border-top: 1px solid var(--ink); border-bottom: 0; }
+  footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: .78fr 1.22fr; gap: 1.4rem; }
+    .ticket:not(.featured) { grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr); gap: .85rem; }
+  }
+  @media (max-width: 650px) {
+    .shell { width: calc(100% - 2rem); }
+    .topline > span { order: 1; width: 100%; }
+    .hero, .tickets, .install { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 1.8rem; }
+    .ramp h1 { font-size: clamp(6.25rem, 24vw, 10rem); }
+    .ramp h1 span { font-size: clamp(2.55rem, 10vw, 4.25rem); }
+    .screening { margin-right: 5px; }
+    .featured { margin-bottom: .75rem; }
+    .ticket:not(.featured) { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .ticket:not(.featured) .ticket-meta { flex-direction: row; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry { transition: none; }
+    .entry:hover { transform: none; }
+  }
+</style>

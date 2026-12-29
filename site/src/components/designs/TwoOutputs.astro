@@ -1,0 +1,176 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const jsonCommand = PRODUCT.capabilities.find(({ id }) => id === "automation")!.example;
+const tableCommand = jsonCommand.replace(/ -o json$/, "");
+const csvCommand = jsonCommand.replace(/json$/, "csv");
+const example = {
+  name: "SDDCProd",
+  network: "192.0.2.0/24",
+  network_view: "default",
+  start_addr: "192.0.2.10",
+  end_addr: "192.0.2.30",
+};
+---
+
+<ConceptLayout title="Two Outputs — ib" description={PRODUCT.description} bodyClass="two-outputs">
+  <div class="outputs">
+    <header class="site-top">
+      <a class="signature" href="/designs/" aria-label="ib design gallery">ib <span>/</span> gib</a>
+      <span class="edition">06 / Two Outputs</span>
+      <a href={PRODUCT.repository}>GitHub ↗</a>
+    </header>
+
+    <main>
+      <section aria-labelledby="outputs-title">
+        <div class="intro">
+          <h1 id="outputs-title">One query.<br />Two <em>outputs.</em></h1>
+          <div>
+            <p><strong>ib</strong> is a shell-first CLI for Infoblox DNS and IPAM work, built for operators and automation teams.</p>
+            <a class="button" href="#install">Get ib <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <figure class="comparison">
+          <div class="lane human">
+            <p class="channel"><span>01</span> / FOR OPERATORS</p>
+            <h2>{PRODUCT.output.human}</h2>
+            <div class="specimen">
+              <div class="command"><span aria-hidden="true">$</span><code>{tableCommand}</code></div>
+              <div class="table-window" tabindex="0" role="region" aria-label="Synthetic terminal table, scroll for more columns">
+                <table>
+                  <thead><tr><th scope="col">NAME</th><th scope="col">NETWORK</th><th scope="col">NETWORK VIEW</th><th scope="col">START ADDR</th><th scope="col">END ADDR</th></tr></thead>
+                  <tbody><tr>{Object.values(example).map((value) => <td>{value}</td>)}</tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="lane machine">
+            <p class="channel"><span>02</span> / FOR AUTOMATION</p>
+            <h2>{PRODUCT.output.machine}</h2>
+            <div class="specimen">
+              <div class="command"><span aria-hidden="true">$</span><code>{jsonCommand}</code></div>
+              <pre><code>{JSON.stringify([example], null, 2)}</code></pre>
+            </div>
+            <details>
+              <summary>Show as CSV</summary>
+              <div class="command"><span aria-hidden="true">$</span><code>{csvCommand}</code></div>
+              <pre class="csv" tabindex="0" aria-label="Synthetic CSV output, scroll for more columns"><code>{`${Object.keys(example).join(",")}\n${Object.values(example).join(",")}`}</code></pre>
+            </details>
+          </div>
+          <figcaption>Same synthetic record in each format · Layout simplified for comparison</figcaption>
+        </figure>
+      </section>
+
+      <section class="demo wrap" aria-labelledby="outputs-demo">
+        <div class="kicker"><span>01 / Watch</span><h2 id="outputs-demo">In the terminal</h2></div>
+        <Demo />
+      </section>
+
+      <section class="install" id="install" aria-labelledby="outputs-install">
+        <div class="wrap start">
+          <div>
+            <p class="channel">02 / INSTALL</p>
+            <h2 id="outputs-install">Try it in<br />your shell.</h2>
+            <p class="install-label">{PRODUCT.install.label}</p>
+            <div class="command"><span aria-hidden="true">$</span><code>{PRODUCT.install.command}</code></div>
+            <p><a href={PRODUCT.readme}>{PRODUCT.install.note}</a></p>
+          </div>
+          <div>
+            <h3>First run</h3>
+            <ol class="steps">
+              {PRODUCT.firstRun.map((step, index) => (
+                <li><span aria-hidden="true">0{index + 1}</span><div><strong>{step.label}</strong><code>{step.command}</code></div></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="coverage wrap" aria-labelledby="outputs-capabilities">
+        <div class="kicker"><span>03 / Reference</span><h2 id="outputs-capabilities">The full command set</h2></div>
+        <div class="index">
+          {PRODUCT.capabilities.map((item, index) => (
+            <article>
+              <p class="channel">0{index + 1}</p>
+              <div><h3>{item.title}</h3><p>{item.body}</p></div>
+              <div><code>{item.example}</code><small>{item.note}</small></div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-top">
+      <a href="/designs/">← Design gallery</a>
+      <nav aria-label="Project links"><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></nav>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .outputs{--cream:#f5f2ed;--ink:#222128;--blue:#2648b5;--peach:#f4af90;--mono:"IBM Plex Mono",monospace;--display:"Space Grotesk Variable",sans-serif;--rule:#b8b4af;background:var(--cream);color:var(--ink);line-height:1.52}
+  .site-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem max(1.25rem,calc((100% - 1280px) / 2));min-height:4.3rem;border-bottom:1px solid var(--ink);font:.79rem/1.4 var(--mono)}
+  .site-top a{text-decoration:none}.site-top a:hover{text-decoration:underline}
+  .site-top nav{display:flex;gap:1rem 1.5rem;flex-wrap:wrap}
+  .signature{font:700 1.3rem/1 var(--display);letter-spacing:-.08em}
+  .signature span{color:var(--blue);padding-inline:.2rem}
+  .edition{text-transform:uppercase;letter-spacing:.15em}
+  .intro,.wrap{width:min(1170px,calc(100% - 3rem));margin-inline:auto}
+  .intro{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem 3rem;align-items:end;padding-block:clamp(2.5rem,6vw,6rem) clamp(2.1rem,5vw,4rem)}
+  h1,h2,h3{font-family:var(--display);font-weight:670;letter-spacing:-.06em;line-height:1.02;margin:0}
+  h1{font-size:clamp(3.4rem,9vw,9rem);line-height:.87;letter-spacing:-.09em}
+  h1 em{color:var(--blue);font-style:normal}
+  .intro p{font-size:clamp(1.05rem,1.9vw,1.38rem);max-width:35ch;margin:0 0 1.25rem}
+  .button{display:inline-flex;align-items:center;gap:2.6rem;background:var(--ink);color:var(--cream);padding:.67rem 1rem;text-decoration:none;font:.85rem/1.5 var(--mono)}
+  .button:hover{background:var(--blue)}
+  .button:focus-visible{outline-color:var(--ink)}
+  .comparison{display:grid;grid-template-columns:1fr 1fr;margin:0;border-block:1px solid var(--ink)}
+  .lane{padding:clamp(1.5rem,4vw,3.1rem) clamp(1.25rem,4.5vw,4.5rem);min-width:0}
+  .human{background:var(--peach);color:var(--ink)}
+  .machine{background:var(--blue);color:white;border-left:1px solid var(--ink)}
+  .channel{text-transform:uppercase;letter-spacing:.11em;font:.73rem/1.4 var(--mono);margin:0 0 1rem}
+  .channel span{border:1px solid currentColor;padding:.18em .4em;margin-right:.35em}
+  h2{font-size:clamp(2.05rem,4.3vw,4.3rem)}
+  .lane h2{font-size:clamp(1.45rem,3.1vw,3.45rem)}
+  .specimen{margin-top:1.25rem;border:1px solid var(--ink);background:var(--cream);color:var(--ink)}
+  .command{display:flex;gap:.65rem;padding:.6rem .75rem;font:.78rem/1.45 var(--mono);overflow-wrap:anywhere}
+  .specimen .command{border-bottom:1px solid var(--ink)}
+  .human .command{background:var(--ink);color:var(--cream)}
+  .machine .specimen .command span{color:var(--blue)}
+  pre{margin:0;padding:.8rem;overflow:auto;font-size:.78rem;line-height:1.5}
+  .table-window{overflow:auto;scrollbar-color:var(--ink) var(--peach)}
+  .table-window:focus-visible,summary:focus-visible,.csv:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+  table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font:clamp(.63rem,.83vw,.8rem)/1.3 var(--mono)}
+  th,td{padding:.65rem clamp(.48rem,1vw,.8rem)}
+  th{background:#f6d4c6;border-bottom:1px solid var(--ink)}
+  details{margin-top:.6rem;font:.77rem/1.4 var(--mono)}
+  summary{cursor:pointer;padding:.4rem 0;width:fit-content}
+  details .command,details pre{border:1px solid #b7c4ff}
+  details pre{border-top:0}
+  figcaption{grid-column:1/-1;border-top:1px solid var(--ink);padding:.55rem 1.25rem;text-align:center;font:.7rem/1.4 var(--mono)}
+  .demo,.coverage{padding-block:clamp(2.8rem,7vw,6rem)}
+  .kicker{display:grid;grid-template-columns:minmax(7rem,.27fr) minmax(0,1fr);gap:.65rem 1rem;align-items:baseline;margin-bottom:1.5rem}
+  .kicker span{font:.72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+  .demo :global(.demo-frame){border:1px solid var(--ink)}
+  .install{background:var(--ink);color:var(--cream);padding-block:clamp(2.5rem,6vw,5.2rem)}
+  .start{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,7vw,7rem);align-items:start}
+  .start .command{background:var(--peach);color:var(--ink);width:fit-content}
+  .start p:last-child{font-size:.84rem}
+  .install-label{font:.78rem var(--mono);margin:1.3rem 0 .5rem}
+  h3{font-size:clamp(1.32rem,2.2vw,1.8rem)}
+  .steps{list-style:none;margin:.8rem 0 0;padding:0;border-top:1px solid #817e84}
+  .steps li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.7rem;padding:.7rem 0;border-bottom:1px solid #817e84}
+  .steps li span{color:var(--peach);font:.76rem/1.9 var(--mono)}
+  .steps code{display:block;font-size:.8rem;overflow-wrap:anywhere}
+  .index{border-top:1px solid var(--rule)}
+  .index article{display:grid;grid-template-columns:2.3rem minmax(0,1.12fr) minmax(0,1fr);gap:.5rem 1.1rem;border-bottom:1px solid var(--rule);padding:1.2rem 0}
+  .index p{margin:.5rem 0 0}
+  .index code{color:var(--blue);font-size:.84rem;overflow-wrap:anywhere}
+  .index small{display:block;margin-top:.35rem}
+  footer.site-top{border-bottom:0;border-top:1px solid var(--ink)}
+  @media(max-width:760px){.intro,.start{grid-template-columns:1fr}.comparison{grid-template-columns:1fr}.machine{border-left:0;border-top:1px solid var(--ink)}}
+  @media(max-width:490px){.intro,.wrap{width:calc(100% - 2rem)}.site-top{padding-inline:1rem}.edition{display:none}.kicker{grid-template-columns:1fr}.index article{grid-template-columns:1.4rem minmax(0,1fr)}.index article>div:last-child{grid-column:2}}
+</style>

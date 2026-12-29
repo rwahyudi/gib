@@ -1,0 +1,129 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="Rack Face — ib" description={PRODUCT.description} bodyClass="rack-face">
+  <div class="rack">
+    <header class="top">
+      <a href="/designs/" class="back">← Design gallery</a>
+      <span class="plate-id">gib / 07</span>
+      <nav aria-label="Page links"><a href="#install">Install</a><a href={PRODUCT.repository}>GitHub ↗</a></nav>
+    </header>
+
+    <main class="cabinet">
+      <section class="bay overview" aria-labelledby="rack-title">
+        <span class="rack-ear left" aria-hidden="true"></span><span class="rack-ear right" aria-hidden="true"></span>
+        <div class="bay-label"><span>01 / Operator console</span><span>Static product overview · Not live telemetry</span></div>
+        <div class="front">
+          <div class="identity">
+            <p class="label">Infoblox command line</p>
+            <h1 id="rack-title">ib<span aria-hidden="true">_</span></h1>
+            <p class="lede">A shell-first CLI for Infoblox DNS and IPAM work, built for operators and automation teams.</p>
+            <a class="install-key" href="#install">Install ib <span aria-hidden="true">↓</span></a>
+            <div class="vents" aria-hidden="true"></div>
+          </div>
+          <div class="display">
+            <div class="bezel-label"><span>Terminal playback</span><span>README / DEMO</span></div>
+            <Demo caption="Project README recording · Not a live Grid connection." />
+          </div>
+        </div>
+      </section>
+
+      <section class="bay install" id="install" aria-labelledby="rack-install">
+        <span class="rack-ear left" aria-hidden="true"></span><span class="rack-ear right" aria-hidden="true"></span>
+        <div class="bay-label"><span>02 / Setup</span><span>Install &amp; configure</span></div>
+        <div class="setup">
+          <div>
+            <h2 id="rack-install">Put ib to work.</h2>
+            <p class="label install-label">{PRODUCT.install.label}</p>
+            <div class="slot"><span aria-hidden="true">$</span><code>{PRODUCT.install.command}</code></div>
+            <p class="readme"><a href={PRODUCT.readme}>{PRODUCT.install.note}</a></p>
+          </div>
+          <div>
+            <h3 class="label">First run</h3>
+            <ol class="steps">
+              {PRODUCT.firstRun.map((step, index) => (
+                <li><span class="socket" aria-hidden="true">0{index + 1}</span><div><strong>{step.label}</strong><code>{step.command}</code></div></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="bay functions" aria-labelledby="rack-functions">
+        <span class="rack-ear left" aria-hidden="true"></span><span class="rack-ear right" aria-hidden="true"></span>
+        <div class="bay-label"><span>03 / Reference</span><span>Command families</span></div>
+        <h2 id="rack-functions">At the console.</h2>
+        <div class="ports">
+          {PRODUCT.capabilities.map((item, index) => (
+            <article class="port">
+              <span class="socket" aria-hidden="true">0{index + 1}</span>
+              <div><h3>{item.title}</h3><p>{item.body}</p></div>
+              <div><div class="slot"><code>{item.example}</code></div><small>{item.note}</small></div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="top">
+      <a href="/designs/">← Design gallery</a>
+      <nav aria-label="Project links"><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></nav>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .rack{--ground:#171d21;--steel:#303c43;--light:#e7ebe9;--amber:#ffc86b;--mono:"IBM Plex Mono",monospace;--display:"Chakra Petch",sans-serif;--cavity:#0d1316;--edge:#68767d;color:var(--light);background:var(--ground);line-height:1.55;min-height:100vh}
+  .cabinet,.top{width:min(1280px,calc(100% - 3rem));margin-inline:auto}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.95rem 0;min-height:4.25rem;font:.77rem/1.4 var(--mono)}
+  .top nav{display:flex;flex-wrap:wrap;gap:.7rem 1.45rem}
+  .top a{text-decoration:none}.top a:hover{text-decoration:underline;color:var(--amber)}
+  .plate-id{color:#b3c1c6;text-transform:uppercase;letter-spacing:.18em}
+  .cabinet{position:relative;padding:clamp(.5rem,1.3vw,1.1rem);background:var(--cavity);border:1px solid #566469;border-radius:.3rem;box-shadow:inset 0 0 0 .32rem #20292d,0 1rem 3rem #090d10}
+  .bay{position:relative;padding:0 clamp(1.8rem,4.1vw,3.8rem) clamp(1.2rem,3vw,2.6rem);background:var(--steel);border-top:1px solid var(--edge);border-bottom:1px solid #090f13;box-shadow:0 .25rem 0 #0b1114}
+  .bay+.bay{margin-top:.8rem}
+  .rack-ear{width:clamp(1.1rem,2.4vw,2rem);position:absolute;top:0;bottom:0;background:#242e34;box-shadow:inset 1px 0 #4b5a62,inset -1px 0 #1b2429;pointer-events:none}
+  .rack-ear.left{left:0}.rack-ear.right{right:0}
+  .rack-ear::before,.rack-ear::after{content:"";position:absolute;left:50%;width:clamp(.49rem,.9vw,.8rem);aspect-ratio:1;border-radius:50%;transform:translateX(-50%) rotate(-28deg);border:1px solid #0d1418;background:linear-gradient(0deg,#7e8b91 42%,#222c32 43% 58%,#5a676c 59%);box-shadow:0 1px 2px #090e11}
+  .rack-ear::before{top:.59rem}.rack-ear::after{bottom:.59rem}
+  .bay-label,.bezel-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;text-transform:uppercase;letter-spacing:.12em;font:.7rem/1.3 var(--mono)}
+  .bay-label{border-bottom:1px solid var(--edge);padding:.85rem 0;margin-bottom:clamp(1rem,2.75vw,2.1rem)}
+  .bay-label span:first-child{color:var(--amber)}
+  .front{display:grid;grid-template-columns:minmax(11rem,.51fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);align-items:start}
+  .label{margin:0 0 .45rem;font:.7rem/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1;letter-spacing:-.055em;margin:0}
+  h1{font-size:clamp(6rem,15.5vw,13rem);line-height:.81;color:var(--light)}
+  h1 span{color:var(--amber);font-size:.58em}
+  h2{font-size:clamp(2.25rem,5vw,4.5rem)}
+  h3{font-size:clamp(1.25rem,2vw,1.65rem)}
+  .lede{max-width:33ch;font-size:clamp(1rem,1.5vw,1.16rem);margin:1.3rem 0}
+  .install-key{display:inline-flex;gap:2rem;align-items:center;background:var(--amber);color:var(--ground);padding:.65rem .82rem;text-decoration:none;font:.84rem/1.5 var(--mono);border:1px solid #ffe6ba;box-shadow:0 3px 0 #99632b,0 4px 2px var(--cavity);border-radius:.12rem}
+  .install-key:hover{background:#ffe1a8}
+  .install-key:focus-visible{outline-color:var(--amber)}
+  .vents{margin-top:clamp(1.5rem,4vw,3.5rem);height:1.15rem;max-width:16rem;background:repeating-linear-gradient(90deg,#10181c 0 .34rem,#141d21 .34rem .43rem,#59696f .43rem .49rem,transparent .49rem .74rem);border-block:1px solid #3d4a51}
+  .display{min-width:0;padding:clamp(.55rem,1.55vw,1.25rem);background:var(--cavity);border:1px solid #79888d;box-shadow:0 0 0 .19rem #212b30,inset 0 0 0 .16rem #202b30;border-radius:.23rem}
+  .bezel-label{margin-bottom:.65rem;color:#b3c1c6}
+  .bezel-label span:first-child{color:var(--amber)}
+  .display :global(.demo-frame){border:1px solid #4b6066}
+  .display :global(figcaption){color:#d1dcda}
+  .setup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+  .install-label{margin-top:1rem}
+  .slot{display:flex;gap:.55rem;align-items:baseline;background:var(--cavity);border:1px solid #5a6b73;border-top-color:#10171b;border-left-color:#10171b;padding:.56rem .7rem;color:var(--light);font:.78rem/1.45 var(--mono);overflow-wrap:anywhere}
+  .slot span{color:var(--amber)}
+  .readme{font-size:.84rem;margin:.65rem 0 0}
+  .readme a:hover{color:var(--amber)}
+  .steps{margin:.75rem 0 0;padding:0;list-style:none}
+  .steps li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.8rem;align-items:start;padding:.55rem 0;border-top:1px solid var(--edge)}
+  .socket{display:grid;place-items:center;width:1.85rem;height:1.65rem;border:1px solid #707e85;border-radius:.14rem;background:var(--ground);color:var(--amber);font:.69rem/1 var(--mono);box-shadow:inset 0 .14rem .1rem #0f171a}
+  .steps code{display:block;font-size:.81rem;overflow-wrap:anywhere}
+  .steps strong{font-size:.92rem}
+  .ports{margin-top:1.2rem;border-top:1px solid var(--edge)}
+  .port{display:grid;grid-template-columns:2rem minmax(0,1.1fr) minmax(0,.9fr);gap:.7rem 1.15rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--edge)}
+  .port p{margin:.35rem 0 0}
+  .port small{display:block;margin-top:.35rem;color:#d6ddde}
+  @media(max-width:760px){.front,.setup{grid-template-columns:1fr}.front{gap:1.45rem}.vents{margin-top:1.25rem}.port{grid-template-columns:2rem minmax(0,1fr)}.port>div:last-child{grid-column:2}}
+  @media(max-width:450px){.cabinet,.top{width:calc(100% - 1.1rem)}.bay{padding-inline:1.4rem}.plate-id{display:none}.bay-label,.bezel-label{font-size:.61rem}.top{padding-inline:.28rem}.port{gap:.6rem}.port p,.port small{font-size:.86rem}}
+</style>

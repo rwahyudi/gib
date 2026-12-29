@@ -1,0 +1,167 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const [dns, ipam, ...utilities] = PRODUCT.capabilities;
+const divisions = [0, 64, 128, 192];
+---
+
+<ConceptLayout title="ib · Address Plot" description={PRODUCT.description} bodyClass="address-plot">
+  <div class="plan">
+    <header class="survey">
+      <a href="/">← Design gallery</a>
+      <span><b aria-hidden="true">◩</b> GIB FIELD PLAN / 11</span>
+      <a href={PRODUCT.repository}>Repository ↗</a>
+    </header>
+    <main>
+      <section class="first-sheet" aria-labelledby="plot-title">
+        <div class="heading">
+          <p class="micro">Infoblox / Command-line tool</p>
+          <h1 id="plot-title">{PRODUCT.command}<span aria-hidden="true">_</span></h1>
+          <p class="lead">{PRODUCT.description}</p>
+          <div class="actions"><a class="action" href="#install">Install ib ↓</a><a href={PRODUCT.releases}>Latest release ↗</a></div>
+        </div>
+
+        <figure class="plot">
+          <div class="plot-head">
+            <span class="micro">Fig. A / Illustrative CIDR</span>
+            <code>192.0.2.0/24</code>
+          </div>
+          <div class="address-grid" aria-hidden="true">
+            {divisions.map((start) => (
+              <div class="division">
+                <span>{`.${start} — .${start + 63}`}</span>
+                <div class="cells">{Array.from({ length: 64 }, () => <i></i>)}</div>
+              </div>
+            ))}
+          </div>
+          <figcaption>Documentation range, divided into four groups of 64 addresses. No allocation or availability data.</figcaption>
+        </figure>
+
+        <nav class="twinned" aria-label="Core capabilities">
+          <a href={`#${dns.id}`}><span class="micro">01 / Names</span><strong>{dns.title}</strong><span class="arrow" aria-hidden="true">↘</span></a>
+          <a href={`#${ipam.id}`}><span class="micro">02 / Addresses</span><strong>{ipam.title}</strong><span class="arrow" aria-hidden="true">↘</span></a>
+        </nav>
+      </section>
+
+      <section class="terminal" aria-labelledby="terminal-title">
+        <div class="terminal-label"><p class="micro">Fig. B</p><h2 id="terminal-title">At the terminal</h2></div>
+        <Demo />
+      </section>
+
+      <section class="register" aria-labelledby="register-title">
+        <p class="micro">Plan notes / 01–06</p>
+        <h2 id="register-title">The working set</h2>
+        <div class="primary">
+          {[dns, ipam].map((item, index) => (
+            <article id={item.id}>
+              <span class="micro" aria-hidden="true">0{index + 1}</span>
+              <h3>{item.title}</h3><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small>
+            </article>
+          ))}
+        </div>
+        <dl class="utilities">
+          {utilities.map((item, index) => (
+            <div id={item.id}>
+              <dt><span class="micro" aria-hidden="true">0{index + 3}</span> {item.title}</dt>
+              <dd><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="setup" id="install" aria-labelledby="setup-title">
+        <div>
+          <p class="micro">Set the starting point</p>
+          <h2 id="setup-title">Install ib</h2>
+          <p>{PRODUCT.install.label}</p>
+          <code>{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>Open the README ↗</a></p>
+        </div>
+        <div>
+          <h3>First run</h3>
+          <ol>{PRODUCT.firstRun.map((item) => <li><strong>{item.label}</strong><code>{item.command}</code></li>)}</ol>
+        </div>
+      </section>
+    </main>
+    <footer class="survey"><span><b aria-hidden="true">◩</b> GIB FIELD PLAN</span><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .plan {
+    --stock: #f3f5f0; --teal: #133a38; --lime: #cbea68; --rust: #9d472f;
+    --rule: #133a3854; --soft: #133a3812; --face: "Archivo Variable", sans-serif; --mono: "IBM Plex Mono", monospace;
+    color: var(--teal); background: var(--stock); padding-inline: max(1.15rem, calc((100% - 75rem) / 2)); min-height: 100vh;
+  }
+  .survey { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; padding-block: .95rem; border-bottom: 1px solid var(--teal); font: .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+  .survey b { margin-right: .25em; color: var(--rust); }
+  footer.survey { border-top: 1px solid var(--teal); border-bottom: 0; }
+  a:hover { text-decoration-thickness: 2px; }
+  .first-sheet { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 6vw, 6rem); padding-top: clamp(2.15rem, 6vw, 4.6rem); }
+  .heading { align-self: center; }
+  .micro { font: .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+  .heading .micro, .register .micro { color: var(--rust); }
+  h1 { margin: .06em 0 .06em; font: 850 clamp(7.45rem, 18vw, 16rem)/.87 var(--face); letter-spacing: -.095em; }
+  h1 span { color: var(--rust); font-size: .35em; margin-left: .1em; }
+  .lead { font-size: clamp(1.15rem, 2.3vw, 1.75rem); line-height: 1.36; max-width: 30ch; margin: 1rem 0; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; font: .78rem/1.35 var(--mono); }
+  .action { background: var(--lime); border: 1px solid var(--teal); box-shadow: 3px 3px 0 var(--teal); padding: .65rem .95rem; text-decoration: none; }
+  .action:hover { background: var(--teal); color: var(--stock); outline-color: var(--teal); }
+  .plot { margin: 0; align-self: center; border: 1px solid var(--teal); position: relative; background: var(--soft); }
+  .plot::before, .plot::after { content: "+"; position: absolute; background: var(--stock); color: var(--rust); font: .85rem/1 var(--mono); }
+  .plot::before { left: -.26rem; top: -.44rem; }
+  .plot::after { right: -.26rem; bottom: -.44rem; }
+  .plot-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; padding: .55rem .75rem; background: var(--teal); color: var(--stock); }
+  .plot-head code { color: var(--lime); }
+  .address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .55rem; }
+  .division { border: 1px solid var(--rule); display: grid; gap: .3rem; padding: .42rem; background: var(--stock); }
+  .division > span { color: var(--rust); font: .63rem/1.25 var(--mono); }
+  .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(2px, .31vw, 4px); }
+  .cells i { aspect-ratio: 2.35; background: var(--lime); border: 1px solid var(--rule); }
+  figcaption { padding: .25rem .75rem .7rem; font: .71rem/1.4 var(--mono); }
+  .twinned { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--teal); margin-top: clamp(1.55rem, 4vw, 3.25rem); }
+  .twinned a { position: relative; display: grid; padding: .85rem clamp(.65rem, 2.5vw, 1.5rem); gap: .3rem; text-decoration: none; }
+  .twinned a + a { border-left: 1px solid var(--teal); }
+  .twinned a:hover { background: var(--lime); }
+  .twinned a:focus-visible { z-index: 1; outline-offset: -4px; }
+  .twinned strong { font: 780 clamp(1.25rem, 3.4vw, 2.6rem)/1 var(--face); letter-spacing: -.035em; padding-right: 1em; }
+  .arrow { position: absolute; bottom: .65rem; right: clamp(.5rem, 2vw, 1.2rem); font: clamp(1rem, 3vw, 2rem)/1 var(--mono); color: var(--rust); }
+  .terminal { display: grid; grid-template-columns: minmax(7.5rem, .23fr) minmax(0, 1fr); gap: .85rem clamp(1rem, 3vw, 2.5rem); margin-top: clamp(1.65rem, 4vw, 3.4rem); }
+  .terminal-label { border-top: 1px solid var(--rust); padding-top: .55rem; }
+  .terminal-label h2 { font-size: clamp(1.2rem, 2.3vw, 2rem); }
+  .terminal :global(.demo-frame) { outline: 1px solid var(--teal); outline-offset: 3px; }
+  h2 { margin: .25em 0 .5em; font: 800 clamp(2.35rem, 5.6vw, 4.75rem)/.99 var(--face); letter-spacing: -.05em; }
+  .register { margin: clamp(3rem, 7vw, 6rem) 0; }
+  .primary { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--teal); background: var(--lime); }
+  .primary article { padding: clamp(.95rem, 3vw, 1.75rem); scroll-margin-top: 1rem; }
+  .primary article + article { border-left: 1px solid var(--teal); }
+  .primary .micro { color: var(--teal); }
+  h3 { font: 790 clamp(1.45rem, 3.2vw, 2.4rem)/1.02 var(--face); letter-spacing: -.035em; margin: .27em 0; }
+  .primary p, .utilities p, .setup p:not(.micro) { line-height: 1.52; margin: .6rem 0; }
+  code { overflow-wrap: anywhere; font-size: .81rem; }
+  small { display: block; margin-top: .55rem; line-height: 1.5; }
+  .utilities { margin: 0; }
+  .utilities > div { display: grid; grid-template-columns: minmax(8rem, .47fr) 1fr; gap: .35rem 1.2rem; padding-block: .65rem; border-bottom: 1px solid var(--rule); }
+  dt { font-weight: 750; padding-top: .6rem; }
+  dt span { margin-right: .35em; }
+  dd { margin: 0; }
+  .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; background: var(--teal); color: var(--stock); padding: clamp(1rem, 4vw, 2.75rem); margin-bottom: 2rem; }
+  .setup code { display: block; color: var(--lime); }
+  .setup ol { padding-inline-start: 1.25rem; margin-bottom: 0; }
+  .setup li { padding: .3rem 0 .5rem .25rem; border-bottom: 1px solid #f3f5f04d; }
+  .setup li code { margin-top: .26rem; }
+  @media (max-width: 690px) {
+    .first-sheet, .terminal { grid-template-columns: 1fr; }
+    .first-sheet { row-gap: 1.5rem; }
+    .twinned { margin-top: 0; }
+    .terminal-label { display: flex; align-items: baseline; gap: .75rem; }
+  }
+  @media (max-width: 510px) {
+    header.survey > span { order: 3; width: 100%; }
+    .primary, .setup, .utilities > div { grid-template-columns: 1fr; }
+    .primary article + article { border-left: 0; border-top: 1px solid var(--teal); }
+    .utilities p { margin-top: .2rem; }
+  }
+</style>

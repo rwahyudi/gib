@@ -1,0 +1,88 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="ib · The Infoblox Handbill" description={PRODUCT.description} bodyClass="fillmore-handbill">
+  <main class="stock">
+    <header class="pressline"><a href="../">← Design gallery</a><span>GIB / FIELD PRINT 01</span><a href={PRODUCT.repository}>Repository ↗</a></header>
+    <section class="poster" aria-labelledby="poster-title">
+      <div class="poster-top"><span>DNS</span><span aria-hidden="true">✶</span><span>IPAM</span></div>
+      <div class="print">
+        <svg class="sun" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><pattern id="handbill-ink" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#421b26" opacity=".4"/></pattern></defs>
+          <path d="M200 0 227 76 281 18 278 98 349 66 313 138 391 130 331 182 400 200 331 218 391 270 313 262 349 334 278 302 281 382 227 324 200 400 173 324 119 382 122 302 51 334 87 262 9 270 69 218 0 200 69 182 9 130 87 138 51 66 122 98 119 18 173 76Z" fill="#f46a44"/>
+          <circle cx="200" cy="200" r="123" fill="#ffe6a8" stroke="#421b26" stroke-width="2"/>
+          <circle cx="200" cy="200" r="116" fill="url(#handbill-ink)" stroke="#421b26"/>
+        </svg>
+        <h1 id="poster-title">{PRODUCT.command}</h1>
+      </div>
+      <div class="billing">
+        <p class="edition">The Infoblox handbill</p>
+        <p class="pitch">{PRODUCT.description}</p>
+        <a class="ticket" href="#install">Get ib <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="screening" aria-labelledby="screening-title">
+      <div class="section-label"><span>FIG. 01</span><h2 id="screening-title">At the terminal</h2></div>
+      <Demo />
+    </section>
+    <section class="program" aria-labelledby="program-title">
+      <p class="edition">Printed program / 01–06</p>
+      <h2 id="program-title">The working set.</h2>
+      <ol>
+        {PRODUCT.capabilities.map((item, index) => (
+          <li>
+            <span class="number" aria-hidden="true">0{index + 1}</span>
+            <div><h3>{item.title}</h3><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div>
+        <p class="edition">Tear-off / keep this</p>
+        <h2 id="install-title">Get ib.</h2>
+        <p>{PRODUCT.install.label}</p>
+        <code>{PRODUCT.install.command}</code>
+        <p>{PRODUCT.install.note}</p>
+        <a href={PRODUCT.readme}>Open the README ↗</a>
+      </div>
+      <div>
+        <h3>First run</h3>
+        <ol>{PRODUCT.firstRun.map((item) => <li><b>{item.label}</b><code>{item.command}</code></li>)}</ol>
+      </div>
+    </section>
+    <footer class="pressline"><span>{PRODUCT.project} / END OF PRINT</span><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </main>
+</ConceptLayout>
+
+<style>
+  .stock{--wine:#421b26;--paper:#ffe6a8;--coral:#f46a44;--green:#19453e;--display:"Fraunces Variable",Georgia,serif;--mono:"IBM Plex Mono",monospace;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h96v96H0z' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");color:var(--wine);min-height:100vh;padding:0 max(1.2rem,calc((100% - 76rem)/2));overflow:hidden}
+  .pressline,.poster-top,.section-label{display:flex;justify-content:space-between;align-items:center;gap:1rem;font: .76rem/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+  .pressline{padding:1rem 0;flex-wrap:wrap}.pressline a:hover,.install a:hover{text-decoration-thickness:3px}
+  .poster{position:relative;border:2px solid;padding:clamp(.85rem,3vw,2.5rem);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--wine)}
+  .poster::before,.poster::after{content:"⊕";position:absolute;font:1.1rem/1 var(--mono);background:var(--paper);padding:.14rem}.poster::before{left:-.6rem;top:-.58rem}.poster::after{right:-.6rem;bottom:-.58rem}
+  .poster-top{font-weight:bold;font-size:clamp(1rem,3vw,2.2rem);line-height:1;border-bottom:1px solid;padding:.15rem .4rem .7rem}
+  .print{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(13rem,38vw,29rem)}
+  .sun{position:absolute;width:clamp(13rem,38vw,29rem);height:auto;z-index:-1;transform:rotate(-9deg)}
+  h1{font:900 clamp(10rem,33vw,26rem)/.77 var(--display);letter-spacing:-.12em;margin:0;padding:0 .13em .1em 0;transform:rotate(-8deg) skew(-7deg);text-shadow:.025em .018em var(--paper),.045em .032em var(--green)}
+  .billing{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:1.4rem;border-top:1px solid;padding:clamp(.9rem,2vw,1.5rem) .4rem .2rem}
+  .edition{font:.73rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .4rem}
+  .pitch{grid-column:1;max-width:29ch;margin:0;font:750 clamp(1.24rem,3vw,2.6rem)/1.05 var(--display)}
+  .ticket{grid-column:2;grid-row:1/3;text-decoration:none;font:850 clamp(1rem,2.8vw,1.8rem)/1 var(--display);white-space:nowrap;background:var(--coral);padding:.75em .95em;border:1px solid;box-shadow:4px 4px 0 var(--wine)}.ticket:hover{background:var(--paper)}
+  .screening{margin:clamp(2.6rem,6vw,5rem) auto;max-width:67rem}.section-label{border-top:2px solid;border-bottom:1px solid;padding:.55rem 0;margin-bottom:.8rem}.section-label h2{margin:0;font:inherit;font-weight:bold}
+  .screening :global(.demo-frame){border:5px solid var(--green);box-shadow:5px 5px 0 var(--coral)}
+  .program{background:var(--green);color:var(--paper);padding:clamp(1.1rem,4.5vw,4.2rem);border:4px double var(--paper);outline:2px solid var(--green)}
+  .program h2,.install h2{margin:.12em 0 .32em;font:900 clamp(2.65rem,7vw,6rem)/.92 var(--display);letter-spacing:-.04em}
+  .program ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1rem,4vw,3rem)}
+  .program li{border-top:1px solid;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1rem 0}
+  .program h3,.install h3{margin:0;font:760 clamp(1.4rem,3vw,2rem)/1.04 var(--display)}
+  .program p:not(.edition),.install p:not(.edition){line-height:1.48;margin:.6rem 0}
+  .number{font:1rem/1 var(--mono);color:var(--coral)}
+  code{display:block;overflow-wrap:anywhere;font-size:.84rem}.program small{display:block;margin:.55rem 0 0;line-height:1.45}
+  .install{margin-top:4rem;border-top:3px dashed;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;padding:1.8rem .2rem 2rem}.install h3{margin:.35rem 0 1.2rem}.install ol{padding-left:1.4rem;margin:0}.install li{margin:0 0 .85rem}.install li code{margin-top:.24rem}.install code{border-left:3px solid var(--coral);padding-left:.55rem}
+  footer{border-top:1px solid}
+  @media(max-width:640px){.program ol,.install{grid-template-columns:1fr}.pressline{gap:.6rem;font-size:.68rem}.pressline span{order:3;width:100%}.poster-top{font-size:.85rem}.billing{align-items:center}.pitch{font-size:1.15rem}.ticket{align-self:end}}
+</style>

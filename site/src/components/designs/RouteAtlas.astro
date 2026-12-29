@@ -1,0 +1,85 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="ib · Route Atlas" description={PRODUCT.description} bodyClass="route-atlas">
+  <main class="atlas">
+    <header class="atlas-header">
+      <a href="../">← Design gallery</a><span>GIB / OPERATIONS ATLAS</span><a href={PRODUCT.repository}>Repository ↗</a>
+    </header>
+    <div class="intro">
+      <section class="hero" aria-labelledby="title">
+        <span class="coordinate"><i></i> ATLAS 03 / INFOBLOX OPERATIONS</span>
+        <h1 id="title">{PRODUCT.command}<small>Route<br />Atlas</small></h1>
+        <p>{PRODUCT.description}</p>
+        <a class="pass" href="#install">Install ib <span aria-hidden="true">↘</span></a>
+      </section>
+      <section class="schematic" aria-labelledby="map-title">
+        <header><h2 id="map-title">Context &amp; server routes</h2><span>SCHEMATIC / NOT LIVE</span></header>
+        <h3>DNS context</h3>
+        <ol class="stations"><li>Profile</li><li>DNS view</li><li>Zone</li></ol>
+        <h3>WAPI destinations</h3>
+        <dl class="destinations">
+          <div class="primary"><dt>Writes and next-IP</dt><dd>Primary Grid Master</dd></div>
+          <div class="candidate"><dt>Read-only requests</dt><dd>Validated Grid Master Candidate, if configured; otherwise the primary</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="field">
+      <nav class="line-index" aria-label="Capability stations">
+        <p class="coordinate">LINE INDEX</p>
+        <ol>{PRODUCT.capabilities.map((item, index) => <li><a href={`#${item.id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.title}</a></li>)}</ol>
+      </nav>
+      <section class="terminal" aria-labelledby="terminal-title"><div class="map-heading"><span>FIG. A</span><h2 id="terminal-title">At the terminal</h2></div><Demo /></section>
+    </div>
+    <section class="routes" aria-labelledby="routes-title">
+      <div class="map-heading"><span>FIG. B</span><h2 id="routes-title">Route directory</h2></div>
+      <ol>{PRODUCT.capabilities.map((item, index) => (
+        <li id={item.id}>
+          <span class="route-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div><h3>{item.title}</h3><p>{item.body}</p></div>
+          <div class="route-example"><code>{item.example}</code><small>{item.note}</small></div>
+        </li>
+      ))}</ol>
+    </section>
+    <section class="departure" id="install" aria-labelledby="install-title">
+      <div>
+        <p class="coordinate">BOARDING / INSTALL</p>
+        <h2 id="install-title">Start here</h2>
+        <p>{PRODUCT.install.label}</p>
+        <code>{PRODUCT.install.command}</code>
+        <p>{PRODUCT.install.note}</p><a href={PRODUCT.readme}>README ↗</a>
+      </div>
+      <div>
+        <h3>First run</h3>
+        <ol>{PRODUCT.firstRun.map((item) => <li><b>{item.label}</b><code>{item.command}</code></li>)}</ol>
+      </div>
+    </section>
+    <footer class="atlas-header"><span>GIB / END OF ATLAS</span><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a></footer>
+  </main>
+</ConceptLayout>
+
+<style>
+  .atlas{--paper:#f6f3e9;--navy:#16324f;--blue:#2859a5;--red:#a33e24;--display:"Barlow Condensed",sans-serif;--mono:"IBM Plex Mono",monospace;background:var(--paper);color:var(--navy);min-height:100vh;padding:0 max(1rem,calc((100% - 78rem)/2))}
+  .atlas-header{display:flex;justify-content:space-between;gap:.7rem 1rem;flex-wrap:wrap;border-bottom:1px solid;padding:1rem 0;font:.72rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}.atlas-header a:hover,.departure a:hover{text-decoration-thickness:3px}
+  .intro{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1rem,4vw,4rem);align-items:center;margin:clamp(1.35rem,4vw,3.75rem) 0}
+  .hero{position:relative;padding-left:clamp(.75rem,2.5vw,2rem);border-left:4px solid var(--navy)}
+  .coordinate{font:.7rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0}.coordinate i{display:inline-block;width:.7em;height:.7em;background:var(--red);margin-right:.25rem;border-radius:50%}
+  h1{display:flex;gap:.18em;align-items:end;margin:.05em 0 .12em;font:700 clamp(6rem,15vw,12rem)/.7 var(--display);letter-spacing:-.055em}h1 small{font-size:.32em;letter-spacing:-.025em;line-height:.83;text-transform:uppercase;padding-bottom:.1em}
+  .hero p{max-width:34ch;font:650 clamp(1rem,2vw,1.3rem)/1.35 "Public Sans Variable",sans-serif;margin:1.3rem 0}
+  .pass{display:inline-flex;gap:1.5em;align-items:center;background:var(--red);color:var(--paper);padding:.5em .75em;font:700 1.34rem/1 var(--display);text-transform:uppercase;text-decoration:none}.pass:hover{background:var(--navy)}.pass:focus-visible{outline-color:var(--navy)}
+  .schematic{padding:clamp(.8rem,2.4vw,1.65rem);border:1px solid;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 0h22M0 0v22' stroke='%2316324f' stroke-opacity='.15'/%3E%3C/svg%3E")}
+  .schematic header{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;border-bottom:1px solid;padding-bottom:.6rem}.schematic h2,.schematic h3{margin:0;font:700 1.7rem/1 var(--display);text-transform:uppercase}.schematic header span{font:.66rem/1 var(--mono)}.schematic h3{font-size:1.14rem;margin:1.15rem 0 .6rem}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:.6rem 0 1.2rem;padding:0;list-style:none;text-align:center;color:var(--blue);font:700 1.15rem/1 var(--display);text-transform:uppercase}.stations::before{content:"";position:absolute;height:4px;background:currentColor;top:.39rem;left:16.66%;right:16.66%}.stations li{position:relative}.stations li::before{content:"";display:block;margin:0 auto .45rem;width:.95rem;height:.95rem;background:var(--paper);border:3px solid var(--blue);border-radius:50%}
+  .destinations{display:grid;gap:.6rem;margin:0}.destinations div{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:.35rem .7rem;padding:.55rem .65rem;background:var(--paper);border-left:5px solid;font-size:.88rem;line-height:1.35}.destinations .primary{border-color:var(--red)}.destinations .candidate{border-color:var(--blue);border-left-style:dashed}.destinations dt{font-weight:800}.destinations dd{margin:0}
+  .field{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:clamp(1rem,4vw,3rem);align-items:start}.line-index{padding:1rem;border-top:4px solid var(--blue);background:#ebe9de}.line-index ol{list-style:none;margin:.65rem 0 0;padding:0}.line-index li{position:relative}.line-index li:not(:last-child)::before{content:"";position:absolute;left:.83rem;top:50%;height:100%;width:3px;background:var(--blue)}.line-index a{display:flex;position:relative;align-items:center;gap:.55rem;font:700 1.2rem/1 var(--display);padding:.27rem 0;text-decoration:none}.line-index a:hover{text-decoration:underline}.line-index a span{width:1.8rem;height:1.8rem;display:grid;place-items:center;border:2px solid var(--blue);border-radius:50%;background:var(--paper);color:var(--blue);font:.7rem/1 var(--mono)}
+  .map-heading{display:flex;align-items:baseline;gap:1rem;border-top:4px solid;border-bottom:1px solid;padding:.55rem 0;margin-bottom:.66rem}.map-heading > span{font:.7rem/1.3 var(--mono)}.map-heading h2,.departure h2{font:700 clamp(1.8rem,4vw,3rem)/.9 var(--display);text-transform:uppercase;margin:0}
+  .terminal :global(.demo-frame){border:2px solid var(--navy)}
+  .routes{margin-top:clamp(2rem,6vw,4rem)}.routes ol{list-style:none;margin:0;padding:0}.routes li{display:grid;grid-template-columns:2.5rem minmax(0,1fr) minmax(0,1.1fr);gap:1rem;border-bottom:1px solid #8491a0;padding:.9rem 0;scroll-margin-top:1rem}.routes li:target{outline:2px solid var(--blue);outline-offset:3px}.route-number{display:grid;place-items:center;align-self:start;border-radius:50%;width:2.1rem;height:2.1rem;background:var(--blue);color:var(--paper);font:.8rem/1 var(--mono)}.routes h3,.departure h3{font:700 1.65rem/1 var(--display);margin:0;text-transform:uppercase}.routes p,.departure p:not(.coordinate){line-height:1.48;margin:.38rem 0}.routes small{display:block;margin-top:.55rem;line-height:1.4}
+  code{display:block;font-size:.82rem;overflow-wrap:anywhere}.route-example{border-left:2px solid var(--blue);padding:.2rem 0 .2rem .65rem}
+  .departure{margin-top:3rem;background:var(--navy);color:var(--paper);padding:clamp(1rem,3vw,2.25rem);display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}.departure h2{margin:.25em 0}.departure ol{padding-left:1.3rem;margin:.58rem 0 0}.departure li{margin-bottom:.65rem}.departure li code{margin-top:.2rem}footer.atlas-header{border:none}
+  @media(max-width:740px){.intro,.field,.departure{grid-template-columns:1fr}.field{grid-template-areas:"terminal" "index"}.terminal{grid-area:terminal}.line-index{grid-area:index}.line-index ol{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}.line-index li:nth-last-child(2)::before{display:none}.line-index li:not(:last-child)::before{display:none}.atlas-header span{order:3}.routes li{grid-template-columns:2rem minmax(0,1fr);gap:.5rem .75rem}.route-example{grid-column:2}}
+  @media(max-width:400px){.line-index ol{grid-template-columns:1fr}.destinations div{grid-template-columns:1fr}}
+</style>

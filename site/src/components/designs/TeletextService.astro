@@ -1,0 +1,83 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+---
+
+<ConceptLayout title="ib · Teletext Service" description={PRODUCT.description} bodyClass="teletext-service">
+  <main class="service">
+    <div class="broadcast">
+      <header class="channel"><a href="../">← Gallery</a><span>GIB TEXT</span><span>100 / INDEX</span></header>
+      <section class="index" aria-labelledby="service-title">
+        <div class="identity">
+          <div class="screen-tag">PAGE 100 <span aria-hidden="true">■■■</span></div>
+          <h1 id="service-title">{PRODUCT.command}<span aria-hidden="true">▮</span></h1>
+          <p>{PRODUCT.description}</p>
+          <a class="get" href="#p200">200 &nbsp; Install ib →</a>
+        </div>
+        <nav aria-label="Teletext page index">
+          <a href="#p110"><span>110</span><span>Terminal demo</span></a>
+          <a href="#p200"><span>200</span><span>Installation</span></a>
+          <a href="#p210"><span>210</span><span>First run</span></a>
+          <a href="#p300"><span>300</span><span>Command guide</span></a>
+          <a href="#p400"><span>400</span><span>Project links</span></a>
+        </nav>
+        <div class="mosaic" aria-hidden="true">
+          {Array.from({ length: 40 }, (_, i) => <i class:list={[i % 5 === 0 && "signal", (i + Math.floor(i / 20)) % 3 === 0 && "mark"]}></i>)}
+        </div>
+      </section>
+      <div class="keys" aria-label="Quick links">
+        <a href="#p110"><b>110</b> DEMO</a><a href="#p200"><b>200</b> INSTALL</a><a href="#p300"><b>300</b> COMMANDS</a>
+      </div>
+      <section class="page demonstration" id="p110" aria-labelledby="demo-title">
+        <h2 id="demo-title"><span>110</span> Terminal demo</h2>
+        <Demo />
+      </section>
+      <div class="split">
+        <section class="page" id="p200" aria-labelledby="install-title">
+          <h2 id="install-title"><span>200</span> Installation</h2>
+          <p>{PRODUCT.install.label}</p>
+          <code>{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note}</p><a href={PRODUCT.readme}>README ↗</a>
+        </section>
+        <section class="page" id="p210" aria-labelledby="first-title">
+          <h2 id="first-title"><span>210</span> First run</h2>
+          <ol class="steps">{PRODUCT.firstRun.map((item) => <li><b>{item.label}</b><code>{item.command}</code></li>)}</ol>
+        </section>
+      </div>
+      <section class="page" id="p300" aria-labelledby="command-title">
+        <h2 id="command-title"><span>300</span> Command guide</h2>
+        <ol class="guide">
+          {PRODUCT.capabilities.map((item, index) => (
+            <li><span class="page-number" aria-hidden="true">{301 + index}</span><div><h3>{item.title}</h3><p>{item.body}</p><code>{item.example}</code><small>{item.note}</small></div></li>
+          ))}
+        </ol>
+      </section>
+      <footer class="page" id="p400">
+        <h2><span>400</span> Project links</h2>
+        <div class="footer-links"><a href={PRODUCT.repository}>Repository ↗</a><a href={PRODUCT.releases}>Latest release ↗</a><a href="#service-title">↑ Back to index</a></div>
+      </footer>
+    </div>
+  </main>
+</ConceptLayout>
+
+<style>
+  .service{--black:#101018;--ivory:#f5f5ea;--cyan:#66eeff;--yellow:#ffe45a;--screen:"VT323",monospace;--mono:"IBM Plex Mono",monospace;background:var(--black);color:var(--ivory);min-height:100vh;padding:clamp(.8rem,3.5vw,3rem)}
+  .broadcast{max-width:70rem;margin:auto;border:1px solid #5e6173;padding:clamp(.75rem,2.8vw,2rem);box-shadow:0 0 0 5px #191924}
+  .channel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.75rem;border-bottom:4px solid var(--ivory);padding:0 0 .55rem;font:clamp(1.1rem,2.8vw,1.65rem)/.95 var(--screen);text-transform:uppercase}.channel span:last-child{text-align:right}.channel span:nth-child(2){color:var(--cyan)}
+  .index{display:grid;grid-template-columns:1.2fr minmax(0,1fr);column-gap:clamp(1.1rem,5vw,5rem);align-items:end;padding:clamp(1rem,3vw,2.4rem) 0 0}.screen-tag{color:var(--yellow);font:1.45rem/1 var(--screen)}.screen-tag span{margin-left:.45em;letter-spacing:.12em}
+  h1{font:clamp(7rem,19vw,14rem)/.64 var(--screen);margin:.06em 0 .11em;letter-spacing:-.06em;color:var(--cyan)}h1 span{font-size:.39em;color:var(--yellow);vertical-align:.08em;margin-left:.12em}
+  .identity p{line-height:1.45;max-width:32ch;margin:0 0 1rem;font-weight:650}.get{display:inline-block;padding:.35rem .7rem;background:var(--yellow);color:var(--black);font:1.45rem/1 var(--screen);text-transform:uppercase;text-decoration:none}.get:focus-visible{outline-color:var(--yellow)}.get:hover{background:var(--ivory)}
+  nav{padding:0;font:clamp(1.42rem,3vw,2.1rem)/1 var(--screen);text-transform:uppercase}
+  nav a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.75rem;padding:.25em .12em;border-bottom:1px solid #595966;text-decoration:none}nav a span:first-child{color:var(--yellow)}nav a:hover{background:#232332;text-decoration:underline}
+  .mosaic{height:clamp(1.5rem,5vw,3.3rem);margin:1.2rem 0 .55rem;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(2,1fr);grid-column:1/-1;gap:2px;overflow:hidden;background:#252535}.mosaic i.signal{background:var(--yellow)}.mosaic i.mark{background:var(--cyan)}.mosaic i.signal.mark{background:var(--ivory)}
+  .keys{display:flex;flex-wrap:wrap;gap:.55rem;border-bottom:1px solid #5e6173;padding:0 0 1rem;font:1.2rem/1 var(--screen)}.keys a{border:1px solid;padding:.3em .55em;text-decoration:none}.keys a:nth-child(1){color:var(--cyan)}.keys a:nth-child(2){color:var(--yellow)}.keys a:hover{text-decoration:underline}
+  .page{margin-top:1.3rem;scroll-margin-top:1rem}.page:target h2{outline:2px solid var(--ivory);outline-offset:3px}
+  h2{font:clamp(1.65rem,4vw,2.5rem)/1 var(--screen);background:var(--cyan);color:var(--black);padding:.24em .35em;margin:0 0 .55em;text-transform:uppercase}h2 span{display:inline-block;padding-right:.4em;margin-right:.17em;border-right:2px solid}
+  .demonstration :global(.demo-frame){outline:1px solid #5e6173}.demonstration :global(figcaption){color:var(--ivory)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}.page p{line-height:1.5;margin:.55rem 0}.page > a,.footer-links a{color:var(--yellow)}
+  code{display:block;white-space:normal;overflow-wrap:anywhere;color:var(--yellow);font:.86rem/1.6 var(--mono)}
+  .steps{padding-left:1.65rem;margin:0}.steps li{padding:.25rem 0 .45rem}.steps li::marker{font:1rem var(--mono);color:var(--cyan)}
+  .guide{padding:0;margin:0;list-style:none}.guide li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.65rem;padding:.9rem 0;border-bottom:1px dashed #77798d}.page-number{color:var(--cyan);font:1.6rem/1 var(--screen)}.guide h3{margin:0;font:1.55rem/1 var(--screen);text-transform:uppercase}.guide small{display:block;margin-top:.35rem;line-height:1.45}.footer-links{display:flex;flex-wrap:wrap;gap:.7rem 1.25rem;padding-bottom:.4rem}
+  @media(max-width:660px){.index,.split{grid-template-columns:1fr}.index nav{margin-top:1.15rem}.split{gap:0}.mosaic{margin-top:.85rem}.channel{font-size:1.07rem}.service{padding:.75rem}.guide li{grid-template-columns:2.3rem minmax(0,1fr);gap:.5rem}}
+</style>
