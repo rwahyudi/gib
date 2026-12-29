@@ -185,7 +185,7 @@ For Bash, `ib dns create <tab><tab>` completes supported record types (`a`, `aaa
 
 Global options still complete while using `ib dns create`: `ib dns create -<tab>` offers options such as `--output`, `-o`, and `--help`, and output format values complete after `--output` or `-o`.
 
-For `ib config new` and `ib config edit`, question 7 (`Default DNS Zone`) uses the Bubble Tea filter list when there are multiple choices and keeps an eight-row zone list area visible even when fewer rows are currently matched. Question 6 (`Default DNS View`) still sizes to the available DNS view choices when a picker is needed.
+For `ib config new` and `ib config edit`, question 7 (`Default DNS Zone`) uses a custom Bubble Tea filterable list when there are multiple choices and keeps an eight-row zone list area visible even when fewer rows are currently matched. Question 6 (`Default DNS View`) still sizes to the available DNS view choices when a picker is needed.
 
 ## Zone and Record Cache Workflow
 

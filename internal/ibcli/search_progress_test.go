@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 )
 
 func TestClearSearchProgressViewClearsRenderedLines(t *testing.T) {
@@ -15,7 +15,7 @@ func TestClearSearchProgressViewClearsRenderedLines(t *testing.T) {
 	model.apply(SearchProgressEvent{Kind: searchProgressWorkerStart, WorkerID: 1, Zone: "example.com", Stage: "Checking cache"})
 	model.apply(SearchProgressEvent{Kind: searchProgressWorkerDone, WorkerID: 1, Zone: "example.com", Source: recordCacheSourceFreshCache, Records: 3})
 
-	view := strings.TrimRight(model.View(), "\n")
+	view := strings.TrimRight(model.View().Content, "\n")
 	wantLines := strings.Count(view, "\n") + 1
 
 	var output bytes.Buffer
@@ -75,6 +75,6 @@ func (emptyTeaModel) Update(tea.Msg) (tea.Model, tea.Cmd) {
 	return emptyTeaModel{}, nil
 }
 
-func (emptyTeaModel) View() string {
-	return ""
+func (emptyTeaModel) View() tea.View {
+	return tea.NewView("")
 }

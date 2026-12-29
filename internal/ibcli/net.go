@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 )
 
 const (
@@ -56,19 +56,19 @@ var (
 	netNextIPOutputColumns         = []string{"network", "type", "ip"}
 	netCIDRNextIPSelectableColumns = append(slices.Clone(netNextIPOutputColumns), "network_view")
 	netSortFields                  = []string{"network", "type", "network_view", "assigned_vlan", "assigned_vlan_name", "comment"}
-	ipamTypeColors                 = map[string]lipgloss.Color{
-		ipamTypeNetwork:   lipgloss.Color("#22c55e"),
-		ipamTypeContainer: lipgloss.Color("#f59e0b"),
+	ipamTypeColors                 = map[string]string{
+		ipamTypeNetwork:   "#22c55e",
+		ipamTypeContainer: "#f59e0b",
 	}
 	networkSizeColors = []struct {
 		maxPrefixBits int
-		color         lipgloss.Color
+		color         string
 	}{
-		{8, lipgloss.Color("#ef4444")},
-		{16, lipgloss.Color("#f97316")},
-		{23, lipgloss.Color("#f59e0b")},
-		{24, lipgloss.Color("#22c55e")},
-		{32, lipgloss.Color("#06b6d4")},
+		{8, "#ef4444"},
+		{16, "#f97316"},
+		{23, "#f59e0b"},
+		{24, "#22c55e"},
+		{32, "#06b6d4"},
 	}
 )
 
@@ -1042,7 +1042,7 @@ func networkDetailTableRows(fields []string, row map[string]any) [][]string {
 	return rows
 }
 
-func ipamTypeColor(itemType string) lipgloss.Color {
+func ipamTypeColor(itemType string) string {
 	if color, ok := ipamTypeColors[strings.ToLower(strings.TrimSpace(itemType))]; ok {
 		return color
 	}
@@ -1054,10 +1054,10 @@ func styledIPAMType(itemType string) string {
 	if label == "" {
 		return ""
 	}
-	return lipgloss.NewStyle().Bold(true).Foreground(ipamTypeColor(itemType)).Render(label)
+	return lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(ipamTypeColor(itemType))).Render(label)
 }
 
-func networkSizeColor(cidr string) (lipgloss.Color, bool) {
+func networkSizeColor(cidr string) (string, bool) {
 	prefix, ok := parseIPv4Prefix(cidr)
 	if !ok {
 		return "", false
@@ -1080,7 +1080,7 @@ func styledNetworkCIDR(cidr string) string {
 	if !ok {
 		return label
 	}
-	return lipgloss.NewStyle().Foreground(color).Render(label)
+	return lipgloss.NewStyle().Foreground(lipgloss.Color(color)).Render(label)
 }
 
 // styledExtAttrs color-codes the EA keys (Name=) in a flattened extattrs string

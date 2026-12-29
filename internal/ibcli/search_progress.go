@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	bubblespinner "github.com/charmbracelet/bubbles/spinner"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	bubblespinner "charm.land/bubbles/v2/spinner"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 var (
@@ -113,7 +113,7 @@ func clearSearchProgressView(writer io.Writer, model tea.Model) {
 	if writer == nil || model == nil {
 		return
 	}
-	view := strings.TrimRight(model.View(), "\n")
+	view := strings.TrimRight(model.View().Content, "\n")
 	if strings.TrimSpace(view) == "" {
 		return
 	}
@@ -298,7 +298,7 @@ func (m *searchProgressModel) markComplete(worker *searchWorkerProgress) {
 	m.completed++
 }
 
-func (m searchProgressModel) View() string {
+func (m searchProgressModel) View() tea.View {
 	elapsed := time.Since(m.started).Round(time.Second)
 	if elapsed < time.Second {
 		elapsed = 0
@@ -343,7 +343,7 @@ func (m searchProgressModel) View() string {
 			searchProgressSourceStyle.Render(progressTrim(source, 24)),
 		))
 	}
-	return strings.Join(lines, "\n")
+	return tea.NewView(strings.Join(lines, "\n"))
 }
 
 func progressTrim(value string, width int) string {

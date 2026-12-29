@@ -17,8 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/lipgloss"
-	"github.com/muesli/termenv"
+	"charm.land/lipgloss/v2"
 )
 
 func testApp(t *testing.T) *App {
@@ -601,11 +600,6 @@ func TestConfigListShowsMergedProfiles(t *testing.T) {
 }
 
 func TestConfigListHighlightsActiveProfileRow(t *testing.T) {
-	originalProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	t.Cleanup(func() {
-		lipgloss.SetColorProfile(originalProfile)
-	})
 	app := testApp(t)
 	writePlainTestConfig(t, app.LocalConfigFile, "active", map[string]Profile{
 		"active":  plainTestProfile("active", "https://active.example"),
@@ -633,11 +627,6 @@ func TestConfigListHighlightsActiveProfileRow(t *testing.T) {
 }
 
 func TestConfigListHighlightsGlobalScopeCellsRed(t *testing.T) {
-	originalProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	t.Cleanup(func() {
-		lipgloss.SetColorProfile(originalProfile)
-	})
 	app := testApp(t)
 	writePlainTestConfig(t, app.GlobalConfigFile, "shared", map[string]Profile{
 		"shared": plainTestProfile("shared", "https://shared.example"),

@@ -5,9 +5,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 const zoneListVisibleItems = 8
@@ -67,10 +67,15 @@ func newSimpleListModel(title string, choices []string, current string, itemName
 	input := textinput.New()
 	input.Prompt = "   Filter: "
 	input.Placeholder = "type " + itemName + " prefix"
-	input.TextStyle = configValueStyle
-	input.PlaceholderStyle = configEmptyValueStyle
-	input.PromptStyle = configFieldStyle
-	input.Width = 48
+	styles := input.Styles()
+	styles.Focused.Text = configValueStyle
+	styles.Focused.Placeholder = configEmptyValueStyle
+	styles.Focused.Prompt = configFieldStyle
+	styles.Blurred.Text = configValueStyle
+	styles.Blurred.Placeholder = configEmptyValueStyle
+	styles.Blurred.Prompt = configFieldStyle
+	input.SetStyles(styles)
+	input.SetWidth(48)
 	input.Focus()
 
 	model := zoneListModel{
@@ -108,7 +113,7 @@ func (m zoneListModel) Init() tea.Cmd {
 
 func (m zoneListModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "ctrl+c", "esc":
 			m.canceled = true
@@ -186,9 +191,9 @@ func (m *zoneListModel) moveCursor(delta int) {
 	}
 }
 
-func (m zoneListModel) View() string {
+func (m zoneListModel) View() tea.View {
 	if m.done || m.canceled {
-		return ""
+		return tea.NewView("")
 	}
 	var builder strings.Builder
 	builder.WriteString("   " + zoneListTitleStyle.Render(m.title) + "\n")
@@ -214,7 +219,7 @@ func (m zoneListModel) View() string {
 		renderedListRows++
 	}
 	builder.WriteString("   " + zoneListHelpStyle.Render("type prefix to filter • up/down move • enter select • esc cancel") + "\n")
-	return builder.String()
+	return tea.NewView(builder.String())
 }
 
 type zoneListRow struct {

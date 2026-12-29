@@ -21,7 +21,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 )
 
 const (
@@ -54,7 +54,7 @@ var (
 	nextIPOutputColumns = []string{"network", "network_view", "ip"}
 	zoneFormatTypes     = []string{"FORWARD", "IPV4", "IPV6"}
 
-	recordTypeColors = map[string]lipgloss.Color{
+	recordTypeColors = map[string]string{
 		"a":             "#22c55e",
 		"aaaa":          "#16a34a",
 		"host":          "#06b6d4",
@@ -69,7 +69,7 @@ var (
 		"srv":           "#f97316",
 		"unsupported":   "#ef4444",
 	}
-	defaultRecordTypeColor = lipgloss.Color("#94a3b8")
+	defaultRecordTypeColor = "#94a3b8"
 
 	recordSortFields = []string{"name", "type", "value", "zone", "ttl", "comment"}
 	zoneSortFields   = []string{"zone", "view", "format", "ns_group", "comment"}
@@ -1925,7 +1925,7 @@ func sameDNSName(left, right string) bool {
 	return left != "" && right != "" && left == right
 }
 
-func recordTypeColor(recordType string) lipgloss.Color {
+func recordTypeColor(recordType string) string {
 	recordType = canonicalDisplayRecordType(recordType)
 	if color, ok := recordTypeColors[recordType]; ok {
 		return color
@@ -1943,7 +1943,7 @@ func styledRecordType(recordType string) string {
 	if label == "" {
 		return ""
 	}
-	return lipgloss.NewStyle().Bold(true).Foreground(recordTypeColor(recordType)).Render(label)
+	return lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(recordTypeColor(recordType))).Render(label)
 }
 
 func canonicalDisplayRecordType(recordType string) string {
