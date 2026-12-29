@@ -1,0 +1,187 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const features = PRODUCT.capabilities.slice(0, 3);
+const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
+---
+
+<ConceptLayout title="VitePress Quickstart · ib" description={PRODUCT.description} bodyClass="vitepress-quickstart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="#main"><span aria-hidden="true">&gt;_</span> ib quickstart</a>
+      <nav aria-label="Quickstart navigation">
+        <a href="#getting-started">Guide</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="notice"><span aria-hidden="true"></span> INFOBLOX COMMAND-LINE GUIDE</p>
+        <h1 id="hero-title"><span>ib</span><br />Infoblox from<br class="hero-break" /> your shell.</h1>
+        <p class="tagline">{PRODUCT.description}</p>
+        <div class="actions">
+          <a class="button primary" href="#getting-started">Get started <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#demo">Watch the demo</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="instrument">
+          <div class="instrument-head"><span>GIB / SHELL</span><i></i></div>
+          <b>ib<span>_</span></b>
+          <div class="instrument-foot"><span>DNS</span><span>IPAM</span><span>DHCP</span></div>
+        </div>
+        <div class="prompt-tab"><span>$</span> {PRODUCT.firstRun[3].command}</div>
+      </div>
+    </section>
+
+    <section class="feature-grid" aria-label="Core capabilities">
+      {features.map((feature, index) => (
+        <a class="feature" href={`#${feature.id}`}>
+          <span class="feature-mark">{featureMarks[index]}</span>
+          <h2>{feature.title}</h2>
+          <p>{feature.body}</p>
+          <span class="feature-jump">See example <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </section>
+
+    <section id="getting-started" class="guide" aria-labelledby="guide-title">
+      <div>
+        <p class="eyebrow">THE QUICKSTART</p>
+        <h2 id="guide-title">From install to first lookup.</h2>
+        <h3>Install on {PRODUCT.install.label}</h3>
+        <pre><code>{PRODUCT.install.command}</code></pre>
+        <p class="subtle">{PRODUCT.install.note} <a href={PRODUCT.readme}>Open README <span aria-hidden="true">↗</span></a></p>
+        <ol class="steps">
+          {PRODUCT.firstRun.map((step) => (
+            <li><strong>{step.label}</strong><pre><code>{step.command}</code></pre></li>
+          ))}
+        </ol>
+      </div>
+      <div id="demo" class="demo">
+        <p class="eyebrow">TERMINAL DEMO</p>
+        <h2>See ib in action.</h2>
+        <Demo />
+      </div>
+    </section>
+
+    <section id="capabilities" class="reference" aria-labelledby="reference-title">
+      <p class="eyebrow">THE COMMANDS</p>
+      <h2 id="reference-title">What you can do with ib.</h2>
+      <div class="reference-grid">
+        {PRODUCT.capabilities.map((feature) => (
+          <article id={feature.id}>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+            <pre><code>{feature.example}</code></pre>
+            <p class="subtle">{feature.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="page footer">
+    <a href="/designs/">← All designs</a>
+    <p>Layout inspiration: <a href="https://github.com/vuejs/vitepress">VitePress default theme</a> · <a href="https://github.com/vuejs/vitepress/blob/main/LICENSE">MIT license</a></p>
+  </footer>
+</ConceptLayout>
+
+<style>
+  :global(body.vitepress-quickstart) {
+    --paper: #f9fbff;
+    --ink: #152341;
+    --brand: #254bd8;
+    --ice: #c5f2ff;
+    --muted: #4a5975;
+    --line: #dce4f5;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1rem/1.55 "Public Sans Variable", system-ui, sans-serif;
+  }
+  .page, .nav-inner { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1.15rem, 4.5vw, 3.75rem); }
+  .skip-link { position: fixed; z-index: 10; top: 1rem; left: 1rem; transform: translateY(-200%); padding: .5rem .85rem; background: var(--paper); }
+  .skip-link:focus { transform: none; }
+  .topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+  .nav-inner { min-height: 4.15rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand, nav a { text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: .97rem; font-weight: 750; }
+  .brand span { padding: .22em .36em; border-radius: .35rem; background: var(--brand); color: white; font: .85rem "IBM Plex Mono", monospace; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.7rem, 2.4vw, 1.65rem); font-size: .86rem; font-weight: 650; }
+  nav a:hover, .footer a:hover { color: var(--brand); }
+  nav a:last-child { padding-left: clamp(.7rem, 2.4vw, 1.65rem); border-left: 1px solid var(--line); }
+  .hero { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2.5rem, 5vw, 4rem); }
+  .notice, .eyebrow, .feature-mark { font: .72rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .09em; color: var(--brand); }
+  .notice { width: fit-content; display: flex; gap: .6em; align-items: center; padding: .45em .8em; margin: 0 0 1rem; background: #ecf1ff; border: 1px solid var(--line); border-radius: 99px; }
+  .notice span { width: .55em; height: .55em; border-radius: 50%; background: var(--brand); }
+  h1, h2, h3 { font-family: "Space Grotesk Variable", "Public Sans Variable", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: clamp(2.9rem, 6.3vw, 5.65rem); line-height: .99; letter-spacing: -.076em; }
+  h1 span { color: var(--brand); }
+  .tagline { max-width: 32ch; margin-block: 1.25rem 1.5rem; font-size: clamp(1.05rem, 1.75vw, 1.3rem); color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .button { padding: .68rem 1rem; border: 1px solid transparent; border-radius: 99px; font-size: .88rem; font-weight: 710; text-decoration: none; }
+  .button span { margin-left: .35rem; }
+  .primary { color: white; background: var(--brand); }
+  .primary:hover { background: #1835a3; }
+  .secondary { border-color: var(--line); background: #edf2fb; }
+  .secondary:hover { background: #dce8fa; }
+  .hero-art { position: relative; min-width: 0; min-height: 20rem; isolation: isolate; display: grid; place-items: center; }
+  .halo { position: absolute; inset: -12% -3%; z-index: -1; background: radial-gradient(ellipse at 53% 50%, #b5ebff 0%, #e1e4ff 39%, transparent 70%); }
+  .instrument { width: min(78%, 19.5rem); aspect-ratio: 1; padding: 7%; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #738df3; border-radius: 2rem; background: linear-gradient(139deg, #3a62f1, #243dca 60%, #192d9f); color: #fff; box-shadow: inset 0 0 0 7px #ffffff17, 0 25px 60px -25px #254bd8b3; transform: rotate(-8deg); }
+  .instrument-head, .instrument-foot { display: flex; justify-content: space-between; gap: .25rem; align-items: center; font: .64rem/1.2 "IBM Plex Mono", monospace; letter-spacing: .11em; }
+  .instrument-head i { border-radius: 50%; width: .48rem; height: .48rem; background: var(--ice); box-shadow: 0 0 .75rem var(--ice); }
+  .instrument b { align-self: center; margin-bottom: .1em; font: 700 clamp(4rem, 11vw, 9.3rem)/.9 "Space Grotesk Variable", system-ui, sans-serif; letter-spacing: -.11em; }
+  .instrument b span { color: var(--ice); font-size: .55em; }
+  .instrument-foot { border-top: 1px solid #aab9fc; padding-top: .65rem; }
+  .prompt-tab { position: absolute; right: 2%; bottom: 6%; max-width: 100%; padding: .75rem .95rem; border: 1px solid #304771; border-radius: .65rem; background: var(--ink); color: white; font: .82rem/1.2 "IBM Plex Mono", monospace; box-shadow: 0 9px 28px #15234138; transform: rotate(5deg); }
+  .prompt-tab span { margin-right: .45em; color: var(--ice); }
+  .feature-grid, .reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .feature { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.05rem, 2.4vw, 1.6rem); border-radius: 1rem; border: 1px solid var(--line); background: #eef3fd; text-decoration: none; }
+  .feature:hover { border-color: var(--brand); background: #e9efff; }
+  .feature-mark { padding: .38em .54em; background: #dce6ff; border-radius: .35rem; }
+  h2 { margin: 0; font-size: clamp(1.65rem, 3.4vw, 2.45rem); letter-spacing: -.05em; line-height: 1.08; }
+  .feature h2 { margin-top: .85rem; font-size: 1.2rem; letter-spacing: -.025em; }
+  .feature p, .reference p:not(.eyebrow) { font-size: .92rem; color: var(--muted); }
+  .feature-jump { margin-top: auto; color: var(--brand); font-size: .8rem; font-weight: 740; }
+  .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
+  .guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); margin-top: clamp(2.25rem, 6vw, 4rem); }
+  .eyebrow { margin: 0 0 .65rem; }
+  h3 { margin: 1.1rem 0 .5rem; font-size: 1.07rem; }
+  pre { margin: .55rem 0 .75rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #eaf0fc; font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .subtle { color: var(--muted); font-size: .87rem; }
+  .subtle a { color: var(--brand); }
+  .steps { padding-inline-start: 1.35rem; }
+  .steps li { padding-inline-start: .2rem; margin-block: 1rem; }
+  .steps li::marker { color: var(--brand); font-family: "IBM Plex Mono", monospace; }
+  .demo :global(.demo-frame) { margin-top: 1rem; border: 1px solid #26355a; border-radius: .75rem; }
+  .reference-grid { margin-top: 1.35rem; }
+  .reference-grid article { min-width: 0; border-top: 2px solid var(--line); }
+  .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
+  .footer p { margin: 0; }
+  section[id], article[id], #demo { scroll-margin-top: 1.25rem; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 1rem; }
+    .hero-art { min-height: 15rem; }
+    .instrument { width: 81%; border-radius: 1.3rem; }
+    .reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) {
+    .nav-inner { padding-block: .8rem; align-items: flex-start; flex-direction: column; gap: .6rem; }
+    .hero, .feature-grid, .guide { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 1.6rem; }
+    .hero-break { display: none; }
+    .hero-art { min-height: 15.5rem; }
+    .instrument { width: 10.75rem; padding: 1rem; }
+    .instrument b { font-size: 5.3rem; }
+    .prompt-tab { right: 8%; }
+  }
+  @media (max-width: 410px) { .reference-grid { grid-template-columns: 1fr; } }
+</style>

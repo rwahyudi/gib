@@ -1,0 +1,210 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const index = [
+  { id: "overview", title: "Overview" },
+  { id: "reference", title: "Command reference" },
+  { id: "install", title: "Installation" },
+  { id: "first-run", title: "First run" },
+];
+---
+
+<ConceptLayout title="ib · Editorial Field Guide" description={PRODUCT.description} bodyClass="editorial-field-guide">
+  <div class="guide">
+    <a class="skip" href="#content">Skip to content</a>
+    <aside class="sidebar" aria-label="Field guide sidebar">
+      <div class="shelf">
+        <a class="shelf-mark" href="/designs/"><span aria-hidden="true">←</span> Design gallery</a>
+      </div>
+      <div class="sidebar-inner">
+        <nav class="index" aria-labelledby="index-title">
+          <h2 id="index-title">Contents</h2>
+          <ol>
+            {index.map(({ id, title }, i) => (
+              <li><a href={`#${id}`}><span aria-hidden="true">0{i + 1}</span>{title}</a></li>
+            ))}
+          </ol>
+        </nav>
+        <div class="margin-note">
+          <h2>Project links</h2>
+          <p><a href={PRODUCT.repository}>Source repository <span aria-hidden="true">↗</span></a></p>
+          <p><a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </aside>
+
+    <main id="content" tabindex="-1" class="column">
+      <header class="masthead">
+        <span><b>{PRODUCT.command}</b> <span class="divider" aria-hidden="true">/</span> Editorial Field Guide</span>
+        <span class="folio">Design No. 21</span>
+      </header>
+
+      <section class="lead" id="overview" aria-labelledby="guide-title">
+        <div class="introduction">
+          <p class="eyebrow">Infoblox · DNS &amp; IPAM</p>
+          <h1 id="guide-title">A field guide to <em>ib</em>.</h1>
+          <p class="intro-copy">{PRODUCT.description}</p>
+          <a class="outline" href="#install">Install ib <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="evidence">
+          <p class="figure-label"><span>Fig. 01 / Terminal session</span><span aria-hidden="true">●</span></p>
+          <Demo caption="The ib terminal session from the project README. Select Play to see it in motion." />
+        </div>
+      </section>
+
+      <section class="reference" id="reference" aria-labelledby="reference-title">
+        <div class="section-head">
+          <h2 id="reference-title">Command reference</h2>
+          <span class="eyebrow">Six topics</span>
+        </div>
+        <div class="entries">
+          {PRODUCT.capabilities.map((item, i) => (
+            <article class="entry">
+              <div class="diamond" aria-hidden="true"><span>0{i + 1}</span></div>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body.split("`").map((part, j) => j % 2 ? <code>{part}</code> : part)}</p>
+                <code class="example">{item.example}</code>
+                <p class="detail">{item.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="setup">
+        <section id="install" aria-labelledby="install-title">
+          <div class="section-head"><h2 id="install-title">Install ib</h2></div>
+          <p class="eyebrow">{PRODUCT.install.label}</p>
+          <code class="example">{PRODUCT.install.command}</code>
+          <p>{PRODUCT.install.note}</p>
+          <a href={PRODUCT.readme}>Installation in the README <span aria-hidden="true">↗</span></a>
+        </section>
+        <section id="first-run" aria-labelledby="first-run-title">
+          <div class="section-head"><h2 id="first-run-title">First run</h2></div>
+          <ol class="steps">
+            {PRODUCT.firstRun.map((item) => (
+              <li><strong>{item.label}</strong><code>{item.command}</code></li>
+            ))}
+          </ol>
+        </section>
+      </div>
+      <footer class="credits">
+        <span>Template inspiration: <a href="https://html5up.net/editorial">Editorial by HTML5 UP</a> · <a href="https://html5up.net/license">CC BY 3.0 license</a>. Layout adapted for <code>{PRODUCT.command}</code>.</span>
+        <nav class="credit-links" aria-label="Footer links">
+          <a href={PRODUCT.repository}>Repository <span aria-hidden="true">↗</span></a>
+          <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+          <a href="#content">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</ConceptLayout>
+
+<style>
+  .guide {
+    --paper: #fdfbf7;
+    --ink: #253332;
+    --red: #ad3c34;
+    --wash: #e9ede9;
+    --muted: #53615e;
+    --line: #cad1cb;
+    --serif: "Literata Variable", Georgia, serif;
+    --mono: "IBM Plex Mono", monospace;
+    display: grid;
+    grid-template-columns: clamp(13rem, 19vw, 18rem) minmax(0, 1fr);
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .skip { position: fixed; top: 1rem; left: 1rem; z-index: 4; padding: .65rem 1rem; transform: translateY(-200%); background: var(--paper); }
+  .skip:focus { transform: none; }
+  .sidebar { border-right: 1px solid var(--line); background: var(--wash); }
+  .shelf { padding: 1.65rem clamp(1rem, 2.3vw, 2rem); background: #dce3de; border-bottom: 1px solid var(--line); }
+  .shelf-mark {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .58rem .7rem;
+    border: 1px solid #adbbb3;
+    border-radius: .2rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    font: .75rem/1.35 var(--mono);
+  }
+  .shelf-mark span { color: var(--red); }
+  .sidebar-inner { padding: 1.8rem clamp(1rem, 2.3vw, 2rem) 3rem; }
+  h1, h2, h3 { font-family: var(--serif); }
+  .sidebar h2 { display: inline-block; margin: 0 0 .7rem; padding-bottom: .5rem; border-bottom: 3px solid var(--red); font-size: 1.16rem; }
+  .index ol { margin: 0; padding: 0; list-style: none; }
+  .index li + li { border-top: 1px solid var(--line); }
+  .index a { display: flex; align-items: baseline; gap: .65rem; padding: .9rem 0; font: .75rem/1.4 var(--mono); text-decoration: none; }
+  .index a span { color: var(--red); font-size: .7rem; }
+  .margin-note { margin-top: 2.2rem; padding-top: 1.65rem; border-top: 2px solid var(--line); }
+  .margin-note p { margin: .65rem 0 0; color: var(--muted); font-size: .85rem; }
+  a:hover { color: var(--red); }
+  a:focus-visible { outline-color: var(--red); }
+  .column { width: min(100%, 96rem); margin: 0 auto; padding-inline: clamp(1.15rem, 4vw, 4.25rem); outline: none; }
+  .masthead, .section-head, .credits { display: flex; justify-content: space-between; gap: .65rem 1rem; flex-wrap: wrap; align-items: baseline; }
+  .masthead { padding: 2.2rem 0 .75rem; border-bottom: 4px solid var(--red); font: 1.02rem/1.4 var(--serif); }
+  .masthead b { font: 1.03rem/1 var(--mono); }
+  .divider { margin-inline: .2rem; color: var(--red); }
+  .folio, .eyebrow, .figure-label { font: .7rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .075em; color: var(--red); }
+  .lead { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(1.4rem, 3.5vw, 3.5rem); padding-block: clamp(2.6rem, 6.3vw, 6.25rem); }
+  .eyebrow { margin: 0; }
+  h1 { max-width: 10ch; margin: .16em 0 .34em; font-size: clamp(2.8rem, 5.25vw, 6.5rem); font-weight: 710; line-height: .96; letter-spacing: -.06em; text-wrap: balance; }
+  h1 em { color: var(--red); font-style: normal; }
+  .intro-copy { max-width: 32ch; margin: 0 0 1.45rem; color: var(--muted); font-size: clamp(.96rem, 1.4vw, 1.13rem); line-height: 1.6; }
+  .outline { display: inline-flex; gap: .8rem; align-items: center; min-height: 2.7rem; padding: .6rem .9rem; border: 1px solid var(--red); border-radius: .25rem; color: var(--red); font: .75rem/1.3 var(--mono); text-decoration: none; }
+  .outline:hover { color: var(--paper); background: var(--red); }
+  .evidence { min-width: 0; padding: .8rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--wash); }
+  .figure-label { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .7rem; }
+  .evidence :global(.demo-frame) { border: 1px solid var(--ink); border-radius: .2rem; background: var(--ink); }
+  .evidence :global(figcaption) { color: var(--muted); font-size: .72rem; }
+  .reference, .setup, .credits { border-top: 2px solid var(--line); }
+  .reference, .setup { padding-block: clamp(1.65rem, 4vw, 3.75rem); }
+  .section-head { margin-bottom: 1.25rem; }
+  .section-head h2 { margin: 0; padding-bottom: .5em; border-bottom: 3px solid var(--red); font-size: clamp(1.6rem, 3vw, 2.45rem); letter-spacing: -.04em; line-height: 1.1; }
+  .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 3vw, 3rem); }
+  .entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(.85rem, 2vw, 1.65rem); padding: 1.3rem 0; }
+  .entry:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .diamond { display: grid; place-items: center; width: 1.95rem; aspect-ratio: 1; align-self: start; margin: .45rem .25rem 0; border: 1px solid #9faea4; border-radius: .18rem; transform: rotate(45deg); color: var(--red); }
+  .diamond span { font: .69rem/1 var(--mono); transform: rotate(-45deg); }
+  .entry h3 { margin: 0; font-size: 1.24rem; letter-spacing: -.025em; }
+  .entry p, .setup p { margin: .45rem 0 .7rem; color: var(--muted); font-size: .91rem; line-height: 1.58; }
+  .example { display: block; width: fit-content; max-width: 100%; padding: .45rem .6rem; border-left: 2px solid var(--red); background: var(--wash); font-size: .77rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .entry .detail { margin: .6rem 0 0; font-size: .82rem; }
+  .setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .setup .eyebrow { font-size: .73rem; color: var(--red); }
+  .setup a { font-size: .9rem; }
+  .steps { display: grid; gap: .65rem; margin: 0; padding-inline-start: 1.6rem; }
+  .steps li { padding: .3rem 0 .55rem .35rem; border-bottom: 1px solid var(--line); }
+  .steps li::marker { color: var(--red); font: .74rem/1 var(--mono); }
+  .steps strong { display: block; margin-bottom: .27rem; font-weight: 600; font-size: .9rem; }
+  .steps code { font-size: .77rem; overflow-wrap: anywhere; }
+  section { scroll-margin-top: 1rem; }
+  .credits { padding-block: 1rem 1.75rem; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+  .credit-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+
+  @media (max-width: 850px) {
+    .guide { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+    .shelf { padding: .65rem 1.15rem; }
+    .shelf-mark { width: fit-content; }
+    .sidebar-inner { padding: .7rem 1.15rem .55rem; }
+    .sidebar h2 { margin: 0; padding: 0; border: 0; font-size: .92rem; }
+    .index ol { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+    .index li + li { border: 0; }
+    .index a { min-height: 2.75rem; padding: .65rem 0; }
+    .margin-note { display: none; }
+    .masthead { padding-top: 1.15rem; }
+  }
+  @media (max-width: 560px) {
+    .lead, .entries, .setup { grid-template-columns: minmax(0, 1fr); }
+    .entry + .entry { border-top: 1px solid var(--line); }
+    h1 { font-size: clamp(2.85rem, 10vw, 4.3rem); }
+  }
+</style>

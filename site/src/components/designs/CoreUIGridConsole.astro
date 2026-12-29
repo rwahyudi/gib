@@ -1,0 +1,215 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const source = "https://github.com/coreui/coreui-free-bootstrap-admin-template";
+const license = "https://opensource.org/license/mit";
+const shortcuts = [
+  { capability: PRODUCT.capabilities[0], label: "DNS", path: "M0 42H30V28H53V36H78V19H102V26H128V11H162" },
+  { capability: PRODUCT.capabilities[1], label: "IPAM", path: "M0 47 28 40 52 44 74 27 97 32 121 19 162 12" },
+  { capability: PRODUCT.capabilities[2], label: "DHCP", path: "M0 46C20 40 27 24 48 28S70 45 97 31 137 15 162 17" },
+  { capability: PRODUCT.capabilities[3], label: "Grid", path: "M0 46H26L38 27 53 44H82L100 13 117 41H138L148 29H162" },
+];
+---
+
+<ConceptLayout title="CoreUI Grid Console — ib" description={PRODUCT.description} bodyClass="coreui-grid-console">
+  <div class="console">
+    <a class="skip" href="#core-main">Skip to content</a>
+    <aside class="rail">
+      <a class="wordmark" href="#core-main" aria-label="ib console overview"><span class="monogram" aria-hidden="true">ib</span><span>Grid Console<small>Infoblox CLI</small></span></a>
+      <nav aria-label="On this page">
+        <span class="nav-label">Workspace</span>
+        <a class="overview" href="#core-main"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#core-demo"><span aria-hidden="true">›_</span> Terminal demo</a>
+        <a href="#core-commands"><span aria-hidden="true">≡</span> Command groups</a>
+        <a href="#core-install"><span aria-hidden="true">↓</span> Setup</a>
+      </nav>
+      <div class="rail-foot"><a href="/designs/"><span aria-hidden="true">←</span> Design gallery</a></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="utility">
+        <p><span>ib Console</span><span aria-hidden="true">/</span><strong>Overview</strong></p>
+        <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="core-main" tabindex="-1">
+        <header class="intro">
+          <div>
+            <p class="overline">Command line workspace</p>
+            <h1>Your Grid, from the shell.</h1>
+            <p>{PRODUCT.description}</p>
+          </div>
+          <a class="install-button" href="#core-install">Install ib <span aria-hidden="true">↓</span></a>
+        </header>
+
+        <nav class="shortcut-grid" aria-label="Explore command groups">
+          {shortcuts.map((item, index) => (
+            <a class="shortcut" href={`#core-${item.capability.id}`}>
+              <span class="shortcut-head"><span>0{index + 1} / Commands</span><span aria-hidden="true">↗</span></span>
+              <strong>{item.label}</strong>
+              <span class="shortcut-command"><code>{item.capability.example.split(" ").slice(0, 3).join(" ")}</code></span>
+              <svg aria-hidden="true" viewBox="0 0 162 55" preserveAspectRatio="none" fill="none"><path class="shortcut-line" d={item.path} stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" /></svg>
+            </a>
+          ))}
+        </nav>
+
+        <div class="instrument-grid">
+          <section class="surface demo" id="core-demo" aria-labelledby="core-session">
+            <header class="instrument-title"><div><p class="overline">ib in action</p><h2 id="core-session">Terminal demo</h2></div><span class="flag">Recording</span></header>
+            <div class="screen"><Demo caption="Play the recorded terminal session from the project README." /></div>
+          </section>
+          <section class="surface setup" id="core-install" aria-labelledby="core-setup">
+            <header class="instrument-title"><div><p class="overline">Getting started</p><h2 id="core-setup">Install and connect</h2></div></header>
+            <div class="install-block">
+              <strong>{PRODUCT.install.label}</strong>
+              <code>{PRODUCT.install.command}</code>
+              <a href={PRODUCT.readme}>{PRODUCT.install.note}</a>
+            </div>
+            <h3 class="steps-title">First run</h3>
+            <ol class="steps">
+              {PRODUCT.firstRun.map((item, index) => (
+                <li><span aria-hidden="true">{index + 1}</span><div><strong>{item.label}</strong><code>{item.command}</code></div></li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <section class="command-section" id="core-commands" aria-labelledby="core-command-title">
+          <header><p class="overline">Reference</p><h2 id="core-command-title">Command groups</h2></header>
+          <div class="command-grid">
+            {PRODUCT.capabilities.map((item, index) => (
+              <article class="surface command-card" id={`core-${item.id}`}>
+                <h3><span aria-hidden="true">0{index + 1}</span>{item.title}</h3>
+                <p>{item.body}</p>
+                <div class="command-snippet"><span aria-hidden="true">$</span><code>{item.example}</code></div>
+                <p class="note">{item.note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Layout inspired by <a href={source}>CoreUI Free Bootstrap Admin Template</a> · <a href={license}>MIT license</a></p>
+        <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </div>
+</ConceptLayout>
+
+<style>
+  .console {
+    --canvas: #f1f1f5;
+    --ink: #202338;
+    --rail: #212239;
+    --accent: #5346bb;
+    --line: #dbdbe6;
+    --light: #fff;
+    --muted: #565a70;
+    --head: "Archivo Variable", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .skip { position: absolute; top: .5rem; left: .5rem; z-index: 3; transform: translateY(-200%); background: var(--light); padding: .65rem; }
+  .skip:focus { transform: none; }
+  .rail { position: sticky; top: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--rail); color: #f4f2ff; }
+  .wordmark { display: flex; align-items: center; gap: .75rem; padding: 1.05rem; background: #292a44; border-bottom: 1px solid #3c3d53; color: white; font: 750 1rem/1.2 var(--head); text-decoration: none; }
+  .wordmark small { display: block; margin-top: .22rem; color: #d0cce6; font: .63rem/1.2 var(--mono); }
+  .monogram { display: grid; place-items: center; width: 2.3rem; aspect-ratio: 1; background: #8174f1; color: #15142c; border-radius: .36rem; font: 850 1.25rem/1 var(--head); }
+  .rail nav { display: grid; gap: .22rem; padding: 1rem .55rem; }
+  .nav-label { color: #c6c3d9; font: .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .4rem .6rem; }
+  .rail nav a, .rail-foot a { padding: .54rem .65rem; text-decoration: none; font-size: .85rem; }
+  .rail nav a { display: flex; align-items: baseline; gap: .48rem; border-radius: .28rem; }
+  .rail nav a:hover, .rail-foot a:hover { text-decoration: underline; color: white; }
+  .rail nav a span, .rail-foot span { width: 1.2rem; color: #bfb6ff; font-family: var(--mono); }
+  .rail nav .overview { background: #343452; box-shadow: inset .2rem 0 #a99fff; }
+  .rail-foot { margin-top: auto; padding: .95rem .55rem; border-top: 1px solid #3c3d53; }
+  .rail-foot span { margin-right: .35rem; }
+  .workspace { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  .utility, .footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .45rem 1.1rem; padding: .85rem clamp(.85rem, 3vw, 2rem); background: var(--light); color: var(--muted); font-size: .82rem; }
+  .utility { border-bottom: 1px solid var(--line); }
+  .utility p, .footer p { margin: 0; }
+  .utility p { display: flex; align-items: baseline; gap: .65rem; }
+  .utility strong { color: var(--ink); }
+  .utility a, .footer a, .install-block a { color: #473a9e; }
+  main { width: min(1320px, 100%); margin: 0 auto; padding: clamp(1.1rem, 3vw, 2rem); }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .8rem 1rem; }
+  .overline { margin: 0 0 .2rem; color: #51469b; font: .69rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  h1, h2, h3 { margin: 0; font-family: var(--head); line-height: 1.1; letter-spacing: -.035em; }
+  h1 { font-size: clamp(2.2rem, 4.3vw, 3.65rem); letter-spacing: -.065em; }
+  h2 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
+  h3 { font-size: 1.05rem; }
+  .intro div > p:last-child { margin: .42rem 0 0; color: var(--muted); }
+  .install-button { display: inline-flex; gap: .8rem; align-items: center; padding: .57rem .8rem; background: var(--accent); color: white; border-radius: .3rem; text-decoration: none; font-weight: 650; }
+  .install-button:focus-visible { outline-color: var(--accent); }
+  .install-button:hover { background: #4135a3; }
+  .shortcut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-block: 1.25rem .95rem; }
+  .shortcut { --card: #5346bb; display: grid; position: relative; min-width: 0; padding: .75rem .8rem 2.2rem; border-radius: .4rem; color: white; background: linear-gradient(144deg, #ffffff1c, transparent 52%), var(--card); overflow: hidden; text-decoration: none; box-shadow: 0 .14rem .26rem #32265928; }
+  .shortcut:nth-child(2) { --card: #205e9d; }
+  .shortcut:nth-child(3) { --card: #1c6863; }
+  .shortcut:nth-child(4) { --card: #88432e; }
+  .shortcut:focus-visible { outline-color: var(--card); }
+  .shortcut:hover strong { text-decoration: underline; }
+  .shortcut-head { display: flex; justify-content: space-between; gap: .35rem; font: .67rem/1.2 var(--mono); }
+  .shortcut strong { margin-top: .25rem; font: 800 clamp(1.35rem, 2.8vw, 2rem)/1.05 var(--head); }
+  .shortcut-command { margin-top: .35rem; }
+  .shortcut code { color: #fff; }
+  .shortcut svg { pointer-events: none; position: absolute; inset: auto 0 0; width: 100%; height: 2.25rem; color: #ffffff8c; background: repeating-linear-gradient(0deg, transparent 0 11px, #fff1 11px 12px); }
+  .surface { min-width: 0; border: 1px solid var(--line); border-radius: .4rem; background: var(--light); box-shadow: 0 .14rem .3rem #26234809; }
+  .instrument-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: .85rem; }
+  .instrument-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem .85rem; padding: .78rem .9rem; border-bottom: 1px solid var(--line); }
+  .flag { padding: .2rem .4rem; border: 1px solid #ddd8fb; background: #f1edff; color: #51469b; border-radius: .3rem; font: .66rem/1.3 var(--mono); }
+  .screen { margin: .85rem .9rem; }
+  .screen :global(.demo-frame) { border: 1px solid #34364f; border-radius: .3rem; }
+  .screen :global(figcaption) { color: var(--muted); }
+  .install-block { padding: .8rem .9rem; background: #f8f7fd; border-bottom: 1px solid var(--line); }
+  .install-block strong { display: block; font-size: .84rem; }
+  .install-block code { display: block; margin-top: .3rem; color: var(--accent); }
+  .install-block a { display: inline-block; margin-top: .35rem; font-size: .76rem; }
+  code { font-size: .76rem; overflow-wrap: anywhere; }
+  .steps-title { margin: .65rem .9rem .25rem; }
+  .steps { margin: 0; padding: 0 .9rem .55rem; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); align-items: start; gap: .55rem; padding: .4rem 0; }
+  .steps li + li { border-top: 1px solid var(--line); }
+  .steps li span { display: grid; place-items: center; color: #473a9e; background: #eeebff; width: 1.4rem; aspect-ratio: 1; border-radius: .25rem; font: .68rem/1 var(--mono); }
+  .steps strong { display: block; font-size: .8rem; }
+  .steps code { display: block; color: var(--muted); }
+  .command-section { margin-top: 1.4rem; }
+  .command-section header { margin-bottom: .65rem; }
+  .command-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .command-card { padding: .85rem; scroll-margin-top: .6rem; }
+  .command-card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .command-card h3 { display: flex; align-items: center; gap: .55rem; }
+  .command-card h3 span { color: #473a9e; background: #eeebff; padding: .3rem .4rem; border-radius: .25rem; font: .68rem/1 var(--mono); }
+  .command-card p { margin: .48rem 0; color: var(--muted); font-size: .86rem; }
+  .command-snippet { display: flex; gap: .5rem; align-items: baseline; border-radius: .25rem; background: #262741; color: white; padding: .45rem .55rem; }
+  .command-snippet span { color: #c4bcff; font: .8rem/1 var(--mono); }
+  .command-card .note { margin-bottom: 0; }
+  .footer { margin-top: auto; border-top: 1px solid var(--line); }
+  @media (max-width: 980px) {
+    .console { grid-template-columns: 10.75rem minmax(0, 1fr); }
+    .instrument-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 730px) {
+    .console { grid-template-columns: minmax(0, 1fr); }
+    .rail { position: static; min-height: 0; }
+    .rail nav { display: flex; flex-wrap: wrap; gap: .15rem .3rem; padding: .35rem .5rem; }
+    .rail nav a { padding: .45rem .4rem; font-size: .78rem; }
+    .rail nav a span { width: auto; }
+    .nav-label { display: none; }
+    .rail-foot { padding: .35rem .5rem; }
+    .rail-foot a { font-size: .78rem; }
+  }
+  @media (max-width: 560px) {
+    .shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .command-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

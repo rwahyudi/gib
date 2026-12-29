@@ -1,0 +1,30 @@
+<div class="mini-launch" aria-hidden="true">
+  <div class="mini-top"><b>ib</b><span>Get ib</span></div>
+  <div class="mini-hero">
+    <strong>Run Infoblox from<br />your terminal.</strong>
+    <div class="mini-install"><span>brew install</span><b>Set up ib</b></div>
+  </div>
+  <div class="mini-features">
+    <span><b>◎</b> DNS / IPAM</span>
+    <span><b>◇</b> DHCP / Grid</span>
+    <span><b>⌘</b> Automation</span>
+  </div>
+</div>
+
+<style>
+  .mini-launch { min-width: 0; overflow: hidden; border: 1px solid #a9f5e48c; border-radius: .42rem; color: #101d3b; background: #f3f7fc; }
+  .mini-top { display: flex; justify-content: space-between; align-items: center; padding: .27rem .55rem; background: #fff; }
+  .mini-top b { font: 700 .78rem/1 "Space Grotesk Variable", sans-serif; }
+  .mini-top span { padding: .15rem .32rem; border-radius: .2rem; color: white; background: #254bd2; font-size: .49rem; }
+  .mini-hero {
+    display: grid; justify-items: center; gap: .36rem; padding: .6rem .3rem;
+    background: repeating-radial-gradient(ellipse at 3% 120%, transparent 0 5px, #a9f5e449 6px, transparent 7px 9px), linear-gradient(135deg,#101d3b,#235981);
+    color: white; text-align: center;
+  }
+  .mini-hero strong { font: 700 clamp(.95rem, 2vw, 1.35rem)/.93 "Space Grotesk Variable", sans-serif; letter-spacing: -.05em; }
+  .mini-install { display: flex; gap: .3rem; align-items: center; padding: .12rem .16rem .12rem .3rem; border-radius: .2rem; font-size: .48rem; color: #101d3b; background: white; }
+  .mini-install b { padding: .13rem .24rem; border-radius: .13rem; color: white; background: #254bd2; }
+  .mini-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; padding: .18rem; text-align: center; }
+  .mini-features span { display: grid; justify-items: center; font-size: clamp(.36rem, 1.05vw, .52rem); }
+  .mini-features b { color: #254bd2; font-size: .9rem; }
+</style>

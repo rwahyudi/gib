@@ -1,6 +1,6 @@
 # `ib` design gallery
 
-This Astro project is an exploratory gallery of 14 visual directions for the
+This Astro project is an exploratory gallery of 24 visual directions for the
 `gib` project and its `ib` Infoblox DNS/IPAM CLI. Every page uses the same
 README-backed product facts and the same CLI demonstration; only the visual
 system and page composition change.

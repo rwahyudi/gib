@@ -1,0 +1,38 @@
+<div class="paper">
+  <div class="head"><span>~/ ib field notes</span><span>Notes · Install</span></div>
+  <div class="intro">
+    <p>OPERATOR REFERENCE</p>
+    <strong>Field notes for ib<span>.</span></strong>
+    <i></i>
+  </div>
+  <div class="featured">
+    <b>Featured</b>
+    <span>Install and run your first command ↘</span>
+    <i></i>
+    <span>Watch a session at the shell ↘</span>
+  </div>
+</div>
+
+<style>
+  .paper {
+    display: grid;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: .65rem clamp(.6rem, 8%, 2rem);
+    background: #172126;
+    color: #edf3ef;
+    font: .52rem/1.3 "IBM Plex Mono", monospace;
+  }
+  .head, .intro, .featured { width: min(100%, 15rem); margin-inline: auto; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; padding-bottom: .35rem; border-bottom: 1px solid #486168; }
+  .intro { padding-block: .75rem .55rem; }
+  p { margin: 0 0 .18rem; color: #b8c8c7; font-size: .41rem; letter-spacing: .06em; }
+  strong { display: block; margin-bottom: .34rem; font-size: clamp(.83rem, 1.5vw, 1.12rem); font-weight: 400; letter-spacing: -.06em; }
+  span { color: #98e2cf; }
+  i { display: block; width: 68%; height: 2px; background: #486168; }
+  .featured { display: grid; gap: .23rem; padding-top: .44rem; border-top: 1px solid #486168; }
+  b { font-size: .66rem; font-weight: 400; }
+  .featured i { width: 51%; }
+</style>

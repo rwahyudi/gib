@@ -1,0 +1,38 @@
+<div class="field" aria-hidden="true">
+  <div class="index">
+    <b>Contents</b>
+    <span>01 Overview</span><span>02 Reference</span><span>03 Install</span>
+  </div>
+  <div class="page">
+    <div class="rule">ib / FIELD GUIDE</div>
+    <div class="lead">
+      <strong>A field guide<br />to <em>ib</em>.</strong>
+      <div class="terminal"><span>$ ib dns list</span><i></i><i></i></div>
+    </div>
+    <div class="reference"><span>◇ &nbsp; DNS</span><span>◇ &nbsp; IPAM</span></div>
+  </div>
+</div>
+
+<style>
+  .field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border: 1px solid #bdc9c3;
+    color: #253332;
+    background: #fdfbf7;
+    font: .61rem/1.35 "IBM Plex Mono", monospace;
+  }
+  .index { display: grid; align-content: start; padding: .45rem .5rem; border-right: 1px solid #bdc9c3; background: #e9ede9; }
+  .index b { padding-bottom: .22rem; border-bottom: 2px solid #ad3c34; font: 700 .78rem/1.1 "Literata Variable", Georgia, serif; }
+  .index span { padding-block: .25rem; }
+  .index span + span { border-top: 1px solid #bdc9c3; }
+  .page { min-width: 0; padding: .42rem .5rem; }
+  .rule { padding-bottom: .22rem; border-bottom: 2px solid #ad3c34; }
+  .lead { display: grid; grid-template-columns: .9fr 1fr; align-items: center; gap: .25rem; margin-block: .5rem; }
+  strong { font: 700 clamp(.95rem, 1.28vw, 1.3rem)/1 "Literata Variable", Georgia, serif; letter-spacing: -.06em; }
+  em { color: #ad3c34; font-style: normal; }
+  .terminal { display: grid; min-width: 0; gap: .24rem; padding: .35rem .3rem; color: #e9ede9; background: #253332; border-radius: .15rem; font-size: .48rem; }
+  .terminal i { display: block; width: 92%; height: 2px; background: #819a8e; }
+  .terminal i:last-child { width: 65%; }
+  .reference { display: flex; flex-wrap: wrap; gap: .1rem .45rem; padding-top: .22rem; border-top: 1px solid #bdc9c3; color: #ad3c34; }
+</style>

@@ -1,0 +1,245 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const source = "https://github.com/StartBootstrap/startbootstrap-freelancer";
+const art = [
+  { glyph: "M15 26h34v25H15z M22 17h34v25 M29 8h34v25 M24 35h10 M24 42h17", color: "#f5c9cf" },
+  { glyph: "M15 12h48v48H15z M31 12v48 M47 12v48 M15 28h48 M15 44h48 M39 30l6 6-6 6-6-6z", color: "#bde7fb" },
+  { glyph: "M13 14h33v24H13z M31 38v19h20 M46 25h9 M55 21h11v9H55z M52 49h13v15H52z M22 22h15 M22 30h9", color: "#ffd991" },
+  { glyph: "M38 10l25 13v30L38 66 13 53V23z M13 23l25 13 25-13 M38 36v30 M26 17l25 13v16", color: "#d0c8f5" },
+  { glyph: "M12 12h52v50H12z M12 23h52 M21 34l7 6-7 6 M51 34l-7 6 7 6 M40 33l-6 17 M19 18h1 M26 18h1", color: "#bdecac" },
+  { glyph: "M12 34h20 M32 34V17h19 M32 34v20h19 M51 11h13v12H51z M51 48h13v12H51z M12 28h9v12h-9z M41 14l4 3-4 3 M41 51l4 3-4 3", color: "#fac9a8" },
+];
+---
+
+<ConceptLayout title="ib · Freelancer Command Portfolio" description={PRODUCT.description} bodyClass="freelancer-command-portfolio">
+  <div class="portfolio" id="top">
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#top">{PRODUCT.command}<span>Command portfolio</span></a>
+        <nav aria-label="Page links">
+          <a href="#commands">Commands</a>
+          <a href="#demo">Demo</a>
+          <a href="#setup">Set up</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="masthead" aria-labelledby="portfolio-title">
+        <div class="wrap">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 220 220" width="220" height="220" fill="none">
+              <circle cx="110" cy="110" r="104" fill="#132940" />
+              <circle cx="110" cy="110" r="95" stroke="#8cd5c6" stroke-dasharray="2 7" />
+              <path d="M7 110h206M110 7v206M37 37l146 146M37 183L183 37" stroke="#8cd5c6" opacity=".25" />
+              <circle cx="52" cy="55" r="6" fill="#ffd991" stroke="#132940" stroke-width="2" />
+              <path d="M174 156v16m-8-8h16" stroke="#ffd991" stroke-width="3" stroke-linecap="round" />
+              <g transform="rotate(-8 109 110)">
+                <rect x="54" y="83" width="121" height="75" rx="9" fill="#061726" />
+                <rect x="47" y="71" width="121" height="75" rx="9" fill="#fffaf0" stroke="#132940" stroke-width="4" />
+                <path d="M49 90h117" stroke="#132940" stroke-width="4" />
+                <circle cx="59" cy="81" r="2.5" fill="#0b6b5d" />
+                <circle cx="68" cy="81" r="2.5" fill="#0b6b5d" />
+                <path d="m75 104 13 9-13 9m29 0h18" stroke="#132940" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <p class="eyebrow">Command portfolio / 20</p>
+          <h1 id="portfolio-title">Meet ib.</h1>
+          <div class="divider" aria-hidden="true">✦</div>
+          <p class="masthead-copy">{PRODUCT.description}</p>
+        </div>
+      </section>
+
+      <section class="wrap commands" id="commands" aria-labelledby="command-title">
+        <h2 id="command-title">Command portfolio</h2>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p class="section-note">Open a card to see an example and what to know before running it.</p>
+        <div class="tiles">
+          {PRODUCT.capabilities.map((item, index) => (
+            <details class="tile" style={`--tile-color: ${art[index].color};`}>
+              <summary>
+                <span class="tile-index" aria-hidden="true">0{index + 1}</span>
+                <svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={art[index].glyph} />
+                </svg>
+                <span class="tile-name">{item.title}</span>
+                <span class="tile-open" aria-hidden="true"></span>
+              </summary>
+              <div class="tile-content">
+                <p>{item.body.split("`").map((part, piece) => piece % 2 ? <code>{part}</code> : part)}</p>
+                <code class="example">{item.example}</code>
+                <small>{item.note}</small>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="demo-band" id="demo" aria-labelledby="demo-title">
+        <div class="wrap">
+          <h2 id="demo-title">See ib at work</h2>
+          <div class="divider" aria-hidden="true">✦</div>
+          <div class="about">
+            <div class="about-copy">
+              <p>{PRODUCT.description}</p>
+              <ul>
+                <li>{PRODUCT.output.human}</li>
+                <li>{PRODUCT.output.machine}</li>
+              </ul>
+              <a class="button outline" href={PRODUCT.repository}>View the project <span aria-hidden="true">↗</span></a>
+            </div>
+            <Demo />
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap setup" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Set up ib</h2>
+        <div class="divider" aria-hidden="true">✦</div>
+        <div class="setup-layout">
+          <div class="install">
+            <h3>{PRODUCT.install.label}</h3>
+            <code class="example">{PRODUCT.install.command}</code>
+            <p>{PRODUCT.install.note}</p>
+            <a href={PRODUCT.readme}>Installation in the README <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="steps">
+            <h3>First run</h3>
+            <ol>
+              {PRODUCT.firstRun.map((step, index) => (
+                <li>
+                  <span class="step-number" aria-hidden="true">0{index + 1}</span>
+                  <div><strong>{step.label}</strong><code>{step.command}</code></div>
+                </li>
+              ))}
+            </ol>
+            <a class="button" href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-columns">
+        <div><h2>Gallery</h2><a href="/designs/">All ib designs</a></div>
+        <div><h2>Project</h2><a href={PRODUCT.repository}>Repository</a><a href={PRODUCT.readme}>README</a></div>
+        <div><h2>Template source</h2><a href={source}>Start Bootstrap Freelancer</a><a href={`${source}/blob/master/LICENSE`}>MIT License</a></div>
+      </div>
+      <div class="colophon"><span>ib / Command portfolio</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .portfolio {
+    --navy: #132940;
+    --deep: #0b1d31;
+    --green: #0b6b5d;
+    --mint: #a7f2dd;
+    --paper: #fffaf0;
+    --line: #d5dfde;
+    --heading: "Anybody Variable", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh;
+    color: var(--navy);
+    background: var(--paper);
+  }
+  .wrap { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
+  .top, .footer { color: white; background: var(--navy); }
+  .top-inner, .top nav, .brand { display: flex; align-items: center; flex-wrap: wrap; }
+  .top-inner { justify-content: space-between; gap: .65rem 1rem; min-height: 5.15rem; padding-block: .65rem; }
+  .top nav { gap: .3rem clamp(.5rem, 2.5vw, 1.7rem); }
+  .top nav a {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: .08rem .22rem;
+    font: 750 .78rem/1 var(--heading); letter-spacing: .055em; text-transform: uppercase; text-decoration: none;
+  }
+  .top nav a:hover, .brand:hover { color: var(--mint); }
+  .brand { gap: .65rem; font: 850 2.2rem/.9 var(--heading); text-decoration: none; }
+  .brand span { max-width: 8ch; padding-left: .65rem; border-left: 1px solid #9fb8c9; font: .63rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .masthead, .demo-band { background: var(--green); color: var(--paper); }
+  .masthead {
+    padding-block: clamp(3rem, 7vw, 5.5rem); text-align: center;
+    background-image: radial-gradient(ellipse at 50% 14%, #458f7e8c, transparent 64%);
+  }
+  .avatar { width: clamp(9.6rem, 22vw, 13.75rem); margin: 0 auto .85rem; }
+  .avatar svg { display: block; width: 100%; height: auto; }
+  h1, h2, h3 { font-family: var(--heading); }
+  .eyebrow { margin: 0; color: var(--mint); font: .73rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .13em; }
+  h1 { margin: .14em 0 0; font-size: clamp(3.2rem, 11.6vw, 7.8rem); font-weight: 850; line-height: .92; letter-spacing: -.073em; text-transform: uppercase; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: .55rem; margin: .8rem auto 1rem; font-size: 1.65rem; line-height: 1; }
+  .divider::before, .divider::after { width: clamp(2.5rem, 10vw, 5.4rem); height: .22rem; border-radius: 99px; background: currentColor; content: ""; }
+  .masthead .divider, .demo-band .divider { color: var(--mint); }
+  .masthead-copy { max-width: 47ch; margin: 0 auto; font-size: clamp(.98rem, 2.4vw, 1.21rem); line-height: 1.5; }
+  .commands, .setup, .demo-band { padding-block: clamp(2.7rem, 6.5vw, 5.8rem); scroll-margin-top: 1rem; }
+  h2 { margin: 0; font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1; font-weight: 850; letter-spacing: -.055em; text-transform: uppercase; text-align: center; text-wrap: balance; }
+  .section-note { text-align: center; margin: 0 0 1.6rem; font-size: .9rem; line-height: 1.4; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(.7rem, 2vw, 1.3rem); }
+  .tile { min-width: 0; border-radius: .7rem; background: white; box-shadow: 0 0 0 1px #1329401a; }
+  .tile summary {
+    position: relative; display: grid; justify-items: center; gap: .35rem; width: 100%; min-height: clamp(8.5rem, 18vw, 12.25rem); padding: .95rem .65rem .8rem;
+    border: 0; border-radius: .7rem; color: var(--navy); background: var(--tile-color); cursor: pointer;
+    background-image: radial-gradient(ellipse at 50% 30%, #ffffff62, transparent 66%);
+    transition: box-shadow .18s; list-style: none;
+  }
+  .tile summary::-webkit-details-marker { display: none; }
+  .tile summary:hover { box-shadow: inset 0 0 0 3px #132940; }
+  .tile summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .tile[open] summary { border-radius: .7rem .7rem 0 0; }
+  .tile-index { position: absolute; top: .75rem; left: .75rem; font: .72rem/1 var(--mono); }
+  .tile summary svg { align-self: end; width: clamp(3.5rem, 8.2vw, 5.65rem); aspect-ratio: 1; }
+  .tile-name { font: 800 clamp(.87rem, 2.4vw, 1.38rem)/1.1 var(--heading); text-align: center; }
+  .tile-open {
+    display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; color: white; background: var(--navy); font: 1rem/1 var(--mono);
+  }
+  .tile-open::before { content: "+"; }
+  .tile[open] .tile-open::before { content: "−"; }
+  .tile-content { padding: .9rem 1rem 1rem; font-size: .89rem; line-height: 1.5; }
+  .tile-content p { margin: 0; }
+  .tile-content small { display: block; margin-top: .6rem; color: #42596b; }
+  code { overflow-wrap: anywhere; }
+  .example { display: block; padding: .65rem; margin: .65rem 0 0; border-radius: .3rem; font-size: .8rem; color: white; background: var(--navy); }
+  .about { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1.5rem clamp(1.5rem, 7vw, 5rem); align-items: center; width: min(100%, 57rem); margin: 1.75rem auto 0; }
+  .about-copy p { margin: 0; font-size: 1.08rem; line-height: 1.55; }
+  .about-copy ul { margin: 1rem 0 1.25rem; padding-left: 1.25rem; line-height: 1.65; }
+  .about :global(.demo-frame) { border: 2px solid #8cd5c6; border-radius: .55rem; background: var(--deep); }
+  .about :global(figcaption) { color: #d9fff4; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.85rem; padding: .65rem 1rem; border: 2px solid transparent;
+    border-radius: .45rem; color: white; background: var(--green); text-decoration: none; text-align: center; font-weight: 750; transition: background-color .18s, color .18s;
+  }
+  .button:hover { background: var(--navy); }
+  .button.outline { border-color: var(--mint); background: transparent; }
+  .button.outline:hover { color: var(--navy); background: var(--mint); }
+  .setup-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.2rem clamp(1.2rem, 5vw, 3.8rem); width: min(100%, 54rem); margin: 1.75rem auto 0; }
+  .install { align-self: start; padding: clamp(.95rem, 3vw, 1.55rem); border: 1px solid #c1d6d3; border-radius: .55rem; background: #e9f7f3; }
+  .setup h3 { margin: 0; font-size: 1.2rem; }
+  .install p, .install a { font-size: .9rem; line-height: 1.45; }
+  .steps ol { margin: .5rem 0 1.1rem; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .35rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .steps li strong { font-size: .9rem; }
+  .steps li code { display: block; margin-top: .2rem; font-size: .8rem; }
+  .step-number { margin-top: .14rem; color: var(--green); font: .79rem/1.4 var(--mono); }
+  .footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; text-align: center; padding-block: 2.1rem; }
+  .footer h2 { margin: 0 0 .55rem; font-size: 1.05rem; letter-spacing: .02em; color: var(--mint); }
+  .footer-columns a { display: block; width: fit-content; margin: .35rem auto 0; font-size: .88rem; line-height: 1.4; }
+  .colophon { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .9rem 1rem; background: var(--deep); color: #e4edf4; font: .73rem/1.4 var(--mono); }
+  @media (max-width: 48rem) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about, .setup-layout { grid-template-columns: minmax(0, 1fr); }
+    .about { width: min(100%, 34rem); }
+  }
+  @media (max-width: 32rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .top-inner { justify-content: center; }
+    .brand { margin: .3rem 0 .05rem; width: 100%; justify-content: center; }
+    .top nav a { padding-inline: .4rem; }
+    .footer-columns { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 25rem) {
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

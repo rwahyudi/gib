@@ -1,0 +1,44 @@
+<div class="launch">
+  <div class="nav"><b>›_ ib</b><span>Capabilities · Get started</span><span>GitHub ↗</span></div>
+  <div class="mini-hero">
+    <span>The Infoblox CLI</span>
+    <strong>Infoblox in<br /><em>your terminal.</em></strong>
+    <div class="buttons"><i>Install ib</i><i>Latest release</i></div>
+  </div>
+  <div class="screen">
+    <div><i></i><i></i><i></i><span>Terminal demo</span></div>
+    <code>$ ib dns list</code>
+    <b></b><b></b>
+  </div>
+</div>
+
+<style>
+  .launch {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: .46rem clamp(.6rem, 6%, 1.5rem);
+    background: radial-gradient(circle at 50% 58%, #e8eeff, #f8faff 85%);
+    color: #182341;
+    font-family: "Public Sans Variable", sans-serif;
+  }
+  .nav { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: .25rem; padding-bottom: .22rem; border-bottom: 1px solid #cdd6ea; font-size: .44rem; text-align: center; }
+  .nav b { color: #3b49c0; font-family: "IBM Plex Mono", monospace; }
+  .mini-hero { text-align: center; margin-block: .34rem .38rem; }
+  .mini-hero > span { display: inline-block; padding: .05rem .28rem; background: #e8eeff; border: 1px solid #cdd6ea; border-radius: 1rem; color: #3b49c0; font-size: .42rem; vertical-align: top; }
+  strong { display: block; margin: .06rem 0 .27rem; font: 735 clamp(.89rem, 1.6vw, 1.24rem)/.97 "Sora Variable", sans-serif; letter-spacing: -.075em; }
+  em { color: #3b49c0; font-style: normal; }
+  .buttons { display: flex; justify-content: center; gap: .2rem; }
+  .buttons i { padding: .07rem .25rem; border: 1px solid #cdd6ea; border-radius: .16rem; background: #f8faff; font: normal 600 .44rem/1.2 "Public Sans Variable", sans-serif; }
+  .buttons i:first-child { border-color: #3b49c0; background: #3b49c0; color: white; }
+  .screen { width: min(84%, 11rem); padding: 0 .34rem .4rem; overflow: hidden; border: 1px solid #cdd6ea; border-radius: .27rem; background: #182341; color: white; box-shadow: 0 .2rem .7rem #a5b5ec66; }
+  .screen div { display: flex; align-items: center; gap: 2px; margin: 0 -.34rem .27rem; padding: .12rem .34rem; color: #182341; background: #e8eeff; font-size: .38rem; }
+  .screen div i { width: 2px; height: 2px; border-radius: 50%; background: #3b49c0; }
+  .screen div span { margin-left: auto; }
+  code { display: block; color: #e8eeff; font-size: .43rem; }
+  .screen b { display: block; width: 60%; height: 1px; margin-top: .16rem; background: #dbe4ff60; }
+  .screen b:last-child { width: 44%; }
+</style>

@@ -1,0 +1,34 @@
+<div class="board-preview" aria-hidden="true">
+  <div class="mini-header"><b><i>›_</i> ib</b><span>Infoblox CLI</span></div>
+  <div class="mini-nav"><strong>Overview</strong><span>Commands</span><span>Install</span></div>
+  <div class="mini-board">
+    <b class="mini-title">Infoblox at your prompt.</b>
+    <div class="mini-tiles"><span>DNS</span><span>IPAM</span><span>DHCP</span><span>Grid</span></div>
+    <div class="mini-panels">
+      <div><b>Terminal session</b><code>$ ib dns list</code></div>
+      <div><b>Quick setup</b><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .board-preview { background: #f5f7fb; border: 1px solid #c8d5e5; color: #182433; border-radius: .35rem; overflow: hidden; box-shadow: 0 .25rem .5rem #2745751c; font: .5rem/1.2 "IBM Plex Mono", monospace; }
+  .mini-header, .mini-nav { display: flex; align-items: center; gap: .45rem; padding: .24rem .45rem; background: #fff; border-bottom: 1px solid #dce3ed; }
+  .mini-header b { font: 700 .78rem/1 "Space Grotesk Variable", sans-serif; display: flex; align-items: center; gap: .2rem; }
+  .mini-header i { font: .48rem/1 "IBM Plex Mono", monospace; color: white; background: #185bb3; border-radius: .15rem; padding: .16rem; }
+  .mini-header span, .mini-nav span { color: #506177; }
+  .mini-nav { padding-block: .2rem; }
+  .mini-nav strong { color: #185bb3; }
+  .mini-board { padding: .42rem .45rem .5rem; display: grid; gap: .3rem; }
+  .mini-title { font: 700 clamp(.77rem, 1.2vw, .96rem)/1 "Space Grotesk Variable", sans-serif; letter-spacing: -.04em; }
+  .mini-tiles, .mini-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .16rem; }
+  .mini-tiles span, .mini-panels > div { background: #fff; border: 1px solid #dce3ed; border-radius: .15rem; padding: .17rem .2rem; }
+  .mini-tiles span::before { content: ""; display: inline-block; margin-right: .15rem; width: .25rem; aspect-ratio: 1; border-radius: .07rem; background: #185bb3; }
+  .mini-tiles span:nth-child(2)::before { background: #176563; }
+  .mini-tiles span:nth-child(3)::before { background: #9d6416; }
+  .mini-tiles span:nth-child(4)::before { background: #6845a1; }
+  .mini-panels { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: .22rem; }
+  .mini-panels code { display: block; padding: .28rem .23rem; margin-top: .16rem; background: #182433; color: #fff; font-size: .48rem; }
+  .mini-panels i { display: block; height: .08rem; width: 82%; background: #b8c9df; margin-top: .19rem; }
+  .mini-panels i:last-child { width: 65%; }
+</style>

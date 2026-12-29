@@ -1,0 +1,191 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const source = "https://github.com/tabler/tabler";
+const license = "https://opensource.org/license/mit";
+const overview = [
+  { ...PRODUCT.capabilities[0], label: "Work with records", icon: "M4 5h16v4H4zM4 15h16v4H4zM8 7h.01M8 17h.01" },
+  { ...PRODUCT.capabilities[1], label: "Find available addresses", icon: "M9 3h6v6H9zM3 15h6v6H3zM15 15h6v6h-6zM12 9v3m-6 3v-3h12v3" },
+  { ...PRODUCT.capabilities[2], label: "Manage reservations", icon: "M5 6h14v14H5zM8 3v6m8-6v6M5 11h14m-10 4 2 2 4-4" },
+  { ...PRODUCT.capabilities[3], label: "Inspect the Grid", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+];
+---
+
+<ConceptLayout title="Tabler Operations Board — ib" description={PRODUCT.description} bodyClass="tabler-operations-board">
+  <div class="board">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="bar wrap">
+        <a class="identity" href="#main" aria-label="ib overview"><span class="mark" aria-hidden="true">›_</span> ib <span class="role">Infoblox CLI</span></a>
+        <div class="top-links">
+          <a href="/designs/">Design gallery</a>
+          <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <nav class="nav wrap" aria-label="On this page">
+        <a href="#main"><span aria-hidden="true">⌂</span> Overview</a>
+        <a href="#commands"><span aria-hidden="true">›_</span> Commands</a>
+        <a href="#install"><span aria-hidden="true">↓</span> Install</a>
+      </nav>
+    </header>
+
+    <main class="wrap dashboard" id="main" tabindex="-1">
+      <header class="heading">
+        <div>
+          <p class="eyebrow">ib / Operations board</p>
+          <h1>Infoblox at your prompt.</h1>
+          <p class="description">{PRODUCT.description}</p>
+        </div>
+        <a class="action" href="#install"><span aria-hidden="true">↓</span> Install ib</a>
+      </header>
+
+      <nav class="tiles" aria-label="Featured command families">
+        {overview.map((item) => (
+          <a class="tile panel" href={`#board-${item.id}`}>
+            <span class="tile-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg></span>
+            <span><strong>{item.title}</strong><small>{item.label}</small></span>
+            <span class="tile-arrow" aria-hidden="true">›</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="working-row">
+        <section class="panel demo" aria-labelledby="board-demo">
+          <div class="panel-title"><h2 id="board-demo">Terminal session</h2><span class="badge">Recording</span></div>
+          <div class="demo-body">
+            <Demo caption="The ib CLI in action. Play the README recording to see the full terminal session." />
+          </div>
+        </section>
+        <section class="panel install" id="install" aria-labelledby="board-install">
+          <div class="panel-title"><h2 id="board-install">Quick setup</h2><span class="badge">First run</span></div>
+          <div class="brew">
+            <strong>{PRODUCT.install.label}</strong>
+            <code>{PRODUCT.install.command}</code>
+            <a href={PRODUCT.readme}>{PRODUCT.install.note}</a>
+          </div>
+          <ol class="checklist">
+            {PRODUCT.firstRun.map((step, index) => (
+              <li><span class="step-number" aria-hidden="true">{index + 1}</span><div><strong>{step.label}</strong><code>{step.command}</code></div></li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <section id="commands" class="panel reference" aria-labelledby="board-reference">
+        <div class="panel-title"><h2 id="board-reference">Command reference</h2><span class="badge">{PRODUCT.capabilities.length} families</span></div>
+        <div class="reference-header" aria-hidden="true"><span>Command family</span><span>Example and notes</span></div>
+        {PRODUCT.capabilities.map((item) => (
+          <article class="ref-row" id={`board-${item.id}`}>
+            <div><h3>{item.title}</h3><p>{item.body}</p></div>
+            <div><code>{item.example}</code><p>{item.note}</p></div>
+          </article>
+        ))}
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>Layout inspired by <a href={source}>Tabler</a> · <a href={license}>MIT license</a></p>
+        <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .board {
+    --paper: #f5f7fb;
+    --surface: #fff;
+    --ink: #182433;
+    --muted: #506177;
+    --border: #dce3ed;
+    --blue: #185bb3;
+    --wash: #eaf2ff;
+    --head: "Space Grotesk Variable", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { width: min(1220px, calc(100% - 3rem)); margin-inline: auto; }
+  .skip { position: absolute; top: .5rem; left: .5rem; z-index: 2; transform: translateY(-200%); background: var(--surface); padding: .65rem; }
+  .skip:focus { transform: none; }
+  .top { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .bar { min-height: 3.7rem; display: flex; justify-content: space-between; align-items: center; gap: .7rem; border-bottom: 1px solid var(--border); }
+  .identity { display: flex; align-items: center; gap: .55rem; text-decoration: none; font: 700 1.45rem/1 var(--head); }
+  .mark { display: grid; place-items: center; border-radius: .45rem; background: var(--blue); color: #fff; width: 2rem; aspect-ratio: 1; font: 1rem/1 var(--mono); }
+  .role { border-left: 1px solid var(--border); padding-left: .6rem; color: var(--muted); font: .76rem/1.2 var(--mono); }
+  .top-links, .nav { display: flex; align-items: center; gap: clamp(.7rem, 2vw, 1.5rem); font-size: .86rem; }
+  .top-links a, .nav a { text-decoration: none; color: var(--muted); }
+  .top-links a:hover, .nav a:hover { color: var(--blue); text-decoration: underline; }
+  .nav a { padding-block: .7rem; border-bottom: 2px solid transparent; }
+  .nav a:first-child { color: var(--blue); border-color: var(--blue); font-weight: 700; }
+  .nav span { margin-right: .2rem; font-family: var(--mono); }
+  .dashboard { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .9rem 1.5rem; margin-bottom: 1.3rem; }
+  .eyebrow { margin: 0 0 .3rem; color: var(--blue); font: .72rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+  h1, h2, h3 { margin: 0; font-family: var(--head); line-height: 1.15; }
+  h1 { font-size: clamp(2.15rem, 4.2vw, 3.45rem); letter-spacing: -.06em; }
+  h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+  h3 { font-size: 1rem; }
+  .description { margin: .5rem 0 0; color: var(--muted); max-width: 65ch; }
+  .action { display: inline-flex; align-items: center; gap: .65rem; color: white; background: var(--blue); border-radius: .4rem; padding: .6rem .9rem; text-decoration: none; font-weight: 650; white-space: nowrap; }
+  .action:hover { background: #114884; }
+  .action:focus-visible { outline-color: var(--blue); }
+  .panel { border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); box-shadow: 0 .13rem .35rem #304b7710; min-width: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+  .tile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: center; padding: .85rem; text-decoration: none; transition: border-color .18s, background .18s; }
+  .tile:hover { border-color: #88addb; background: #fafcff; }
+  .tile-icon { display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1; border-radius: .35rem; background: var(--wash); color: var(--blue); }
+  .tile:nth-child(2) .tile-icon { background: #e4f4f3; color: #176563; }
+  .tile:nth-child(3) .tile-icon { background: #fff1d9; color: #7d4e06; }
+  .tile:nth-child(4) .tile-icon { background: #f0eafa; color: #6845a1; }
+  .tile svg { width: 1.25rem; }
+  .tile strong, .tile small { display: block; line-height: 1.3; }
+  .tile strong { font-size: .9rem; }
+  .tile small { margin-top: .2rem; color: var(--muted); font-size: .75rem; }
+  .tile-arrow { color: var(--blue); font-size: 1.2rem; }
+  .working-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: .85rem; margin-top: .85rem; align-items: stretch; }
+  .panel-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .8rem; border-bottom: 1px solid var(--border); padding: .8rem 1rem; }
+  .badge { color: var(--blue); background: var(--wash); border-radius: .28rem; padding: .17rem .4rem; font: .69rem/1.35 var(--mono); }
+  .demo-body, .brew { padding: .9rem 1rem; }
+  .demo-body :global(.demo-frame) { border-radius: .28rem; }
+  .demo-body :global(figcaption) { color: var(--muted); }
+  .brew { background: #fbfcff; border-bottom: 1px solid var(--border); }
+  .brew strong, .checklist strong { display: block; font-size: .86rem; }
+  code { overflow-wrap: anywhere; font-size: .8rem; }
+  .brew code, .ref-row code { display: inline-block; padding: .35rem .5rem; color: #164b8e; background: var(--wash); border-radius: .3rem; }
+  .brew code { margin-block: .35rem; }
+  .brew a { display: block; color: var(--blue); font-size: .78rem; }
+  .checklist { margin: 0; padding: .3rem 1rem .45rem; list-style: none; }
+  .checklist li { display: grid; grid-template-columns: 1.55rem minmax(0, 1fr); gap: .55rem; padding: .55rem 0; }
+  .checklist li + li { border-top: 1px solid var(--border); }
+  .step-number { display: grid; place-items: center; align-self: start; width: 1.45rem; aspect-ratio: 1; border-radius: 50%; color: var(--blue); background: var(--wash); font: .7rem/1 var(--mono); }
+  .checklist code { display: block; color: var(--muted); }
+  .reference { margin-top: .85rem; }
+  .reference-header, .ref-row { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; padding: .85rem 1rem; }
+  .reference-header { color: var(--muted); background: #f7f9fc; font: .71rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .ref-row { border-top: 1px solid var(--border); scroll-margin-top: .8rem; }
+  .ref-row:target { background: #f2f7ff; box-shadow: inset .2rem 0 var(--blue); }
+  .ref-row p { margin: .35rem 0 0; color: var(--muted); font-size: .87rem; }
+  .footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; }
+  .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: center; padding-block: .9rem; }
+  .footer p { margin: 0; }
+  .footer a { color: var(--blue); }
+  @media (max-width: 880px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .working-row { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .wrap { width: calc(100% - 1.5rem); }
+    .role, .tile-arrow { display: none; }
+    .tile { padding: .6rem; gap: .5rem; grid-template-columns: auto minmax(0, 1fr); }
+    .tile-icon { width: 1.75rem; }
+    .tile svg { width: 1rem; }
+    .reference-header { display: none; }
+    .ref-row { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  }
+</style>

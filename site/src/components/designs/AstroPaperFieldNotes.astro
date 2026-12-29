@@ -1,0 +1,178 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const source = "https://github.com/satnaing/astro-paper";
+const featured = [
+  {
+    target: "#install",
+    label: "Setup",
+    title: "Install and run your first command",
+    body: "Create a Grid profile, choose a view and zone, then list DNS records.",
+  },
+  {
+    target: "#demo",
+    label: "Terminal recording",
+    title: "Watch a session at the shell",
+    body: "See the real CLI before setting up a profile of your own.",
+  },
+  {
+    target: "#note-routing",
+    label: "Reference",
+    title: "Know where reads and writes go",
+    body: PRODUCT.capabilities.find((item) => item.id === "routing")!.note,
+  },
+];
+---
+
+<ConceptLayout title="ib · AstroPaper Field Notes" description={PRODUCT.description} bodyClass="astropaper-field-notes">
+  <div class="folio">
+    <a class="skip" href="#field-notes">Skip to content</a>
+    <header class="mast narrow">
+      <a class="wordmark" href="#field-notes"><span aria-hidden="true">~/</span> {PRODUCT.command} field notes</a>
+      <nav aria-label="Page links">
+        <a href="#notes">Notes</a>
+        <a href="#install">Install</a>
+        <a href="/designs/">Gallery <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="narrow" id="field-notes" tabindex="-1">
+      <section class="intro" aria-labelledby="field-title">
+        <p class="meta">Infoblox CLI / Operator reference</p>
+        <h1 id="field-title">Field notes for <code>{PRODUCT.command}</code><span aria-hidden="true">.</span></h1>
+        <p class="lede">{PRODUCT.description}</p>
+        <div class="project-links">
+          <a href={PRODUCT.readme}>README <span aria-hidden="true">↗</span></a>
+          <a href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="chapter" aria-labelledby="featured-title">
+        <h2 id="featured-title">Featured</h2>
+        <ul class="entries" role="list">
+          {featured.map((item, index) => (
+            <li>
+              <p class="meta"><span aria-hidden="true">0{index + 1} /</span> {item.label}</p>
+              <h3><a href={item.target}>{item.title} <span aria-hidden="true">↘</span></a></h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="chapter" id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">Command notes</h2>
+        <ul class="entries archive" role="list">
+          {PRODUCT.capabilities.map((item) => (
+            <li id={`note-${item.id}`}>
+              <p class="meta">Reference / {item.id}</p>
+              <h3>{item.title}</h3>
+              <p>{item.body.split("`").map((part, index) => index % 2 ? <code>{part}</code> : part)}</p>
+              <code class="sample"><span aria-hidden="true">$ </span>{item.example}</code>
+              <p class="note">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="chapter setup" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install and first run</h2>
+        <p class="meta">{PRODUCT.install.label}</p>
+        <code class="sample"><span aria-hidden="true">$ </span>{PRODUCT.install.command}</code>
+        <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>Open README <span aria-hidden="true">↗</span></a></p>
+        <h3>First run</h3>
+        <ol>
+          {PRODUCT.firstRun.map((item) => (
+            <li><strong>{item.label}</strong><code>{item.command}</code></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="chapter demo" id="demo" aria-labelledby="demo-title">
+        <p class="meta">Terminal recording</p>
+        <h2 id="demo-title">A session with ib</h2>
+        <Demo />
+      </section>
+    </main>
+
+    <footer class="narrow end">
+      <p><a href={PRODUCT.repository}>{PRODUCT.project} / {PRODUCT.command} <span aria-hidden="true">↗</span></a></p>
+      <p>Layout inspiration: <a href={source}>AstroPaper</a> · <a href={`${source}#license`}>MIT license</a></p>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .folio {
+    --ink: #edf3ef;
+    --paper: #172126;
+    --accent: #98e2cf;
+    --line: #486168;
+    --muted: #b8c8c7;
+    --wash: #202f34;
+    --mono: "IBM Plex Mono", monospace;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+    font: 400 0.96rem/1.65 var(--mono);
+  }
+  .narrow { width: min(100% - clamp(2rem, 7vw, 5rem), 46rem); margin-inline: auto; }
+  .skip { position: absolute; z-index: 2; inset: .5rem auto auto .5rem; padding: .65rem; background: var(--paper); }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  .folio a { color: var(--accent); }
+  .folio a:hover { color: var(--ink); }
+  .mast, .end { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .6rem; }
+  .mast { align-items: baseline; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .mast .wordmark { color: var(--ink); font-size: 1rem; text-decoration: none; }
+  .wordmark span, h1 span { color: var(--accent); }
+  .mast nav, .project-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; }
+  .mast nav a { text-decoration: none; }
+  .mast nav a:hover { text-decoration: underline; }
+  .intro { padding-block: clamp(3rem, 8vw, 5.4rem) 2.75rem; }
+  h1, h2, h3 { font-weight: 400; line-height: 1.18; }
+  h1 { margin: .5rem 0 1rem; font-size: clamp(2.2rem, 7vw, 3.65rem); letter-spacing: -.075em; text-wrap: balance; }
+  h1 code { font: inherit; }
+  h2 { margin: 0 0 1.65rem; font-size: clamp(1.55rem, 5vw, 2rem); letter-spacing: -.045em; }
+  h3 { margin: .22rem 0 .45rem; font-size: 1.12rem; }
+  p { margin: 0; }
+  .lede { max-width: 53ch; margin-bottom: 1rem; font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: .73rem; letter-spacing: .08em; text-transform: uppercase; }
+  .meta span { color: var(--accent); }
+  .chapter { padding-block: 2rem 2.7rem; border-top: 1px solid var(--line); }
+  .entries { display: grid; gap: 1.6rem; padding: 0; margin: 0; list-style: none; }
+  .entries li { min-width: 0; }
+  .entries p:not(.meta), .setup p:not(.meta) { color: var(--muted); font-size: .88rem; }
+  .archive { gap: 0; }
+  .archive li { padding-block: 1.15rem; border-top: 1px dashed var(--line); scroll-margin-top: 1rem; }
+  .archive li:last-child { padding-bottom: 0; }
+  .archive h3 { color: var(--accent); }
+  .sample {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-block: .65rem .55rem;
+    padding: .45rem .75rem;
+    border-left: 2px solid var(--accent);
+    background: var(--wash);
+    color: var(--ink);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+  }
+  .sample span { color: var(--accent); }
+  .entries .note { font-size: .8rem; }
+  .setup h3 { margin-top: 1.6rem; }
+  .setup ol { display: grid; gap: .8rem; margin: 1rem 0 0; padding-left: 1.75rem; }
+  .setup li::marker { color: var(--accent); }
+  .setup li strong, .setup li code { display: block; overflow-wrap: anywhere; }
+  .setup li code { margin-top: .15rem; color: var(--muted); font-size: .83rem; }
+  .demo .meta { margin-bottom: .3rem; }
+  .demo :global(.demo-frame) { border: 1px solid var(--line); }
+  .demo :global(figcaption) { color: var(--muted); }
+  .end { padding-block: 1.25rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; }
+  @media (max-width: 32rem) {
+    .mast { display: grid; padding-block: 1rem; }
+    .lede { font-size: .96rem; }
+  }
+</style>

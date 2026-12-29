@@ -1,0 +1,24 @@
+<div class="mini" aria-hidden="true">
+  <div class="bar"><b><span>&gt;_</span> ib quickstart</b><span>Guide · GitHub</span></div>
+  <div class="hero">
+    <div><strong><em>ib</em><br />Infoblox from<br />your shell.</strong><i></i></div>
+    <div class="art"><b>ib<em>_</em></b><code>$ ib dns list</code></div>
+  </div>
+  <div class="cards"><span>DNS records</span><span>IPAM</span><span>DHCP</span></div>
+</div>
+
+<style>
+  .mini { width: min(100%, 19rem); min-width: 0; margin: auto; border-radius: .45rem; padding: .5rem .65rem; background: #f9fbff; color: #152341; box-shadow: 0 .4rem 1.3rem #1523412e; font: .53rem/1.15 "Public Sans Variable", sans-serif; container-type: inline-size; }
+  .bar, .cards { display: flex; justify-content: space-between; gap: .2rem; }
+  .bar { border-bottom: 1px solid #dce4f5; align-items: center; padding-bottom: .35rem; }
+  .bar b span { color: #254bd8; font: inherit; }
+  .hero { padding-block: .55rem .65rem; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .hero strong, .art b { font: 700 clamp(.9rem, 9cqw, 1.55rem)/.95 "Space Grotesk Variable", sans-serif; letter-spacing: -.07em; }
+  em { color: #254bd8; font-style: normal; }
+  .hero i { display: block; width: 2.6rem; height: .34rem; margin-top: .35rem; background: #254bd8; border-radius: 10rem; }
+  .art { position: relative; display: grid; min-height: 3.6rem; place-items: center; background: radial-gradient(ellipse, #c5f2ff, transparent 72%); }
+  .art b { display: block; padding: .52em .43em; transform: rotate(-8deg); border-radius: .38rem; background: #254bd8; color: white; box-shadow: inset 0 0 0 2px #ffffff30; }
+  .art em { color: #c5f2ff; }
+  .art code { position: absolute; right: 0; bottom: 0; transform: rotate(5deg); border-radius: .2rem; padding: .18rem; font-size: .4rem; white-space: nowrap; background: #152341; color: white; }
+  .cards span { flex: 1; padding: .28rem .22rem; background: #edf2fd; border-radius: .22rem; font-weight: 650; }
+</style>

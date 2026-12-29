@@ -2,11 +2,21 @@
 import ConceptLayout from "../../layouts/ConceptLayout.astro";
 import { DESIGNS } from "../../data/designs";
 import { PRODUCT } from "../../data/product";
+import AstroPaperFieldNotesPreview from "../../components/designs/previews/AstroPaperFieldNotesPreview.astro";
+import AstroWindLaunchpadPreview from "../../components/designs/previews/AstroWindLaunchpadPreview.astro";
+import TablerOperationsBoardPreview from "../../components/designs/previews/TablerOperationsBoardPreview.astro";
+import CoreUIGridConsolePreview from "../../components/designs/previews/CoreUIGridConsolePreview.astro";
+import StartBootstrapLaunchPreview from "../../components/designs/previews/StartBootstrapLaunchPreview.astro";
+import FreelancerCommandPortfolioPreview from "../../components/designs/previews/FreelancerCommandPortfolioPreview.astro";
+import EditorialFieldGuidePreview from "../../components/designs/previews/EditorialFieldGuidePreview.astro";
+import HyperspaceRouteStoryPreview from "../../components/designs/previews/HyperspaceRouteStoryPreview.astro";
+import VitePressQuickstartPreview from "../../components/designs/previews/VitePressQuickstartPreview.astro";
+import StarlightReferencePreview from "../../components/designs/previews/StarlightReferencePreview.astro";
 ---
 
 <ConceptLayout
-  title="14 design directions for ib"
-  description="Compare 14 visual directions for the ib Infoblox DNS and IPAM CLI."
+  title="24 design directions for ib"
+  description="Compare 24 visual directions for the ib Infoblox DNS and IPAM CLI."
   bodyClass="design-gallery"
 >
   <main class="gallery">
@@ -14,11 +24,11 @@ import { PRODUCT } from "../../data/product";
       <a class="wordmark" href={PRODUCT.repository} aria-label="gib repository"
         >gib<span>/</span>ib</a
       >
-      <p>Visual exploration · 14 directions</p>
+      <p>Visual exploration · 24 directions</p>
     </header>
 
     <section class="intro">
-      <h1>One CLI.<br />Fourteen ways in.</h1>
+        <h1>One CLI.<br />Twenty-four ways in.</h1>
       <p>
         Each page keeps the same real CLI demo, product facts, install path, and
         first-run commands. The composition and visual world change.
@@ -77,6 +87,16 @@ import { PRODUCT } from "../../data/product";
                 {design.slug === "prompt-proof" && (
                   <div class="mini-proof"><b>Infoblox at<br />the prompt.</b><div><code>$ ib dns list</code><i /><i /></div></div>
                 )}
+                {design.slug === "astropaper-field-notes" && <AstroPaperFieldNotesPreview />}
+                {design.slug === "astrowind-launchpad" && <AstroWindLaunchpadPreview />}
+                {design.slug === "tabler-operations-board" && <TablerOperationsBoardPreview />}
+                {design.slug === "coreui-grid-console" && <CoreUIGridConsolePreview />}
+                {design.slug === "startbootstrap-launch" && <StartBootstrapLaunchPreview />}
+                {design.slug === "freelancer-command-portfolio" && <FreelancerCommandPortfolioPreview />}
+                {design.slug === "editorial-field-guide" && <EditorialFieldGuidePreview />}
+                {design.slug === "hyperspace-route-story" && <HyperspaceRouteStoryPreview />}
+                {design.slug === "vitepress-quickstart" && <VitePressQuickstartPreview />}
+                {design.slug === "starlight-reference" && <StarlightReferencePreview />}
               </div>
               <div class="preview-palette">
                 {design.palette.map((color) => <i style={`--chip:${color}`} />)}
@@ -96,7 +116,7 @@ import { PRODUCT } from "../../data/product";
     </nav>
 
     <footer class="gallery-footer">
-      <p>All 14 routes are previews; none is selected as the production design.</p>
+      <p>All 24 routes are previews; none is selected as the production design.</p>
       <a href={PRODUCT.readme}>Product details in the README ↗</a>
     </footer>
   </main>

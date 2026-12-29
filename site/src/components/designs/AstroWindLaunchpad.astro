@@ -1,0 +1,232 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const source = "https://github.com/onwidget/astrowind";
+const featurePaths: Record<(typeof PRODUCT.capabilities)[number]["id"], string> = {
+  dns: "M5 5h14v4H5z M5 11h14v4H5z M5 17h14v2H5z",
+  ipam: "M9 4h6v5H9z M4 15h5v5H4z M15 15h5v5h-5z M12 9v3 M6.5 15v-3h11v3",
+  dhcp: "M9 6V3m6 3V3M7 6h10v3a5 5 0 0 1-5 5v6m0-6a5 5 0 0 1-5-5z",
+  grid: "M4 4h6v6H4z m10 0h6v6h-6z M4 14h6v6H4z m10 0h6v6h-6z",
+  automation: "M8 6l-6 6 6 6m8-12 6 6-6 6m-2-15-4 18",
+  routing: "M4 5h8a4 4 0 0 1 4 4v10m-4-4 4 4 4-4M4 12h4l4 4",
+};
+---
+
+<ConceptLayout title="ib · AstroWind Launchpad" description={PRODUCT.description} bodyClass="astrowind-launchpad">
+  <div class="launchpad">
+    <a class="skip" href="#launch-main">Skip to content</a>
+    <header class="top">
+      <div class="container top-inner">
+        <a class="brand" href="#launch-title" aria-label="ib home"><span aria-hidden="true">›_</span>{PRODUCT.command}</a>
+        <nav aria-label="On this page">
+          <a href="#features">Capabilities</a>
+          <a href="#install">Get started</a>
+          <a href="/designs/">Gallery</a>
+        </nav>
+        <a class="button outline head-button" href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="launch-main" tabindex="-1">
+      <section class="hero" aria-labelledby="launch-title">
+        <div class="container">
+          <div class="hero-text">
+            <p class="badge"><span aria-hidden="true"></span> The Infoblox CLI</p>
+            <h1 id="launch-title">Infoblox in<br /> <em>your terminal.</em></h1>
+            <p class="lede">{PRODUCT.description}</p>
+            <div class="actions">
+              <a class="button primary" href="#install">Install ib <span aria-hidden="true">↓</span></a>
+              <a class="button outline" href={PRODUCT.releases}>Latest release <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="screen">
+            <div class="screen-bar">
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>ib / Terminal demo</span>
+              <span class="screen-end" aria-hidden="true">01</span>
+            </div>
+            <Demo />
+          </div>
+        </div>
+      </section>
+
+      <div class="summary">
+        <ul class="container" aria-label="At a glance" role="list">
+          <li><strong>DNS + IPAM</strong><span>Shell-first Infoblox work</span></li>
+          <li><strong>Terminal tables</strong><span>{PRODUCT.output.human}</span></li>
+          <li><strong>JSON + CSV</strong><span>{PRODUCT.output.machine}</span></li>
+        </ul>
+      </div>
+
+      <section class="container features" id="features" aria-labelledby="features-title">
+        <header class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="features-title">What you can do with ib</h2>
+          <p>Find the command for the task at hand.</p>
+        </header>
+        <ul class="feature-grid" role="list">
+          {PRODUCT.capabilities.map((item) => (
+            <li>
+              <span class="icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d={featurePaths[item.id]} />
+                </svg>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body.split("`").map((part, index) => index % 2 ? <code>{part}</code> : part)}</p>
+              <code class="sample">{item.example}</code>
+              <p class="note">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="onboarding" id="install" aria-labelledby="onboarding-title">
+        <div class="container launch-grid">
+          <div class="launch-copy">
+            <p class="eyebrow">Get started</p>
+            <h2 id="onboarding-title">From install to first lookup</h2>
+            <strong>{PRODUCT.install.label}</strong>
+            <code class="install-code"><span aria-hidden="true">$ </span>{PRODUCT.install.command}</code>
+            <p>{PRODUCT.install.note}</p>
+            <a class="underlink" href={PRODUCT.readme}>Install instructions in the README <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="steps">
+            <h3>First run</h3>
+            <ol role="list">
+              {PRODUCT.firstRun.map((item, index) => (
+                <li>
+                  <span class="step-number" aria-hidden="true">{index + 1}</span>
+                  <div><strong>{item.label}</strong><code>{item.command}</code></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container end">
+      <a class="brand" href={PRODUCT.repository} aria-label="ib repository"><span aria-hidden="true">›_</span>{PRODUCT.command}</a>
+      <p>Layout inspiration: <a href={source}>AstroWind</a> · <a href={`${source}#license`}>MIT license</a></p>
+      <a href="/designs/">Back to gallery <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</ConceptLayout>
+
+<style>
+  .launchpad {
+    --canvas: #f8faff;
+    --ink: #182341;
+    --muted: #495572;
+    --blue: #3b49c0;
+    --line: #cdd6ea;
+    --wash: #e8eeff;
+    --display: "Sora Variable", sans-serif;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--canvas);
+    line-height: 1.57;
+  }
+  .container { width: min(100% - clamp(2rem, 8vw, 6rem), 72rem); margin-inline: auto; }
+  .skip { position: absolute; z-index: 3; inset: .5rem auto auto .5rem; padding: .65rem; background: var(--canvas); }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  .top { position: relative; z-index: 1; border-bottom: 1px solid var(--line); background: var(--canvas); }
+  .top-inner { min-height: 4.4rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .65rem 1.5rem; padding-block: .65rem; }
+  .top nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem clamp(.75rem, 3vw, 2.35rem); font-size: .88rem; font-weight: 600; }
+  .top nav a { text-decoration: none; }
+  .top nav a:hover, .end a:not(.brand):hover { color: var(--blue); text-decoration: underline; }
+  .brand { width: fit-content; display: flex; align-items: center; gap: .5rem; font: 720 1.35rem/1 var(--display); letter-spacing: -.05em; text-decoration: none; }
+  .brand span { display: grid; place-items: center; width: 1.95rem; aspect-ratio: 1; border-radius: .55rem; background: var(--blue); color: white; font: .94rem/1 "IBM Plex Mono", monospace; }
+  .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.75rem;
+    padding: .58rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: .7rem;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .head-button { justify-self: end; min-height: 2.4rem; padding-inline: .85rem; }
+  .primary { background: var(--blue); color: white; }
+  .primary:hover { background: #2c399d; }
+  .outline { border-color: #aebadb; background: rgb(255 255 255 / 65%); }
+  .outline:hover { border-color: var(--blue); background: white; }
+  .hero {
+    padding-block: clamp(2.5rem, 7vw, 5.6rem) clamp(2.5rem, 6vw, 4.4rem);
+    background:
+      radial-gradient(ellipse at 50% 48%, transparent 8%, var(--canvas) 75%),
+      radial-gradient(circle, #bdc9f3 1px, transparent 1px) center top / 20px 20px,
+      radial-gradient(ellipse at 50% 44%, #e2eaff 8%, transparent 74%);
+  }
+  .hero-text { margin-inline: auto; text-align: center; }
+  .badge { display: inline-flex; gap: .5rem; align-items: center; margin: 0; padding: .32rem .75rem; border: 1px solid #c2cbfa; border-radius: 2rem; color: #3343a5; background: var(--wash); font-size: .78rem; font-weight: 700; }
+  .badge span { width: .43rem; height: .43rem; border-radius: 50%; background: currentColor; }
+  h1, h2, h3 { font-family: var(--display); }
+  h1 { margin: .85rem 0 1rem; font-size: clamp(2.55rem, 8.1vw, 6.15rem); font-weight: 740; line-height: .99; letter-spacing: -.082em; }
+  h1 em { color: var(--blue); font-style: normal; }
+  .lede { max-width: 43ch; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1.35rem 0 0; }
+  .screen { width: min(100%, 49rem); margin: clamp(1.8rem, 4vw, 3rem) auto 0; overflow: hidden; border: 1px solid #aebadb; border-radius: 1rem; background: white; box-shadow: 0 1.3rem 3.7rem -1.5rem #5568bf70, 0 0 0 .4rem rgb(255 255 255 / 65%); }
+  .screen-bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; align-items: center; padding: .7rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); background: #edf1ff; font: .73rem/1.25 "IBM Plex Mono", monospace; }
+  .dots { display: flex; gap: .25rem; }
+  .dots i { width: .42rem; height: .42rem; border-radius: 50%; background: #8e9cc9; }
+  .dots i:first-child { background: var(--blue); }
+  .screen-end { justify-self: end; }
+  .screen :global(figcaption) { margin: 0; padding: .65rem .85rem; color: var(--muted); text-align: center; }
+  .summary { border-block: 1px solid var(--line); background: #edf2ff; }
+  .summary ul { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; list-style: none; }
+  .summary li { display: grid; justify-items: center; gap: .18rem; padding: .85rem .45rem; text-align: center; }
+  .summary li + li { border-left: 1px solid var(--line); }
+  .summary strong { font: 700 clamp(.89rem, 2.6vw, 1.24rem)/1.2 var(--display); letter-spacing: -.04em; }
+  .summary span { color: var(--muted); font-size: .83rem; }
+  .features { padding-block: clamp(3.25rem, 8vw, 6.2rem); }
+  .section-head { max-width: 42rem; margin: 0 auto clamp(1.5rem, 5vw, 3.1rem); text-align: center; }
+  .eyebrow { margin: 0 0 .5rem; color: var(--blue); font: 700 .75rem/1.4 var(--display); text-transform: uppercase; letter-spacing: .12em; }
+  h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.45rem); font-weight: 725; line-height: 1.04; letter-spacing: -.07em; text-wrap: balance; }
+  .section-head > p:last-child { color: var(--muted); margin-block: .7rem 0; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; list-style: none; padding: 0; margin: 0; }
+  .feature-grid li { padding: clamp(1rem, 2.4vw, 1.7rem); background: white; border: 1px solid var(--line); border-radius: 1rem; }
+  .icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; background: var(--wash); border-radius: .65rem; color: var(--blue); }
+  h3 { margin: .8rem 0 .4rem; font-size: 1.11rem; letter-spacing: -.04em; line-height: 1.2; }
+  .feature-grid p { margin: 0; color: var(--muted); font-size: .89rem; }
+  .sample { display: block; margin-block: .75rem .65rem; padding: .42rem .6rem; border-radius: .35rem; background: #edf1fa; font-size: .76rem; overflow-wrap: anywhere; }
+  .feature-grid .note { font-size: .79rem; }
+  .onboarding { padding-block: clamp(2.9rem, 7vw, 5.2rem); border-block: 1px solid var(--line); background: linear-gradient(135deg, #eef1ff, #f2f7ff 65%, #e6edff); }
+  .launch-grid { display: grid; grid-template-columns: 1fr .91fr; gap: clamp(1.6rem, 6vw, 5rem); align-items: center; }
+  .launch-copy h2 { max-width: 13ch; margin-bottom: 1.2rem; text-wrap: initial; }
+  .launch-copy strong { font-size: .9rem; }
+  .launch-copy > p:not(.eyebrow) { margin: .75rem 0 .3rem; color: var(--muted); font-size: .9rem; }
+  .install-code { display: block; width: fit-content; max-width: 100%; margin-top: .5rem; padding: .68rem .85rem; border-radius: .55rem; color: #f8faff; background: var(--ink); font-size: .85rem; overflow-wrap: anywhere; }
+  .install-code span { color: #c9d5ff; }
+  .underlink { color: var(--blue); font-size: .9rem; font-weight: 700; }
+  .steps { min-width: 0; padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: white; box-shadow: 0 .75rem 2rem -1.25rem #596ebc70; }
+  .steps h3 { margin: 0 0 1rem; font-size: 1.3rem; }
+  .steps ol { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .65rem; align-items: start; }
+  .steps strong { display: block; font-size: .88rem; }
+  .steps code { color: var(--muted); font-size: .77rem; overflow-wrap: anywhere; }
+  .step-number { display: grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; color: var(--blue); background: var(--wash); font-size: .72rem; font-weight: 750; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.6rem; padding-block: 1.4rem; color: var(--muted); font-size: .82rem; }
+  .end p { margin: 0; }
+  @media (max-width: 52rem) {
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 39rem) {
+    .top-inner { grid-template-columns: 1fr 1fr; }
+    .top nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding-block: .25rem; }
+    .launch-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 30rem) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .summary span { font-size: .68rem; }
+  }
+</style>

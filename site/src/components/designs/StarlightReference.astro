@@ -1,0 +1,194 @@
+---
+import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import Demo from "../Demo.astro";
+import { PRODUCT } from "../../data/product";
+
+const steps = [
+  { id: "install", label: "Install ib" },
+  { id: "first-run", label: "Set up your context" },
+  { id: "demo", label: "Watch the demo" },
+];
+---
+
+<ConceptLayout title="Starlight Reference · ib" description={PRODUCT.description} bodyClass="starlight-reference">
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#overview"><span aria-hidden="true">&gt;_</span> ib <small>Operator docs</small></a>
+      <nav aria-label="Site navigation">
+        <a href="/designs/">All designs</a>
+        <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav aria-label="Documentation navigation">
+        <p class="nav-title">Start here</p>
+        <a class="nav-current" href="#overview" aria-current="page">Operator reference <span aria-hidden="true">↗</span></a>
+        <p class="nav-title">Quickstart</p>
+        {steps.map((step) => <a href={`#${step.id}`}>{step.label}</a>)}
+        <p class="nav-title">Command areas</p>
+        {PRODUCT.capabilities.map((capability) => <a href={`#${capability.id}`}>{capability.title}</a>)}
+      </nav>
+    </aside>
+
+    <main id="overview" class="article" tabindex="-1">
+      <details class="compact-nav">
+        <summary>On this page</summary>
+        <nav aria-label="Compact page navigation">
+          {steps.map((step) => <a href={`#${step.id}`}>{step.label}</a>)}
+          <a href="#capabilities">Command areas</a>
+          {PRODUCT.capabilities.map((capability) => <a href={`#${capability.id}`}>{capability.title}</a>)}
+        </nav>
+      </details>
+
+      <header class="article-header">
+        <p class="breadcrumb"><span>Documentation</span><span aria-hidden="true">/</span> Reference</p>
+        <h1>Operator reference</h1>
+        <p>{PRODUCT.description}</p>
+      </header>
+
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install ib</h2>
+        <figure class="codebox">
+          <figcaption><span class="indicator" aria-hidden="true"></span>{PRODUCT.install.label}</figcaption>
+          <pre><code>{PRODUCT.install.command}</code></pre>
+        </figure>
+        <p>{PRODUCT.install.note} <a href={PRODUCT.readme}>Open README <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section id="first-run" aria-labelledby="first-run-title">
+        <h2 id="first-run-title">Set up your context</h2>
+        <ol class="steps">
+          {PRODUCT.firstRun.map((step) => (
+            <li>
+              <strong>{step.label}</strong>
+              <pre><code>{step.command}</code></pre>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Watch the demo</h2>
+        <Demo />
+      </section>
+
+      <section id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title">Command areas</h2>
+        {PRODUCT.capabilities.map((capability) => (
+          <section id={capability.id} class="capability" aria-labelledby={`${capability.id}-title`}>
+            <h3 id={`${capability.id}-title`}>{capability.title}</h3>
+            <p>{capability.body}</p>
+            <pre><code>{capability.example}</code></pre>
+            <aside class:list={["callout", { caution: capability.id === "ipam" || capability.id === "routing" }]}>
+              <b>Operator note</b>
+              <p>{capability.note}</p>
+            </aside>
+          </section>
+        ))}
+      </section>
+
+      <footer class="article-footer">
+        <a href="/designs/">← All designs</a>
+        <p>Layout inspiration: <a href="https://github.com/withastro/starlight">Astro Starlight</a> · <a href="https://github.com/withastro/starlight/blob/main/LICENSE">MIT license</a></p>
+      </footer>
+    </main>
+
+    <aside class="outline">
+      <nav aria-label="On this page">
+        <p class="nav-title">On this page</p>
+        <a href="#overview">Overview</a>
+        {steps.map((step) => <a href={`#${step.id}`}>{step.label}</a>)}
+        <a href="#capabilities">Command areas</a>
+        {PRODUCT.capabilities.map((capability) => <a class="subitem" href={`#${capability.id}`}>{capability.title}</a>)}
+      </nav>
+    </aside>
+  </div>
+</ConceptLayout>
+
+<style>
+  :global(body.starlight-reference) {
+    --base: #191421;
+    --rail: #231b2e;
+    --code: #21192b;
+    --ink: #f8effc;
+    --muted: #d1c3df;
+    --accent: #ffac7e;
+    --edge: #493a58;
+    --header-height: 4.1rem;
+    color: var(--ink);
+    background: var(--base);
+    font: 1rem/1.65 "Public Sans Variable", system-ui, sans-serif;
+  }
+  .skip-link { position: fixed; z-index: 10; top: 1rem; left: 1rem; transform: translateY(-200%); padding: .5rem .85rem; color: var(--base); background: var(--ink); }
+  .skip-link:focus { transform: none; }
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--rail); border-bottom: 1px solid var(--edge); }
+  .top-inner { width: min(100%, 100rem); min-height: var(--header-height); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.25rem; font-weight: 740; text-decoration: none; }
+  .brand span { display: grid; place-items: center; min-width: 1.9rem; min-height: 1.9rem; padding: .18em; border-radius: .38rem; background: var(--accent); color: var(--base); font: .95rem/1 "IBM Plex Mono", monospace; }
+  .brand small { margin-inline-start: .18rem; border-left: 1px solid var(--edge); padding-left: .7rem; color: var(--muted); font-size: .82rem; font-weight: 520; }
+  .top-inner nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.15rem; font-size: .85rem; }
+  .top-inner nav a { text-decoration: none; color: var(--muted); }
+  .top-inner nav a:hover { color: var(--accent); }
+  .shell { display: grid; grid-template-columns: minmax(11rem, .75fr) minmax(0, 2.8fr) minmax(9rem, .7fr); width: min(100%, 100rem); margin-inline: auto; align-items: start; }
+  .sidebar, .outline { position: sticky; top: calc(var(--header-height) + 1px); max-height: calc(100vh - var(--header-height) - 1px); overflow: auto; padding: 1.75rem clamp(.85rem, 2.5vw, 1.6rem) 2rem; }
+  .sidebar { height: calc(100vh - var(--header-height) - 1px); min-width: 0; background: var(--rail); border-right: 1px solid var(--edge); }
+  .outline { border-left: 1px solid var(--edge); }
+  .sidebar nav, .outline nav { display: grid; align-content: start; }
+  .nav-title { margin: .35rem 0 .28rem; font-size: .92rem; font-weight: 750; letter-spacing: -.02em; }
+  .sidebar .nav-title:not(:first-child) { margin-top: 1.1rem; }
+  .sidebar a, .outline a, .compact-nav nav a { font-size: .84rem; padding: .24rem .45rem; color: var(--muted); line-height: 1.35; text-decoration: none; border-radius: .28rem; }
+  .sidebar a:hover, .outline a:hover, .compact-nav a:hover { color: var(--accent); }
+  .sidebar .nav-current { padding: .43rem .5rem; color: var(--base); background: var(--accent); font-weight: 740; display: flex; justify-content: space-between; gap: .35rem; align-items: center; }
+  .sidebar .nav-current:hover { background: #ffd3b7; color: var(--base); }
+  .outline .subitem { margin-left: .4rem; border-left: 1px solid var(--edge); border-radius: 0; padding-left: .65rem; }
+  .article { width: min(100%, 55rem); justify-self: center; padding: clamp(1.35rem, 4.5vw, 3.5rem) clamp(1rem, 4vw, 3.5rem) 1rem; min-width: 0; }
+  .article-header { padding-bottom: .9rem; border-bottom: 1px solid var(--edge); }
+  .breadcrumb { margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .6rem; color: var(--accent); font: .74rem/1.4 "IBM Plex Mono", monospace; }
+  .breadcrumb span { color: var(--muted); }
+  h1, h2, h3 { font-family: "Sora Variable", "Public Sans Variable", system-ui, sans-serif; letter-spacing: -.055em; line-height: 1.15; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.15rem); text-wrap: balance; }
+  .article-header p:last-child { max-width: 48ch; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+  h2 { margin: 0 0 .95rem; font-size: clamp(1.48rem, 3.2vw, 2.15rem); }
+  h3 { margin: 0 0 .65rem; font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  .article > section { margin-block: 2rem 2.65rem; }
+  .article p:not(.breadcrumb) { color: var(--muted); margin-block: .7rem; }
+  .article a { color: var(--accent); }
+  .codebox { margin: 0; border: 1px solid var(--edge); border-radius: .45rem; background: var(--code); }
+  .codebox figcaption { display: flex; gap: .55rem; align-items: center; padding: .48rem .72rem; border-bottom: 1px solid var(--edge); font: .75rem/1.35 "IBM Plex Mono", monospace; color: var(--muted); }
+  .indicator { width: .52rem; height: .52rem; border-radius: 50%; background: var(--accent); }
+  pre { margin: .6rem 0 1rem; padding: .67rem .8rem; border-radius: .42rem; border: 1px solid var(--edge); background: var(--code); color: var(--ink); font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .codebox pre { border: 0; margin: 0; }
+  .steps { position: relative; margin: 1rem 0 0 .55rem; padding-left: 1.4rem; border-left: 1px solid var(--edge); list-style: none; counter-reset: setup; }
+  .steps li { position: relative; counter-increment: setup; margin: 0 0 1.05rem; }
+  .steps li::before { content: counter(setup); position: absolute; top: .03rem; left: -2.03rem; width: 1.22rem; height: 1.22rem; display: grid; place-items: center; background: var(--rail); outline: 1px solid var(--edge); border-radius: 50%; color: var(--accent); font: .68rem/1 "IBM Plex Mono", monospace; }
+  .steps strong { font-size: .94rem; }
+  .capability { margin: 1.55rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--edge); }
+  .callout { padding: .65rem .85rem; background: #2c203b; border-left: 3px solid #c3a4e1; border-radius: 0 .32rem .32rem 0; }
+  .callout.caution { background: #35223a; border-color: var(--accent); }
+  .callout b { font-size: .82rem; }
+  .article .callout p { margin: .22rem 0 0; font-size: .87rem; }
+  .article :global(.demo-frame) { border: 1px solid var(--edge); border-radius: .45rem; }
+  .article :global(.cli-demo figcaption) { color: var(--muted); }
+  .article-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding: .65rem 0 1rem; border-top: 1px solid var(--edge); font-size: .84rem; }
+  #overview, section[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  .compact-nav { display: none; }
+  @media (max-width: 1060px) {
+    .shell { grid-template-columns: minmax(11rem, .8fr) minmax(0, 3fr); }
+    .outline { display: none; }
+  }
+  @media (max-width: 670px) {
+    .topbar { position: static; }
+    .brand small { display: none; }
+    .shell { display: block; }
+    .sidebar { display: none; }
+    .compact-nav { display: block; margin: 0 0 1.5rem; background: var(--rail); border: 1px solid var(--edge); border-radius: .4rem; }
+    .compact-nav summary { cursor: pointer; padding: .5rem .75rem; font-size: .9rem; color: var(--ink); }
+    .compact-nav summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .compact-nav nav { padding: 0 .4rem .5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #overview, section[id] { scroll-margin-top: 1rem; }
+  }
+</style>

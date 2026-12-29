@@ -1,0 +1,33 @@
+<div class="console-preview" aria-hidden="true">
+  <div class="mini-rail"><b>ib</b><strong>Overview</strong><span>Demo</span><span>Commands</span><span>Setup</span></div>
+  <div class="mini-workspace">
+    <div class="mini-tools"><span>ib Console / Overview</span><span>GitHub ↗</span></div>
+    <div class="mini-main">
+      <b class="mini-title">Your Grid, from the shell.</b>
+      <div class="mini-shortcuts"><span>DNS</span><span>IPAM</span><span>DHCP</span><span>Grid</span></div>
+      <div class="mini-instruments"><div><b>Terminal demo</b><code>$ ib grid status</code></div><div><b>Install and connect</b><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .console-preview { display: grid; grid-template-columns: minmax(2.8rem, .29fr) minmax(0, 1fr); background: #f1f1f5; border: 1px solid #d2cfe0; border-radius: .3rem; overflow: hidden; color: #202338; box-shadow: 0 .25rem .5rem #21223924; font: .48rem/1.2 "IBM Plex Mono", monospace; }
+  .mini-rail { display: flex; flex-direction: column; gap: .29rem; padding: .34rem .27rem; background: #212239; color: #f3efff; }
+  .mini-rail b { align-self: start; color: #15142c; background: #a194ff; border-radius: .12rem; padding: .1rem .22rem; font: 800 .77rem/1 "Archivo Variable", sans-serif; }
+  .mini-rail strong { color: #d2c9ff; }
+  .mini-workspace { min-width: 0; }
+  .mini-tools { display: flex; justify-content: space-between; gap: .2rem; border-bottom: 1px solid #dbdbe6; padding: .24rem .35rem; background: #fff; }
+  .mini-main { padding: .35rem .35rem .45rem; display: grid; gap: .25rem; }
+  .mini-title { font: 800 clamp(.7rem, 1.2vw, .93rem)/1.05 "Archivo Variable", sans-serif; letter-spacing: -.035em; }
+  .mini-shortcuts, .mini-instruments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .14rem; }
+  .mini-shortcuts span { background: #5346bb; color: white; border-radius: .13rem; padding: .18rem .09rem .4rem; text-align: center; position: relative; }
+  .mini-shortcuts span:nth-child(2) { background: #205e9d; }
+  .mini-shortcuts span:nth-child(3) { background: #1c6863; }
+  .mini-shortcuts span:nth-child(4) { background: #88432e; }
+  .mini-shortcuts span::after { content: ""; position: absolute; inset: auto 11% .05rem; height: .26rem; background: #fff9; clip-path: polygon(0 90%, 32% 70%, 47% 36%, 66% 60%, 100% 0, 100% 20%, 66% 80%, 47% 62%, 33% 93%, 0 100%); }
+  .mini-instruments { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .mini-instruments > div { padding: .17rem; background: #fff; border: 1px solid #dbdbe6; border-radius: .13rem; }
+  .mini-instruments code { display: block; font-size: .44rem; margin-top: .17rem; background: #262741; color: #fff; padding: .21rem .12rem; }
+  .mini-instruments i { display: block; height: .08rem; width: 90%; background: #c7bddc; margin-top: .17rem; }
+  .mini-instruments i:last-child { width: 60%; }
+</style>
