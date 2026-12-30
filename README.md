@@ -76,6 +76,33 @@ ib --help
 Tagged releases update the `rwahyudi/tap` cask. To upgrade an existing
 installation, run `brew update` followed by `brew upgrade --cask rwahyudi/tap/ib`.
 
+### macOS Gatekeeper warning
+
+macOS Gatekeeper checks downloaded software before running it. If the Homebrew
+cask binary triggers “Apple could not verify `ib` is free of malware,” macOS
+could not verify that downloaded artifact under its normal security checks.
+That warning is not, by itself, evidence that `ib` is malware. It can appear
+when an executable does not have the signing and notarization expected by
+Gatekeeper.
+
+You do not need an Apple Developer Program membership to build and run `ib`
+locally. If you trust this project but want to avoid the cask artifact, build
+from source and run the resulting binary from your user directory:
+
+```bash
+git clone https://github.com/rwahyudi/gib.git
+cd gib
+mkdir -p "$HOME/bin"
+env GOCACHE=/tmp/go-build GOMODCACHE=/tmp/go-mod \
+  go build -buildvcs=false -o "$HOME/bin/ib" ./cmd/ib
+"$HOME/bin/ib" -v
+```
+
+If both the Homebrew-installed and local copies are present, check which one
+your shell resolves first with `type -a ib`. Run `"$HOME/bin/ib"` explicitly or
+put `$HOME/bin` before Homebrew in `PATH`. For other source-build options, see
+[Build From Source](docs/build-from-source.md).
+
 Windows ZIP:
 
 ```powershell

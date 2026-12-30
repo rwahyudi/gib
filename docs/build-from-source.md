@@ -42,6 +42,31 @@ ib config completion bash | sudo tee /etc/bash_completion.d/ib >/dev/null
 
 Open a new shell after installing completion.
 
+## macOS
+
+Building from source is an option if macOS Gatekeeper blocks the downloaded
+Homebrew cask binary with a warning that Apple could not verify it is free of
+malware. Gatekeeper's warning means it could not verify that artifact under
+its normal security checks; it does not, on its own, mean the program is
+malicious. A local build does not require Apple Developer Program enrollment.
+
+Install Go and Git, then build into a user-local directory:
+
+```bash
+git clone https://github.com/rwahyudi/gib.git
+cd gib
+mkdir -p "$HOME/bin"
+env GOCACHE=/tmp/go-build GOMODCACHE=/tmp/go-mod \
+  go build -buildvcs=false -o "$HOME/bin/ib" ./cmd/ib
+"$HOME/bin/ib" -v
+```
+
+If `ib` still runs the Homebrew copy, use `type -a ib` to see the resolved
+paths. Run `"$HOME/bin/ib"` directly or put `$HOME/bin` before Homebrew in
+`PATH`. For a Gatekeeper warning on a downloaded application, follow Apple's
+[safe-open guidance](https://support.apple.com/en-us/102445); do not disable
+Gatekeeper system-wide.
+
 ## Windows
 
 Native Windows builds do not need a C compiler because cache support is
