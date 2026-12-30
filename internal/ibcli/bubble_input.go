@@ -3,9 +3,9 @@ package ibcli
 import (
 	"fmt"
 
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 type bubbleTextInputModel struct {
@@ -39,9 +39,13 @@ func (g *Gum) bubbleTextInput(label, defaultValue string, secret bool) (string, 
 func newBubbleTextInputModel(label, defaultValue string, secret bool) bubbleTextInputModel {
 	input := textinput.New()
 	input.Prompt = ""
-	input.TextStyle = configValueStyle
-	input.PlaceholderStyle = configEmptyValueStyle
-	input.Width = bubbleInputWidth(label)
+	styles := input.Styles()
+	styles.Focused.Text = configValueStyle
+	styles.Focused.Placeholder = configEmptyValueStyle
+	styles.Blurred.Text = configValueStyle
+	styles.Blurred.Placeholder = configEmptyValueStyle
+	input.SetStyles(styles)
+	input.SetWidth(bubbleInputWidth(label))
 	if defaultValue != "" && !secret {
 		input.SetValue(defaultValue)
 	}
@@ -63,7 +67,7 @@ func (m bubbleTextInputModel) Init() tea.Cmd {
 
 func (m bubbleTextInputModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "enter":
 			m.done = true
@@ -79,14 +83,14 @@ func (m bubbleTextInputModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, cmd
 }
 
-func (m bubbleTextInputModel) View() string {
+func (m bubbleTextInputModel) View() tea.View {
 	if m.done || m.canceled {
-		return ""
+		return tea.NewView("")
 	}
-	return gumPromptIndent +
+	return tea.NewView(gumPromptIndent +
 		gumPromptLabelStyle.Render(m.label+": ") +
 		m.input.View() +
-		"\n"
+		"\n")
 }
 
 func bubbleInputWidth(label string) int {

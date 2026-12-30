@@ -7,25 +7,27 @@ The project license is in `LICENSE`.
 
 | Module | Version | Notice source |
 | --- | --- | --- |
+| `charm.land/bubbles/v2` | `v2.2.2` | `charm.land/bubbles/v2@v2.2.2/LICENSE` |
+| `charm.land/bubbletea/v2` | `v2.4.2` | `charm.land/bubbletea/v2@v2.4.2/LICENSE` |
+| `charm.land/huh/v2` | `v2.0.3` | `charm.land/huh/v2@v2.0.3/LICENSE` |
+| `charm.land/lipgloss/v2` | `v2.1.2` | `charm.land/lipgloss/v2@v2.1.2/LICENSE` |
 | `github.com/atotto/clipboard` | `v0.1.4` | `github.com/atotto/clipboard@v0.1.4/LICENSE` |
-| `github.com/aymanbagabas/go-osc52/v2` | `v2.0.1` | `github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE` |
+| `github.com/bits-and-blooms/bitset` | `v1.24.6` | `github.com/bits-and-blooms/bitset@v1.24.6/LICENSE` |
 | `github.com/catppuccin/go` | `v0.3.0` | `github.com/catppuccin/go@v0.3.0/LICENSE` |
 | `github.com/cespare/xxhash/v2` | `v2.3.0` | `github.com/cespare/xxhash/v2@v2.3.0/LICENSE.txt` |
-| `github.com/charmbracelet/bubbles` | `v1.0.1` | `github.com/charmbracelet/bubbles@v1.0.1/LICENSE` |
-| `github.com/charmbracelet/bubbletea` | `v1.3.11` | `github.com/charmbracelet/bubbletea@v1.3.11/LICENSE` |
 | `github.com/charmbracelet/colorprofile` | `v0.4.3` | `github.com/charmbracelet/colorprofile@v0.4.3/LICENSE` |
-| `github.com/charmbracelet/huh` | `v1.0.1` | `github.com/charmbracelet/huh@v1.0.1/LICENSE` |
-| `github.com/charmbracelet/lipgloss` | `v1.1.1` | `github.com/charmbracelet/lipgloss@v1.1.1/LICENSE` |
+| `github.com/charmbracelet/ultraviolet` | `v0.0.0-20261229025949-248a43a2084f` | `github.com/charmbracelet/ultraviolet@v0.0.0-20261229025949-248a43a2084f/LICENSE` |
 | `github.com/charmbracelet/x/ansi` | `v0.12.0` | `github.com/charmbracelet/x/ansi@v0.12.0/LICENSE` |
-| `github.com/charmbracelet/x/cellbuf` | `v0.0.15` | `github.com/charmbracelet/x/cellbuf@v0.0.15/LICENSE` |
+| `github.com/charmbracelet/x/exp/ordered` | `v0.1.0` | `github.com/charmbracelet/x/exp/ordered@v0.1.0/LICENSE` |
 | `github.com/charmbracelet/x/exp/strings` | `v0.1.0` | `github.com/charmbracelet/x/exp/strings@v0.1.0/LICENSE` |
 | `github.com/charmbracelet/x/term` | `v0.2.2` | `github.com/charmbracelet/x/term@v0.2.2/LICENSE` |
+| `github.com/charmbracelet/x/termios` | `v0.1.1` | `github.com/charmbracelet/x/termios@v0.1.1/LICENSE` |
+| `github.com/charmbracelet/x/windows` | `v0.2.2` | `github.com/charmbracelet/x/windows@v0.2.2/LICENSE` |
 | `github.com/clipperhouse/displaywidth` | `v0.11.0` | `github.com/clipperhouse/displaywidth@v0.11.0/LICENSE` |
 | `github.com/clipperhouse/uax29/v2` | `v2.7.0` | `github.com/clipperhouse/uax29/v2@v2.7.0/LICENSE` |
 | `github.com/dgraph-io/badger/v4` | `v4.9.6` | `github.com/dgraph-io/badger/v4@v4.9.6/LICENSE` |
 | `github.com/dgraph-io/ristretto/v2` | `v2.4.2` | `github.com/dgraph-io/ristretto/v2@v2.4.2/LICENSE` |
 | `github.com/dustin/go-humanize` | `v1.1.0` | `github.com/dustin/go-humanize@v1.1.0/LICENSE` |
-| `github.com/erikgeiser/coninput` | `v0.0.0-20211004153227-1c3628e74d0f` | `github.com/erikgeiser/coninput@v0.0.0-20211004153227-1c3628e74d0f/LICENSE` |
 | `github.com/go-logr/logr` | `v1.4.4` | `github.com/go-logr/logr@v1.4.4/LICENSE` |
 | `github.com/go-logr/stdr` | `v1.2.2` | `github.com/go-logr/stdr@v1.2.2/LICENSE` |
 | `github.com/google/flatbuffers` | `v25.12.19+incompatible` | `github.com/google/flatbuffers@v25.12.19+incompatible/LICENSE` |
@@ -33,13 +35,10 @@ The project license is in `LICENSE`.
 | `github.com/klauspost/compress` | `v1.20.5` | `github.com/klauspost/compress@v1.20.5/LICENSE` |
 | `github.com/lucasb-eyer/go-colorful` | `v1.4.1` | `github.com/lucasb-eyer/go-colorful@v1.4.1/LICENSE` |
 | `github.com/mattn/go-isatty` | `v0.0.24` | `github.com/mattn/go-isatty@v0.0.24/LICENSE` |
-| `github.com/mattn/go-localereader` | `v0.0.1` | `github.com/mattn/go-isatty@v0.0.24/LICENSE` |
 | `github.com/mattn/go-runewidth` | `v0.0.32` | `github.com/mattn/go-runewidth@v0.0.32/LICENSE` |
 | `github.com/mitchellh/hashstructure/v2` | `v2.0.2` | `github.com/mitchellh/hashstructure/v2@v2.0.2/LICENSE` |
-| `github.com/muesli/ansi` | `v0.0.0-20230316100256-276c6243b2f6` | `github.com/muesli/ansi@v0.0.0-20230316100256-276c6243b2f6/LICENSE` |
 | `github.com/muesli/cancelreader` | `v0.2.2` | `github.com/muesli/cancelreader@v0.2.2/LICENSE` |
-| `github.com/muesli/termenv` | `v0.16.0` | `github.com/muesli/termenv@v0.16.0/LICENSE` |
-| `github.com/rivo/uniseg` | `v0.4.7` | `github.com/rivo/uniseg@v0.4.7/LICENSE.txt` |
+| `github.com/rivo/uniseg` | `v0.4.8-0.20261110175422-3a370411ca06` | `github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06/LICENSE.txt` |
 | `github.com/spf13/cobra` | `v1.10.2` | `github.com/spf13/cobra@v1.10.2/LICENSE.txt` |
 | `github.com/spf13/pflag` | `v1.1.0` | `github.com/spf13/pflag@v1.1.0/LICENSE` |
 | `github.com/xo/terminfo` | `v1.3.1` | `github.com/xo/terminfo@v1.3.1/LICENSE` |
@@ -48,11 +47,127 @@ The project license is in `LICENSE`.
 | `go.opentelemetry.io/otel/log` | `v1.48.0` | `go.opentelemetry.io/otel/log@v1.48.0/LICENSE` |
 | `go.opentelemetry.io/otel/metric` | `v1.48.0` | `go.opentelemetry.io/otel/metric@v1.48.0/LICENSE` |
 | `go.opentelemetry.io/otel/trace` | `v1.48.0` | `go.opentelemetry.io/otel/trace@v1.48.0/LICENSE` |
+| `golang.org/x/sync` | `v0.25.0` | `golang.org/x/sync@v0.25.0/LICENSE` |
 | `golang.org/x/sys` | `v0.51.0` | `golang.org/x/sys@v0.51.0/LICENSE` |
-| `golang.org/x/text` | `v0.45.0` | `golang.org/x/text@v0.45.0/LICENSE` |
 | `google.golang.org/protobuf` | `v1.36.12` | `google.golang.org/protobuf@v1.36.12/LICENSE` |
 
 ## License Texts
+
+### charm.land/bubbles/v2 v2.2.2
+
+Source: `charm.land/bubbles/v2@v2.2.2/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2020-2026 Charmbracelet, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### charm.land/bubbletea/v2 v2.4.2
+
+Source: `charm.land/bubbletea/v2@v2.4.2/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2020-2026 Charmbracelet, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### charm.land/huh/v2 v2.0.3
+
+Source: `charm.land/huh/v2@v2.0.3/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2023–2026 Charm
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### charm.land/lipgloss/v2 v2.1.2
+
+Source: `charm.land/lipgloss/v2@v2.1.2/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2021-2026 Charmbracelet, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
 
 ### github.com/atotto/clipboard v0.1.4
 
@@ -89,32 +204,38 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
-### github.com/aymanbagabas/go-osc52/v2 v2.0.1
+### github.com/bits-and-blooms/bitset v1.24.6
 
-Source: `github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE`
+Source: `github.com/bits-and-blooms/bitset@v1.24.6/LICENSE`
 
 ```text
-MIT License
+Copyright (c) 2014 the bitset authors. All rights reserved.
 
-Copyright (c) 2022 Ayman Bagabas
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
@@ -177,64 +298,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-### github.com/charmbracelet/bubbles v1.0.1
-
-Source: `github.com/charmbracelet/bubbles@v1.0.1/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2020-2025 Charmbracelet, Inc
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-### github.com/charmbracelet/bubbletea v1.3.11
-
-Source: `github.com/charmbracelet/bubbletea@v1.3.11/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2020-2025 Charmbracelet, Inc
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
 ### github.com/charmbracelet/colorprofile v0.4.3
 
 Source: `github.com/charmbracelet/colorprofile@v0.4.3/LICENSE`
@@ -264,43 +327,14 @@ SOFTWARE.
 
 ```
 
-### github.com/charmbracelet/huh v1.0.1
+### github.com/charmbracelet/ultraviolet v0.0.0-20261229025949-248a43a2084f
 
-Source: `github.com/charmbracelet/huh@v1.0.1/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2023 Charm
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-### github.com/charmbracelet/lipgloss v1.1.1
-
-Source: `github.com/charmbracelet/lipgloss@v1.1.1/LICENSE`
+Source: `github.com/charmbracelet/ultraviolet@v0.0.0-20261229025949-248a43a2084f/LICENSE`
 
 ```text
 MIT License
 
-Copyright (c) 2021-2023 Charmbracelet, Inc
+Copyright (c) 2025 Charmbracelet, Inc
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -351,9 +385,9 @@ SOFTWARE.
 
 ```
 
-### github.com/charmbracelet/x/cellbuf v0.0.15
+### github.com/charmbracelet/x/exp/ordered v0.1.0
 
-Source: `github.com/charmbracelet/x/cellbuf@v0.0.15/LICENSE`
+Source: `github.com/charmbracelet/x/exp/ordered@v0.1.0/LICENSE`
 
 ```text
 MIT License
@@ -412,6 +446,64 @@ SOFTWARE.
 ### github.com/charmbracelet/x/term v0.2.2
 
 Source: `github.com/charmbracelet/x/term@v0.2.2/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2023 Charmbracelet, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### github.com/charmbracelet/x/termios v0.1.1
+
+Source: `github.com/charmbracelet/x/termios@v0.1.1/LICENSE`
+
+```text
+MIT License
+
+Copyright (c) 2023 Charmbracelet, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### github.com/charmbracelet/x/windows v0.2.2
+
+Source: `github.com/charmbracelet/x/windows@v0.2.2/LICENSE`
 
 ```text
 MIT License
@@ -890,35 +982,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 <http://www.opensource.org/licenses/mit-license.php>
-
-```
-
-### github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f
-
-Source: `github.com/erikgeiser/coninput@v0.0.0-20211004153227-1c3628e74d0f/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2021 Erik G.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ```
 
@@ -2103,25 +2166,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-### github.com/mattn/go-localereader v0.0.1
-
-Upstream does not ship a standalone license file. Its README declares MIT; this project uses the MIT text from github.com/mattn/go-isatty, matching go-vendor-tools.toml.
-
-Source: `github.com/mattn/go-isatty@v0.0.24/LICENSE`
-
-```text
-Copyright (c) Yasuhiro MATSUMOTO <mattn.jp@gmail.com>
-
-MIT License (Expat)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
 ### github.com/mattn/go-runewidth v0.0.32
 
 Source: `github.com/mattn/go-runewidth@v0.0.32/LICENSE`
@@ -2180,35 +2224,6 @@ THE SOFTWARE.
 
 ```
 
-### github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6
-
-Source: `github.com/muesli/ansi@v0.0.0-20230316100256-276c6243b2f6/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2021 Christian Muehlhaeuser
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
 ### github.com/muesli/cancelreader v0.2.2
 
 Source: `github.com/muesli/cancelreader@v0.2.2/LICENSE`
@@ -2238,38 +2253,9 @@ SOFTWARE.
 
 ```
 
-### github.com/muesli/termenv v0.16.0
+### github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
 
-Source: `github.com/muesli/termenv@v0.16.0/LICENSE`
-
-```text
-MIT License
-
-Copyright (c) 2019 Christian Muehlhaeuser
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-### github.com/rivo/uniseg v0.4.7
-
-Source: `github.com/rivo/uniseg@v0.4.7/LICENSE.txt`
+Source: `github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06/LICENSE.txt`
 
 ```text
 MIT License
@@ -3704,9 +3690,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### golang.org/x/sys v0.51.0
+### golang.org/x/sync v0.25.0
 
-Source: `golang.org/x/sys@v0.51.0/LICENSE`
+Source: `golang.org/x/sync@v0.25.0/LICENSE`
 
 ```text
 Copyright 2009 The Go Authors.
@@ -3739,9 +3725,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
-### golang.org/x/text v0.45.0
+### golang.org/x/sys v0.51.0
 
-Source: `golang.org/x/text@v0.45.0/LICENSE`
+Source: `golang.org/x/sys@v0.51.0/LICENSE`
 
 ```text
 Copyright 2009 The Go Authors.

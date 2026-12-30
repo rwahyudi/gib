@@ -8,16 +8,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-
-	"github.com/charmbracelet/lipgloss"
-	"github.com/muesli/termenv"
 )
 
 func TestGridTableColorAndMachineOutput(t *testing.T) {
-	original := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	t.Cleanup(func() { lipgloss.SetColorProfile(original) })
-
 	cols := []string{"Member", "Service status", "Failures"}
 	rows := [][]string{
 		{"a.example", "WORKING", "0"},

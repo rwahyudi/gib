@@ -4,10 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/lipgloss"
-	"github.com/charmbracelet/lipgloss/table"
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/muesli/termenv"
 )
 
 func TestNumericTableFieldRecognizesIntegerColumns(t *testing.T) {
@@ -83,7 +82,7 @@ func TestRenderTablePreservesTitleCase(t *testing.T) {
 
 func tableLineContaining(t *testing.T, output, needle string) string {
 	t.Helper()
-	for _, line := range strings.Split(output, "\n") {
+	for _, line := range strings.Split(ansi.Strip(output), "\n") {
 		if strings.Contains(line, needle) {
 			return line
 		}
@@ -155,7 +154,7 @@ func TestRenderFastTableMatchesLipglossReference(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			got := renderTableWithStyles(tc.title, tc.headers, tc.rows, tc.row, tc.cell)
 			want := renderTableReference(tc.title, tc.headers, tc.rows, tc.row, tc.cell)
-			if got != want {
+			if ansi.Strip(got) != ansi.Strip(want) {
 				t.Fatalf("fast renderer differs from lipgloss reference\ngot:\n%s\nwant:\n%s", got, want)
 			}
 		})
@@ -163,9 +162,6 @@ func TestRenderFastTableMatchesLipglossReference(t *testing.T) {
 }
 
 func TestRenderFastTablePreservesInlineRecordColors(t *testing.T) {
-	originalProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	t.Cleanup(func() { lipgloss.SetColorProfile(originalProfile) })
 	headers := []string{"Type", "Name", "TTL"}
 	colorType := styledRecordType("host")
 	rows := [][]string{{colorType, "界é👨‍👩‍👧‍👦", "\x1b[31m1\x1b[0m"}, {"A", "app.example.com", "300"}}
@@ -180,9 +176,6 @@ func TestRenderFastTablePreservesInlineRecordColors(t *testing.T) {
 }
 
 func TestRenderFastTableMatchesLipglossReferenceWithColor(t *testing.T) {
-	originalProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	t.Cleanup(func() { lipgloss.SetColorProfile(originalProfile) })
 	styles := map[int]lipgloss.Style{0: activeTableRowStyle}
 	cells := map[tableCellPosition]lipgloss.Style{{row: 1, col: 0}: globalScopeCellStyle}
 	headers := []string{"Name", "TTL"}
@@ -218,9 +211,6 @@ func BenchmarkTableRenderers10K(b *testing.B) {
 	}
 	b.Run("fast/default", fast)
 	b.Run("lipgloss/default", legacy)
-	originalProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	b.Cleanup(func() { lipgloss.SetColorProfile(originalProfile) })
 	b.Run("fast/truecolor", fast)
 	b.Run("lipgloss/truecolor", legacy)
 	for i := range rows {

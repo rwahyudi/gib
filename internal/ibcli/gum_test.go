@@ -6,8 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 )
 
 func TestGumConfirmArgsIncludeDefault(t *testing.T) {
@@ -72,9 +73,9 @@ func TestFallbackInputReusesReaderAcrossPrompts(t *testing.T) {
 func TestBubbleTextInputModelAcceptsEnteredValue(t *testing.T) {
 	model := newBubbleTextInputModel("Infoblox server", "", false)
 
-	updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("infoblox.example")})
+	updated, _ := model.Update(tea.KeyPressMsg{Code: 'i', Text: "infoblox.example"})
 	model = updated.(bubbleTextInputModel)
-	updated, _ = model.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	updated, _ = model.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
 	model = updated.(bubbleTextInputModel)
 
 	if !model.done {
@@ -99,15 +100,15 @@ func TestBubbleTextInputModelStartsBlankWhenDefaultIsEmpty(t *testing.T) {
 	if got := model.input.Value(); got != "" {
 		t.Fatalf("model value = %q, want empty", got)
 	}
-	if strings.Contains(model.View(), "default") {
-		t.Fatalf("blank profile prompt rendered a default value:\n%s", model.View())
+	if strings.Contains(model.View().Content, "default") {
+		t.Fatalf("blank profile prompt rendered a default value:\n%s", model.View().Content)
 	}
 }
 
 func TestBubbleTextInputModelViewUsesSingleLinePrompt(t *testing.T) {
 	model := newBubbleTextInputModel("Infoblox server", "", false)
 
-	view := strings.TrimSuffix(model.View(), "\n")
+	view := strings.TrimSuffix(model.View().Content, "\n")
 	if strings.Count(view, "\n") != 0 {
 		t.Fatalf("bubble input prompt should be one line:\n%s", view)
 	}
@@ -127,11 +128,11 @@ func TestBubbleTextInputWidthShrinksForLongLabels(t *testing.T) {
 	short := newBubbleTextInputModel("Username", "", false)
 	long := newBubbleTextInputModel("Password (leave blank to keep current)", "", true)
 
-	if long.input.Width >= short.input.Width {
-		t.Fatalf("long label input width = %d, want less than short label width %d", long.input.Width, short.input.Width)
+	if long.input.Width() >= short.input.Width() {
+		t.Fatalf("long label input width = %d, want less than short label width %d", long.input.Width(), short.input.Width())
 	}
-	if long.input.Width < 24 {
-		t.Fatalf("long label input width = %d, want minimum 24", long.input.Width)
+	if long.input.Width() < 24 {
+		t.Fatalf("long label input width = %d, want minimum 24", long.input.Width())
 	}
 }
 
@@ -149,7 +150,7 @@ func TestBubbleTextInputModelMasksSecretInput(t *testing.T) {
 func TestBubbleTextInputModelCancels(t *testing.T) {
 	model := newBubbleTextInputModel("Infoblox server", "", false)
 
-	updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyCtrlC})
+	updated, _ := model.Update(tea.KeyPressMsg{Code: 'c', Mod: tea.ModCtrl})
 	model = updated.(bubbleTextInputModel)
 
 	if !model.canceled {
@@ -165,14 +166,14 @@ func TestZoneListModelFiltersByTypingAndSelects(t *testing.T) {
 	}, "")
 
 	for _, char := range "dev" {
-		updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{char}})
+		updated, _ := model.Update(tea.KeyPressMsg{Code: char, Text: string(char)})
 		model = updated.(zoneListModel)
 	}
 	if len(model.filtered) != 1 || model.filtered[0] != "dev.example.com" {
 		t.Fatalf("filtered zones = %#v, want dev.example.com", model.filtered)
 	}
 
-	updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	updated, _ := model.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
 	model = updated.(zoneListModel)
 	if !model.done {
 		t.Fatalf("zone list did not finish on enter")
@@ -190,14 +191,14 @@ func TestZoneListModelFiltersByPrefixOnly(t *testing.T) {
 	}, "")
 
 	for _, char := range "example" {
-		updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{char}})
+		updated, _ := model.Update(tea.KeyPressMsg{Code: char, Text: string(char)})
 		model = updated.(zoneListModel)
 	}
 	if len(model.filtered) != 1 || model.filtered[0] != "example.com" {
 		t.Fatalf("filtered zones = %#v, want only example.com", model.filtered)
 	}
-	if strings.Contains(model.View(), "dev.example.com") || strings.Contains(model.View(), "corp.example.edu") {
-		t.Fatalf("prefix filter rendered non-prefix matches:\n%s", model.View())
+	if strings.Contains(model.View().Content, "dev.example.com") || strings.Contains(model.View().Content, "corp.example.edu") {
+		t.Fatalf("prefix filter rendered non-prefix matches:\n%s", model.View().Content)
 	}
 }
 
@@ -209,10 +210,10 @@ func TestZoneListModelFilteringSelectsTopMatch(t *testing.T) {
 	}, "dev-b.example.com")
 
 	for _, char := range "dev" {
-		updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{char}})
+		updated, _ := model.Update(tea.KeyPressMsg{Code: char, Text: string(char)})
 		model = updated.(zoneListModel)
 	}
-	updated, _ := model.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	updated, _ := model.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
 	model = updated.(zoneListModel)
 
 	if model.selected != "dev-a.example.com" {
@@ -226,7 +227,7 @@ func TestSimpleListModelCanRenderDNSViews(t *testing.T) {
 		"DNS Zone View",
 	}, "default", "view")
 
-	view := model.View()
+	view := ansi.Strip(model.View().Content)
 	for _, want := range []string{
 		"Default DNS View",
 		"type view prefix",
@@ -247,16 +248,16 @@ func TestZoneListModelKeepsEightRowListArea(t *testing.T) {
 		"example.com",
 	}, "")
 
-	if got := simpleListAreaLineCount(model.View()); got != zoneListVisibleItems {
-		t.Fatalf("zone list area rows = %d, want %d:\n%s", got, zoneListVisibleItems, model.View())
+	if got := simpleListAreaLineCount(model.View().Content); got != zoneListVisibleItems {
+		t.Fatalf("zone list area rows = %d, want %d:\n%s", got, zoneListVisibleItems, model.View().Content)
 	}
 
 	viewModel := newSimpleListModel("Default DNS View", []string{
 		"default",
 		"DNS Zone View",
 	}, "default", "view")
-	if got := simpleListAreaLineCount(viewModel.View()); got != 2 {
-		t.Fatalf("DNS view list area rows = %d, want 2:\n%s", got, viewModel.View())
+	if got := simpleListAreaLineCount(viewModel.View().Content); got != 2 {
+		t.Fatalf("DNS view list area rows = %d, want 2:\n%s", got, viewModel.View().Content)
 	}
 }
 
