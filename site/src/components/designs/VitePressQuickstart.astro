@@ -93,10 +93,45 @@ const structuredData = indexable
       <div>
         <p class="eyebrow">THE QUICKSTART</p>
         <h2 id="guide-title">From install to first lookup.</h2>
-        <h3>Install on {PRODUCT.install.label}</h3>
-        <pre><code>{PRODUCT.install.command}</code></pre>
+        <h3 id="install-title">Install ib</h3>
+        <div data-install-tabs>
+          <div class="install-tabs" role="tablist" aria-labelledby="install-title" hidden>
+            {PRODUCT.quickstartInstall.map(({ id, label }) => (
+              <button
+                class="install-tab"
+                type="button"
+                role="tab"
+                id={`install-tab-${id}`}
+                aria-controls={`install-panel-${id}`}
+                data-os={id}
+              >{label}</button>
+            ))}
+          </div>
+          {PRODUCT.quickstartInstall.map((option) => (
+            <div class="install-panel" id={`install-panel-${option.id}`}>
+              <h4>{option.label} · {option.method}</h4>
+              <pre><code>{option.command}</code></pre>
+              {"note" in option && <p class="subtle">{option.note}</p>}
+              {option.id === "macos" && (
+                <div class="gatekeeper-note">
+                  <p><strong>macOS Gatekeeper warning</strong></p>
+                  <p>
+                    If you see “Apple could not verify ib is free of malware,” Gatekeeper
+                    could not verify the downloaded executable. That warning alone is not
+                    evidence of malware. It can appear when the executable lacks the signing
+                    or notarization Gatekeeper expects.
+                  </p>
+                  <p>
+                    If you prefer not to use the Homebrew download, see the
+                    <a href={`${PRODUCT.repository}#macos-gatekeeper-warning`}>README’s local build instructions</a>
+                    or the <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>build-from-source guide</a>.
+                  </p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
         <p class="subtle">
-          Linux: tarball, RPM, DEB, or Copr for Fedora/EPEL. Windows: ZIP.
           <a href={`${PRODUCT.repository}#install`}>All installation instructions <span aria-hidden="true">↗</span></a>
           · <a href={PRODUCT.releases}>Latest release downloads <span aria-hidden="true">↗</span></a>
         </p>
@@ -124,11 +159,33 @@ const structuredData = indexable
           <article id={feature.id}>
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
-            <pre><code>{feature.example}</code></pre>
+            <ul class="command-examples">
+              {feature.examples.map((example) => (
+                <li>
+                  <strong>{example.label}</strong>
+                  <pre><code>{example.command}</code></pre>
+                </li>
+              ))}
+            </ul>
             <p class="subtle">{feature.note}</p>
           </article>
         ))}
       </div>
+      <aside class="community-sources" aria-labelledby="community-sources-title">
+        <p class="eyebrow">COMMUNITY RESEARCH</p>
+        <h3 id="community-sources-title">Examples shaped by real operator questions.</h3>
+        <p class="subtle">
+          These links are a small sample of Infoblox Community discussions, not a survey. They highlight recurring tasks such as record reconciliation, inventory export, and available-address lookup.
+        </p>
+        <ul>
+          {PRODUCT.communitySources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+              <span>{source.takeaway}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </section>
   </main>
 
@@ -137,6 +194,86 @@ const structuredData = indexable
     <p>Layout inspiration: <a href="https://github.com/vuejs/vitepress">VitePress default theme</a> · <a href="https://github.com/vuejs/vitepress/blob/main/LICENSE">MIT license</a></p>
   </footer>
 </ConceptLayout>
+
+<script>
+  /*
+   * Enhance the Quickstart’s static install instructions into OS tabs.
+   * Uses browser hints only; without JavaScript or valid panel wiring, every
+   * command remains readable. Unrecognized platforms start on the first tab.
+   */
+  function detectInstallOS() {
+    const browser = navigator as Navigator & {
+      userAgentData?: { platform?: string; mobile?: boolean };
+    };
+    const { userAgent: agent, platform, maxTouchPoints, userAgentData } = browser;
+
+    // Avoid misidentifying Android as Linux or desktop-mode iPadOS as macOS.
+    if (userAgentData?.mobile || /android|iphone|ipod|ipad|cros/i.test(agent) ||
+        (/^mac/i.test(platform) && maxTouchPoints > 1)) return;
+
+    const hintedPlatform = userAgentData?.platform?.toLowerCase();
+    if (hintedPlatform === "windows") return "windows";
+    if (hintedPlatform === "macos") return "macos";
+    if (hintedPlatform === "linux") return "linux";
+    if (hintedPlatform && /android|chrome os|ios/.test(hintedPlatform)) return;
+
+    // Safari and Firefox can lack UA Client Hints; try legacy platform then UA.
+    if (/^win/i.test(platform)) return "windows";
+    if (/^mac/i.test(platform)) return "macos";
+    if (/^linux/i.test(platform)) return "linux";
+    if (/\bwindows\b/i.test(agent)) return "windows";
+    if (/macintosh|mac os x/i.test(agent)) return "macos";
+    if (/\blinux\b/i.test(agent)) return "linux";
+  }
+
+  for (const group of document.querySelectorAll("[data-install-tabs]")) {
+    const tablist = group.querySelector<HTMLElement>('[role="tablist"]');
+    if (!tablist) continue;
+
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls") ?? ""));
+    if (!tabs.length || !panels.every((panel) => panel && group.contains(panel))) continue;
+
+    // Single selection with roving tab focus; inactive panels leave the tab order.
+    function activate(index: number) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = panels[position];
+        if (panel) panel.hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      if (panel) {
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.tabIndex = 0;
+      }
+
+      tab.addEventListener("click", () => activate(index));
+      tab.addEventListener("keydown", (event) => {
+        let next: number;
+        switch (event.key) {
+          case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+          case "ArrowRight": next = (index + 1) % tabs.length; break;
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          default: return; // Native buttons handle Enter and Space.
+        }
+        event.preventDefault();
+        activate(next);
+        tabs[next]?.focus();
+      });
+    });
+
+    const detectedOS = detectInstallOS();
+    activate(Math.max(0, tabs.findIndex((tab) => tab.dataset.os === detectedOS)));
+    tablist.hidden = false;
+  }
+</script>
 
 <style>
   :global(body.vitepress-quickstart) {
@@ -203,6 +340,44 @@ const structuredData = indexable
   .eyebrow { margin: 0 0 .65rem; }
   h3 { margin: 1.1rem 0 .5rem; font-size: 1.07rem; }
   pre { margin: .55rem 0 .75rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #eaf0fc; font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .install-tabs:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .3rem;
+    padding: .3rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: #eef3fd;
+  }
+  .install-tab {
+    min-height: 2.75rem;
+    padding: .35rem .2rem;
+    border: 1px solid transparent;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .install-tab:hover { background: #dce6ff; color: var(--brand); }
+  .install-tab[aria-selected="true"] { background: var(--brand); color: white; }
+  .install-tab:focus-visible, .install-panel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .install-panel h4 { margin: .85rem 0 .35rem; color: var(--muted); font-size: .83rem; }
+  .gatekeeper-note {
+    padding: .7rem .8rem;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--brand);
+    border-radius: .5rem;
+    background: #f0f4ff;
+    color: var(--muted);
+    font-size: .87rem;
+  }
+  .gatekeeper-note p { margin: 0; }
+  .gatekeeper-note p + p { margin-top: .4rem; }
+  .gatekeeper-note strong { color: var(--ink); }
+  .gatekeeper-note a { color: var(--brand); }
   .subtle { color: var(--muted); font-size: .87rem; }
   .subtle a { color: var(--brand); }
   .steps { padding-inline-start: 1.35rem; }
@@ -211,6 +386,18 @@ const structuredData = indexable
   .demo :global(.demo-frame) { margin-top: 1rem; border: 1px solid #26355a; border-radius: .75rem; }
   .reference-grid { margin-top: 1.35rem; }
   .reference-grid article { min-width: 0; border-top: 2px solid var(--line); }
+  .command-examples { list-style: none; padding: 0; margin: 1rem 0; }
+  .command-examples li { margin-block: .9rem; }
+  .command-examples strong { font-size: .83rem; }
+  .command-examples pre { margin-block: .3rem 0; }
+  .community-sources { margin-top: 2rem; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: .85rem; background: #f0f4ff; }
+  .community-sources .eyebrow { margin-bottom: .35rem; }
+  .community-sources h3 { margin-top: 0; }
+  .community-sources ul { display: grid; gap: .8rem; margin: 1rem 0 0; padding-left: 1.15rem; }
+  .community-sources li { padding-left: .2rem; }
+  .community-sources li::marker { color: var(--brand); }
+  .community-sources a { color: var(--brand); font-weight: 700; }
+  .community-sources li span { display: block; margin-top: .18rem; color: var(--muted); font-size: .87rem; }
   .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
   .footer p { margin: 0; }
   section[id], article[id], #demo { scroll-margin-top: 1.25rem; }
