@@ -16,6 +16,33 @@ const title = indexable
 const description = indexable
   ? "gib installs ib, a Go CLI for Infoblox DNS, IPAM, and DHCP. Manage DNS records, inspect IPv4 networks, manage DHCP reservations, read live leases, and use JSON or CSV output."
   : PRODUCT.description;
+type SyntaxToken = {
+  text: string;
+  kind?: "command" | "flag" | "operator" | "string" | "url" | "variable";
+};
+function highlightCommand(command: string, shell: "bash" | "powershell" = "bash"): SyntaxToken[] {
+  const commandNames = new Set(
+    (shell === "powershell"
+      ? ["Copy-Item", "Expand-Archive", "Invoke-WebRequest", "Join-Path", "New-Item", "Out-Null", "Where-Object"]
+      : ["apt", "brew", "cd", "curl", "dnf", "env", "git", "go", "ib", "install", "sudo", "tar"]
+    ).map((name) => name.toLowerCase()),
+  );
+  const tokens =
+    command.match(
+      /(https?:\/\/[^\s"'|]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\$[A-Za-z_][\w:]*|-(?:notcontains|split|join)\b|[A-Za-z][A-Za-z0-9]*-[A-Za-z][A-Za-z0-9-]*|--?[A-Za-z][\w-]*|\s+|[A-Za-z0-9_./\\:=@+]+|.)/g,
+    ) ?? [command];
+
+  return tokens.map((text) => {
+    if (/^\s+$/.test(text)) return { text };
+    if (/^https?:\/\//i.test(text)) return { text, kind: "url" };
+    if (/^["']/.test(text)) return { text, kind: "string" };
+    if (/^\$/.test(text)) return { text, kind: "variable" };
+    if (shell === "powershell" && /^-(?:join|notcontains|split)$/i.test(text)) return { text, kind: "operator" };
+    if (/^--?/.test(text)) return { text, kind: "flag" };
+    if (commandNames.has(text.toLowerCase())) return { text, kind: "command" };
+    return { text };
+  });
+}
 const structuredData = indexable
   ? {
       "@context": "https://schema.org",
@@ -95,7 +122,7 @@ const structuredData = indexable
         <h2 id="guide-title">From install to first lookup.</h2>
         <h3 id="install-title">Install ib</h3>
         <div data-install-tabs>
-          <div class="install-tabs" role="tablist" aria-labelledby="install-title" hidden>
+          <div class="install-tabs" role="tablist" aria-labelledby="install-title" data-os-tablist hidden>
             {PRODUCT.quickstartInstall.map(({ id, label }) => (
               <button
                 class="install-tab"
@@ -109,8 +136,56 @@ const structuredData = indexable
           </div>
           {PRODUCT.quickstartInstall.map((option) => (
             <div class="install-panel" id={`install-panel-${option.id}`}>
-              <h4>{option.label} · {option.method}</h4>
-              <pre><code>{option.command}</code></pre>
+              {"methods" in option ? (
+                <div class="install-methods">
+                  <div
+                    class="install-tabs install-method-tabs"
+                    role="tablist"
+                    aria-label="Linux install method"
+                    hidden
+                  >
+                    {option.methods.map((method) => (
+                      <button
+                        class="install-tab"
+                        type="button"
+                        role="tab"
+                        id={`install-method-tab-${method.id}`}
+                        aria-controls={`install-method-panel-${method.id}`}
+                        data-method={method.id}
+                      >{method.label}</button>
+                    ))}
+                  </div>
+                  {option.methods.map((method) => (
+                    <div class="install-method-panel" id={`install-method-panel-${method.id}`}>
+                      <h4>{method.title}</h4>
+                      {"note" in method && <p class="install-method-note">{method.note}</p>}
+                      {method.id === "source" && (
+                        <p class="install-method-note">
+                          <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>Full build-from-source guide</a>
+                        </p>
+                      )}
+                      <pre class="install-command" tabindex="0"><code>
+                        {highlightCommand(method.command).map((token) =>
+                          token.kind
+                            ? <span class={`syntax-${token.kind}`}>{token.text}</span>
+                            : token.text
+                        )}
+                      </code></pre>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  {"method" in option && <h4>{option.label} · {option.method}</h4>}
+                  <pre class="install-command" tabindex="0"><code>
+                    {highlightCommand(option.command, option.id === "windows" ? "powershell" : "bash").map((token) =>
+                      token.kind
+                        ? <span class={`syntax-${token.kind}`}>{token.text}</span>
+                        : token.text
+                    )}
+                  </code></pre>
+                </>
+              )}
               {"note" in option && <p class="subtle">{option.note}</p>}
               {option.id === "macos" && (
                 <div class="gatekeeper-note">
@@ -197,9 +272,9 @@ const structuredData = indexable
 
 <script>
   /*
-   * Enhance the Quickstart’s static install instructions into OS tabs.
-   * Uses browser hints only; without JavaScript or valid panel wiring, every
-   * command remains readable. Unrecognized platforms start on the first tab.
+   * Enhance the Quickstart’s static install instructions into nested OS and
+   * Linux-method tabs. Without JavaScript or valid panel wiring, every command
+   * remains readable. Unrecognized platforms start on the first OS tab.
    */
   function detectInstallOS() {
     const browser = navigator as Navigator & {
@@ -227,51 +302,53 @@ const structuredData = indexable
   }
 
   for (const group of document.querySelectorAll("[data-install-tabs]")) {
-    const tablist = group.querySelector<HTMLElement>('[role="tablist"]');
-    if (!tablist) continue;
+    const tablists = [...group.querySelectorAll<HTMLElement>('[role="tablist"]')];
+    for (const tablist of tablists) {
+      const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls") ?? ""));
+      if (!tabs.length || !panels.every((panel) => panel && group.contains(panel))) continue;
 
-    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls") ?? ""));
-    if (!tabs.length || !panels.every((panel) => panel && group.contains(panel))) continue;
-
-    // Single selection with roving tab focus; inactive panels leave the tab order.
-    function activate(index: number) {
-      tabs.forEach((tab, position) => {
-        const selected = position === index;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        const panel = panels[position];
-        if (panel) panel.hidden = !selected;
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      const panel = panels[index];
-      if (panel) {
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", tab.id);
-        panel.tabIndex = 0;
+      // Each tablist owns one selection; hidden panels leave the tab order.
+      function activate(index: number) {
+        tabs.forEach((tab, position) => {
+          const selected = position === index;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          const panel = panels[position];
+          if (panel) panel.hidden = !selected;
+        });
       }
 
-      tab.addEventListener("click", () => activate(index));
-      tab.addEventListener("keydown", (event) => {
-        let next: number;
-        switch (event.key) {
-          case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
-          case "ArrowRight": next = (index + 1) % tabs.length; break;
-          case "Home": next = 0; break;
-          case "End": next = tabs.length - 1; break;
-          default: return; // Native buttons handle Enter and Space.
+      tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        if (panel) {
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tab.id);
+          panel.tabIndex = 0;
         }
-        event.preventDefault();
-        activate(next);
-        tabs[next]?.focus();
-      });
-    });
 
-    const detectedOS = detectInstallOS();
-    activate(Math.max(0, tabs.findIndex((tab) => tab.dataset.os === detectedOS)));
-    tablist.hidden = false;
+        tab.addEventListener("click", () => activate(index));
+        tab.addEventListener("keydown", (event) => {
+          let next: number;
+          switch (event.key) {
+            case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+            case "ArrowRight": next = (index + 1) % tabs.length; break;
+            case "Home": next = 0; break;
+            case "End": next = tabs.length - 1; break;
+            default: return; // Native buttons handle Enter and Space.
+          }
+          event.preventDefault();
+          activate(next);
+          tabs[next]?.focus();
+        });
+      });
+
+      const initialIndex = tablist.hasAttribute("data-os-tablist")
+        ? tabs.findIndex((tab) => tab.dataset.os === detectInstallOS())
+        : 0;
+      activate(Math.max(0, initialIndex));
+      tablist.hidden = false;
+    }
   }
 </script>
 
@@ -365,6 +442,25 @@ const structuredData = indexable
   .install-tab[aria-selected="true"] { background: var(--brand); color: white; }
   .install-tab:focus-visible, .install-panel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .install-panel h4 { margin: .85rem 0 .35rem; color: var(--muted); font-size: .83rem; }
+  .install-method-tabs:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .install-method-tabs .install-tab[aria-selected="true"] { background: #246b50; color: #fff; }
+  .install-method-panel h4 { margin: .85rem 0 .35rem; color: var(--ink); }
+  .install-method-note { margin: .35rem 0 .55rem; color: var(--muted); font-size: .82rem; }
+  .install-command {
+    overflow-x: auto;
+    overflow-wrap: normal;
+    white-space: pre;
+    border-color: #314264;
+    background: #14213d;
+    color: #eff4ff;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .syntax-command { color: #8ae2ba; font-weight: 700; }
+  .syntax-flag { color: #ffd27a; }
+  .syntax-operator { color: #ffb3a7; }
+  .syntax-string, .syntax-url { color: #a9c8ff; }
+  .syntax-variable { color: #e5b3ff; }
+  .install-command:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .gatekeeper-note {
     padding: .7rem .8rem;
     border: 1px solid var(--line);
@@ -416,6 +512,7 @@ const structuredData = indexable
     .instrument { width: 10.75rem; padding: 1rem; }
     .instrument b { font-size: 5.3rem; }
     .prompt-tab { right: 8%; }
+    .install-method-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 410px) { .reference-grid { grid-template-columns: 1fr; } }
 </style>

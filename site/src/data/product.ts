@@ -20,14 +20,54 @@ export const PRODUCT = {
     {
       id: "linux",
       label: "Linux",
-      method: "Latest release tarball (amd64)",
-      command: [
-        "curl -fL https://github.com/rwahyudi/gib/releases/latest/download/ib_linux_amd64.tar.gz | tar -xz ib",
-        "sudo install -m 0755 ib /usr/local/bin/ib",
-        "ib -v",
-        "ib --help",
-      ].join("\n"),
-      note: "For RPM, DEB, or Copr for Fedora/EPEL, see the full installation instructions below.",
+      methods: [
+        {
+          id: "tarball",
+          label: "Tarball",
+          title: "Latest release tarball (amd64)",
+          command: [
+            "curl -fL https://github.com/rwahyudi/gib/releases/latest/download/ib_linux_amd64.tar.gz | tar -xz ib",
+            "sudo install -m 0755 ib /usr/local/bin/ib",
+            "ib -v",
+            "ib --help",
+          ].join("\n"),
+        },
+        {
+          id: "debian",
+          label: "Debian",
+          title: "Debian package (amd64)",
+          command: [
+            "curl -fLO https://github.com/rwahyudi/gib/releases/latest/download/ib_linux_amd64.deb",
+            "sudo apt install ./ib_linux_amd64.deb",
+            "ib -v",
+          ].join("\n"),
+        },
+        {
+          id: "rpm",
+          label: "RPM",
+          title: "Release RPM (amd64)",
+          command: [
+            "curl -fLO https://github.com/rwahyudi/gib/releases/latest/download/ib_linux_amd64.rpm",
+            "sudo dnf install ./ib_linux_amd64.rpm",
+            "ib -v",
+          ].join("\n"),
+          note: "Fedora or EPEL users can also use the distro-built Copr package; see all installation instructions below.",
+        },
+        {
+          id: "source",
+          label: "From source",
+          title: "Build from source · Go 1.26.12+ and Git",
+          command: [
+            "git clone https://github.com/rwahyudi/gib.git",
+            "cd gib",
+            "env GOCACHE=/tmp/go-build GOMODCACHE=/tmp/go-mod go test ./...",
+            "env GOCACHE=/tmp/go-build GOMODCACHE=/tmp/go-mod go build -buildvcs=false -o ib ./cmd/ib",
+            "sudo install -m 0755 ib /usr/local/bin/ib",
+            "ib --help",
+          ].join("\n"),
+        },
+      ],
+      note: "Release packages install ib to /usr/local/bin/ib.",
     },
     {
       id: "windows",
