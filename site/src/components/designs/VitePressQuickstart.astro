@@ -1,5 +1,6 @@
 ---
 import ConceptLayout from "../../layouts/ConceptLayout.astro";
+import CommandBlock from "../CommandBlock.astro";
 import Demo from "../Demo.astro";
 import { PRODUCT } from "../../data/product";
 
@@ -16,33 +17,6 @@ const title = indexable
 const description = indexable
   ? "gib installs ib, a Go CLI for Infoblox DNS, IPAM, and DHCP. Manage DNS records, inspect IPv4 networks, manage DHCP reservations, read live leases, and use JSON or CSV output."
   : PRODUCT.description;
-type SyntaxToken = {
-  text: string;
-  kind?: "command" | "flag" | "operator" | "string" | "url" | "variable";
-};
-function highlightCommand(command: string, shell: "bash" | "powershell" = "bash"): SyntaxToken[] {
-  const commandNames = new Set(
-    (shell === "powershell"
-      ? ["Copy-Item", "Expand-Archive", "Invoke-WebRequest", "Join-Path", "New-Item", "Out-Null", "Where-Object"]
-      : ["apt", "brew", "cd", "curl", "dnf", "env", "git", "go", "ib", "install", "sudo", "tar"]
-    ).map((name) => name.toLowerCase()),
-  );
-  const tokens =
-    command.match(
-      /(https?:\/\/[^\s"'|]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\$[A-Za-z_][\w:]*|-(?:notcontains|split|join)\b|[A-Za-z][A-Za-z0-9]*-[A-Za-z][A-Za-z0-9-]*|--?[A-Za-z][\w-]*|\s+|[A-Za-z0-9_./\\:=@+]+|.)/g,
-    ) ?? [command];
-
-  return tokens.map((text) => {
-    if (/^\s+$/.test(text)) return { text };
-    if (/^https?:\/\//i.test(text)) return { text, kind: "url" };
-    if (/^["']/.test(text)) return { text, kind: "string" };
-    if (/^\$/.test(text)) return { text, kind: "variable" };
-    if (shell === "powershell" && /^-(?:join|notcontains|split)$/i.test(text)) return { text, kind: "operator" };
-    if (/^--?/.test(text)) return { text, kind: "flag" };
-    if (commandNames.has(text.toLowerCase())) return { text, kind: "command" };
-    return { text };
-  });
-}
 const structuredData = indexable
   ? {
       "@context": "https://schema.org",
@@ -117,112 +91,125 @@ const structuredData = indexable
     <p class="feature-more"><a href="#capabilities">See all command examples <span aria-hidden="true">→</span></a></p>
 
     <section id="getting-started" class="guide" aria-labelledby="guide-title">
-      <div>
+      <div class="guide-heading">
         <p class="eyebrow">THE QUICKSTART</p>
         <h2 id="guide-title">From install to first lookup.</h2>
-        <h3 id="install-title">Install ib</h3>
-        <div data-install-tabs>
-          <div class="install-tabs" role="tablist" aria-labelledby="install-title" data-os-tablist hidden>
-            {PRODUCT.quickstartInstall.map(({ id, label }) => (
-              <button
-                class="install-tab"
-                type="button"
-                role="tab"
-                id={`install-tab-${id}`}
-                aria-controls={`install-panel-${id}`}
-                data-os={id}
-              >{label}</button>
-            ))}
-          </div>
-          {PRODUCT.quickstartInstall.map((option) => (
-            <div class="install-panel" id={`install-panel-${option.id}`}>
-              {"methods" in option ? (
-                <div class="install-methods">
-                  <div
-                    class="install-tabs install-method-tabs"
-                    role="tablist"
-                    aria-label="Linux install method"
-                    hidden
-                  >
+      </div>
+      <div class="install-demo-grid">
+        <div class="install-column">
+          <h3 id="install-title">Install ib</h3>
+          <div data-install-tabs>
+            <div class="install-tabs" role="tablist" aria-labelledby="install-title" data-os-tablist hidden>
+              {PRODUCT.quickstartInstall.map(({ id, label }) => (
+                <button
+                  class="install-tab"
+                  type="button"
+                  role="tab"
+                  id={`install-tab-${id}`}
+                  aria-controls={`install-panel-${id}`}
+                  data-os={id}
+                >{label}</button>
+              ))}
+            </div>
+            {PRODUCT.quickstartInstall.map((option) => (
+              <div class="install-panel" id={`install-panel-${option.id}`}>
+                {"methods" in option ? (
+                  <div class="install-methods">
+                    <div
+                      class="install-tabs install-method-tabs"
+                      role="tablist"
+                      aria-label="Linux install method"
+                      hidden
+                    >
+                      {option.methods.map((method) => (
+                        <button
+                          class="install-tab"
+                          type="button"
+                          role="tab"
+                          id={`install-method-tab-${method.id}`}
+                          aria-controls={`install-method-panel-${method.id}`}
+                          data-method={method.id}
+                        >{method.label}</button>
+                      ))}
+                    </div>
                     {option.methods.map((method) => (
-                      <button
-                        class="install-tab"
-                        type="button"
-                        role="tab"
-                        id={`install-method-tab-${method.id}`}
-                        aria-controls={`install-method-panel-${method.id}`}
-                        data-method={method.id}
-                      >{method.label}</button>
+                      <div class="install-method-panel" id={`install-method-panel-${method.id}`}>
+                        <CommandBlock
+                          command={method.command}
+                          copyLabel={`Copy ${method.label} install commands`}
+                          tone="install"
+                          highlight
+                        >
+                          <h4 slot="label" class="install-method-label">{method.title}</h4>
+                          {"note" in method && <p slot="before" class="install-method-note">{method.note}</p>}
+                          {method.id === "source" && (
+                            <p slot="before" class="install-method-note">
+                              <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>Full build-from-source guide</a>
+                            </p>
+                          )}
+                        </CommandBlock>
+                      </div>
                     ))}
                   </div>
-                  {option.methods.map((method) => (
-                    <div class="install-method-panel" id={`install-method-panel-${method.id}`}>
-                      <h4>{method.title}</h4>
-                      {"note" in method && <p class="install-method-note">{method.note}</p>}
-                      {method.id === "source" && (
-                        <p class="install-method-note">
-                          <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>Full build-from-source guide</a>
-                        </p>
-                      )}
-                      <pre class="install-command" tabindex="0"><code>
-                        {highlightCommand(method.command).map((token) =>
-                          token.kind
-                            ? <span class={`syntax-${token.kind}`}>{token.text}</span>
-                            : token.text
-                        )}
-                      </code></pre>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <>
-                  {"method" in option && <h4>{option.label} · {option.method}</h4>}
-                  <pre class="install-command" tabindex="0"><code>
-                    {highlightCommand(option.command, option.id === "windows" ? "powershell" : "bash").map((token) =>
-                      token.kind
-                        ? <span class={`syntax-${token.kind}`}>{token.text}</span>
-                        : token.text
+                ) : (
+                  <>
+                    {"method" in option && (
+                      <CommandBlock
+                        command={option.command}
+                        copyLabel={`Copy ${option.label} install commands`}
+                        tone="install"
+                        highlight
+                        shell={option.id === "windows" ? "powershell" : "bash"}
+                      >
+                        <h4 slot="label">{option.label} · {option.method}</h4>
+                      </CommandBlock>
                     )}
-                  </code></pre>
-                </>
-              )}
-              {"note" in option && <p class="subtle">{option.note}</p>}
-              {option.id === "macos" && (
-                <div class="gatekeeper-note">
-                  <p><strong>macOS Gatekeeper warning</strong></p>
-                  <p>
-                    If you see “Apple could not verify ib is free of malware,” Gatekeeper
-                    could not verify the downloaded executable. That warning alone is not
-                    evidence of malware. It can appear when the executable lacks the signing
-                    or notarization Gatekeeper expects.
-                  </p>
-                  <p>
-                    If you prefer not to use the Homebrew download, see the
-                    <a href={`${PRODUCT.repository}#macos-gatekeeper-warning`}>README’s local build instructions</a>
-                    or the <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>build-from-source guide</a>.
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+                  </>
+                )}
+                {"note" in option && <p class="subtle">{option.note}</p>}
+                {option.id === "macos" && (
+                  <div class="gatekeeper-note">
+                    <p><strong>macOS Gatekeeper warning</strong></p>
+                    <p>
+                      If you see “Apple could not verify ib is free of malware,” Gatekeeper
+                      could not verify the downloaded executable. That warning alone is not
+                      evidence of malware. It can appear when the executable lacks the signing
+                      or notarization Gatekeeper expects.
+                    </p>
+                    <p>
+                      If you prefer not to use the Homebrew download, see the
+                      <a href={`${PRODUCT.repository}#macos-gatekeeper-warning`}>README’s local build instructions</a>
+                      or the <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>build-from-source guide</a>.
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <p class="subtle">
+            <a href={`${PRODUCT.repository}#install`}>All installation instructions <span aria-hidden="true">↗</span></a>
+            · <a href={PRODUCT.releases}>Latest release downloads <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
-        <p class="subtle">
-          <a href={`${PRODUCT.repository}#install`}>All installation instructions <span aria-hidden="true">↗</span></a>
-          · <a href={PRODUCT.releases}>Latest release downloads <span aria-hidden="true">↗</span></a>
-        </p>
+        <div id="demo" class="demo">
+          <p class="eyebrow">TERMINAL DEMO</p>
+          <h2>See ib in action.</h2>
+          <Demo />
+        </div>
+      </div>
+      <div class="first-run">
         <p class="subtle">
           The DNS view and zone below are examples. Replace them with values from your Infoblox Grid.
         </p>
         <ol class="steps">
           {PRODUCT.firstRun.map((step) => (
-            <li><strong>{step.label}</strong><pre><code>{step.command}</code></pre></li>
+            <li>
+              <CommandBlock command={step.command} copyLabel={`Copy command: ${step.label}`}>
+                <strong slot="label">{step.label}</strong>
+              </CommandBlock>
+            </li>
           ))}
         </ol>
-      </div>
-      <div id="demo" class="demo">
-        <p class="eyebrow">TERMINAL DEMO</p>
-        <h2>See ib in action.</h2>
-        <Demo />
       </div>
     </section>
 
@@ -237,8 +224,9 @@ const structuredData = indexable
             <ul class="command-examples">
               {feature.examples.map((example) => (
                 <li>
-                  <strong>{example.label}</strong>
-                  <pre><code>{example.command}</code></pre>
+                  <CommandBlock command={example.command} copyLabel={`Copy command: ${example.label}`}>
+                    <strong slot="label">{example.label}</strong>
+                  </CommandBlock>
                 </li>
               ))}
             </ul>
@@ -246,21 +234,6 @@ const structuredData = indexable
           </article>
         ))}
       </div>
-      <aside class="community-sources" aria-labelledby="community-sources-title">
-        <p class="eyebrow">COMMUNITY RESEARCH</p>
-        <h3 id="community-sources-title">Examples shaped by real operator questions.</h3>
-        <p class="subtle">
-          These links are a small sample of Infoblox Community discussions, not a survey. They highlight recurring tasks such as record reconciliation, inventory export, and available-address lookup.
-        </p>
-        <ul>
-          {PRODUCT.communitySources.map((source) => (
-            <li>
-              <a href={source.url}>{source.title}</a>
-              <span>{source.takeaway}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
     </section>
   </main>
 
@@ -413,7 +386,17 @@ const structuredData = indexable
   .feature-more { margin: .9rem 0 0; text-align: right; font-size: .87rem; font-weight: 700; }
   .feature-more a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
-  .guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); margin-top: clamp(2.25rem, 6vw, 4rem); }
+  .guide { margin-top: clamp(2.25rem, 6vw, 4rem); }
+  .guide-heading { margin-bottom: clamp(1.1rem, 2.5vw, 1.65rem); }
+  .guide-heading .eyebrow { margin-bottom: .35rem; }
+  .install-demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .install-column, .demo { min-width: 0; }
+  .install-column > h3 { margin: 0 0 .65rem; }
   .eyebrow { margin: 0 0 .65rem; }
   h3 { margin: 1.1rem 0 .5rem; font-size: 1.07rem; }
   pre { margin: .55rem 0 .75rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #eaf0fc; font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -441,26 +424,12 @@ const structuredData = indexable
   .install-tab:hover { background: #dce6ff; color: var(--brand); }
   .install-tab[aria-selected="true"] { background: var(--brand); color: white; }
   .install-tab:focus-visible, .install-panel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .install-panel h4 { margin: .85rem 0 .35rem; color: var(--muted); font-size: .83rem; }
   .install-method-tabs:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .install-method-tabs .install-tab[aria-selected="true"] { background: #246b50; color: #fff; }
-  .install-method-panel h4 { margin: .85rem 0 .35rem; color: var(--ink); }
-  .install-method-note { margin: .35rem 0 .55rem; color: var(--muted); font-size: .82rem; }
-  .install-command {
-    overflow-x: auto;
-    overflow-wrap: normal;
-    white-space: pre;
-    border-color: #314264;
-    background: #14213d;
-    color: #eff4ff;
-    font-family: "IBM Plex Mono", monospace;
-  }
-  .syntax-command { color: #8ae2ba; font-weight: 700; }
-  .syntax-flag { color: #ffd27a; }
-  .syntax-operator { color: #ffb3a7; }
-  .syntax-string, .syntax-url { color: #a9c8ff; }
-  .syntax-variable { color: #e5b3ff; }
-  .install-command:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .install-method-note { margin: .3rem 0 .45rem; color: var(--muted); font-size: .82rem; }
+  .first-run { margin-top: clamp(1.5rem, 3.5vw, 2.25rem); }
+  .first-run > .subtle { margin: 0; }
+  .first-run .steps { margin-block: .85rem 0; }
   .gatekeeper-note {
     padding: .7rem .8rem;
     border: 1px solid var(--line);
@@ -485,15 +454,7 @@ const structuredData = indexable
   .command-examples { list-style: none; padding: 0; margin: 1rem 0; }
   .command-examples li { margin-block: .9rem; }
   .command-examples strong { font-size: .83rem; }
-  .command-examples pre { margin-block: .3rem 0; }
-  .community-sources { margin-top: 2rem; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: .85rem; background: #f0f4ff; }
-  .community-sources .eyebrow { margin-bottom: .35rem; }
-  .community-sources h3 { margin-top: 0; }
-  .community-sources ul { display: grid; gap: .8rem; margin: 1rem 0 0; padding-left: 1.15rem; }
-  .community-sources li { padding-left: .2rem; }
-  .community-sources li::marker { color: var(--brand); }
-  .community-sources a { color: var(--brand); font-weight: 700; }
-  .community-sources li span { display: block; margin-top: .18rem; color: var(--muted); font-size: .87rem; }
+  .command-examples .command-snippet__code { margin-block: .2rem 0; }
   .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
   .footer p { margin: 0; }
   section[id], article[id], #demo { scroll-margin-top: 1.25rem; }
@@ -505,7 +466,7 @@ const structuredData = indexable
   }
   @media (max-width: 540px) {
     .nav-inner { padding-block: .8rem; align-items: flex-start; flex-direction: column; gap: .6rem; }
-    .hero, .feature-grid, .guide { grid-template-columns: minmax(0, 1fr); }
+    .hero, .feature-grid, .install-demo-grid { grid-template-columns: minmax(0, 1fr); }
     .hero { gap: 1.6rem; }
     .hero-break { display: none; }
     .hero-art { min-height: 15.5rem; }

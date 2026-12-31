@@ -1,0 +1,184 @@
+---
+interface Props {
+  command: string;
+  copyLabel: string;
+  tone?: "default" | "install";
+  highlight?: boolean;
+  shell?: "bash" | "powershell";
+}
+
+const {
+  command,
+  copyLabel,
+  tone = "default",
+  highlight = false,
+  shell = "bash",
+} = Astro.props;
+
+type SyntaxToken = {
+  text: string;
+  kind?: "command" | "flag" | "operator" | "string" | "url" | "variable";
+};
+
+function highlightCommand(value: string, commandShell: "bash" | "powershell"): SyntaxToken[] {
+  const commandNames = new Set(
+    (commandShell === "powershell"
+      ? ["Copy-Item", "Expand-Archive", "Invoke-WebRequest", "Join-Path", "New-Item", "Out-Null", "Where-Object"]
+      : ["apt", "brew", "cd", "curl", "dnf", "env", "git", "go", "ib", "install", "sudo", "tar"]
+    ).map((name) => name.toLowerCase()),
+  );
+  const tokens =
+    value.match(
+      /(https?:\/\/[^\s"'|]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\$[A-Za-z_][\w:]*|-(?:notcontains|split|join)\b|[A-Za-z][A-Za-z0-9]*-[A-Za-z][A-Za-z0-9-]*|--?[A-Za-z][\w-]*|\s+|[A-Za-z0-9_./\\:=@+]+|.)/g,
+    ) ?? [value];
+
+  return tokens.map((text) => {
+    if (/^\s+$/.test(text)) return { text };
+    if (/^https?:\/\//i.test(text)) return { text, kind: "url" };
+    if (/^["']/.test(text)) return { text, kind: "string" };
+    if (/^\$/.test(text)) return { text, kind: "variable" };
+    if (commandShell === "powershell" && /^-(?:join|notcontains|split)$/i.test(text)) {
+      return { text, kind: "operator" };
+    }
+    if (/^--?/.test(text)) return { text, kind: "flag" };
+    if (commandNames.has(text.toLowerCase())) return { text, kind: "command" };
+    return { text };
+  });
+}
+
+const tokens = highlight ? highlightCommand(command, shell) : [];
+---
+
+<div class="command-snippet">
+  <div class="command-snippet__header">
+    <div class="command-snippet__label"><slot name="label" /></div>
+    <button
+      class="command-snippet__copy"
+      type="button"
+      aria-label={copyLabel}
+      data-copy-command={command}
+      hidden
+    >
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+  <div class="command-snippet__extra"><slot name="before" /></div>
+  <pre
+    class:list={[
+      "command-snippet__code",
+      { "command-snippet__code--install": tone === "install" },
+    ]}
+    tabindex="0"
+  ><code>{highlight ? tokens.map((token) =>
+    token.kind
+      ? <span class={`syntax-${token.kind}`}>{token.text}</span>
+      : token.text
+  ) : command}</code></pre>
+  <span class="command-snippet__status" data-copy-status role="status" aria-live="polite" aria-atomic="true"></span>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-command]")) {
+    button.hidden = false;
+  }
+
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>("[data-copy-command]");
+    if (!button) return;
+
+    const command = button.dataset.copyCommand;
+    const label = button.querySelector<HTMLElement>("[data-copy-label]");
+    const status = button.closest(".command-snippet")?.querySelector<HTMLElement>("[data-copy-status]");
+    if (command === undefined || !label || !status) return;
+
+    try {
+      await navigator.clipboard.writeText(command);
+      label.textContent = "Copied";
+      status.textContent = "Copied to clipboard.";
+      window.setTimeout(() => {
+        label.textContent = "Copy";
+        status.textContent = "";
+      }, 1600);
+    } catch {
+      status.textContent = "Clipboard access was blocked. Select the command and copy it manually.";
+    }
+  });
+</script>
+
+<style>
+  .command-snippet { min-width: 0; }
+  .command-snippet__header {
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem;
+  }
+  .command-snippet__label {
+    min-width: 0;
+    color: var(--muted);
+    font-size: .83rem;
+  }
+  .command-snippet__label :global(h4) {
+    margin: 0;
+    color: var(--muted);
+    font: 700 .83rem/1.35 "Public Sans Variable", system-ui, sans-serif;
+  }
+  .command-snippet__label :global(.install-method-label) { color: var(--ink); }
+  .command-snippet__label :global(strong) { font-size: .83rem; }
+  .command-snippet__copy:not([hidden]) {
+    min-width: 3.5rem;
+    min-height: 2rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .35rem .55rem;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #dce6ff;
+    color: var(--brand);
+    cursor: pointer;
+    font: 700 .76rem/1 "Public Sans Variable", system-ui, sans-serif;
+  }
+  .command-snippet__copy:not([hidden]):hover { background: #cbd9ff; }
+  .command-snippet__copy:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .command-snippet__extra:empty { display: none; }
+  .command-snippet__code {
+    min-width: 0;
+    margin: .2rem 0 .45rem;
+    padding: .65rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: #eaf0fc;
+    font-size: .81rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .command-snippet__code--install {
+    overflow-x: auto;
+    overflow-wrap: normal;
+    white-space: pre;
+    border-color: #314264;
+    background: #14213d;
+    color: #eff4ff;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .syntax-command { color: #8ae2ba; font-weight: 700; }
+  .syntax-flag { color: #ffd27a; }
+  .syntax-operator { color: #ffb3a7; }
+  .syntax-string, .syntax-url { color: #a9c8ff; }
+  .syntax-variable { color: #e5b3ff; }
+  .command-snippet__code:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .command-snippet__status:empty { display: none; }
+  .command-snippet__status:not(:empty) {
+    display: block;
+    margin: -.2rem 0 .4rem;
+    color: var(--muted);
+    font-size: .75rem;
+  }
+</style>

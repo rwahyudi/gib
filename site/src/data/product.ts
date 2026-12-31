@@ -279,26 +279,6 @@ if (($env:Path -split ';') -notcontains $binPath) {
         "Read-only GET requests may use a validated Grid Master Candidate. Writes and next-IP function calls use the primary Grid Master.",
     },
   ],
-  communitySources: [
-    {
-      title: "Update a host record, or create it if it does not exist",
-      url: "https://community.infoblox.com/discussion/34289/wapi-update-host-record-create-if-it-does-not-exist/p1",
-      takeaway:
-        "A community request for an upsert workflow; `ib dns ensure` covers selected DNS record types, while host-record objects use create/edit commands.",
-    },
-    {
-      title: "Optimizing bulk retrieval of IPAM data",
-      url: "https://community.infoblox.com/discussion/34382/optimizing-bulk-retrieval-of-ipam-data-ipv4-ipv6-addresses-leases-and-host-records",
-      takeaway:
-        "A discussion about retrieving address, lease, and host-record data at scale; `ib` can export supported list results as JSON or CSV.",
-    },
-    {
-      title: "List zones and find an available IP",
-      url: "https://community.infoblox.com/discussion/2957/list-all-zones-and-lock-free-ip",
-      takeaway:
-        "An example of the everyday inventory and free-address lookup tasks covered by the DNS and IPAM examples above.",
-    },
-  ],
   output: {
     human: "Readable terminal tables",
     machine: "Plain JSON and CSV",
