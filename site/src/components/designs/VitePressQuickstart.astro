@@ -93,8 +93,70 @@ const structuredData = indexable
       <h2 id="modules-title">CLI modules</h2>
       <div class="feature-grid">
         {modules.map((module) => (
-          <article class="feature">
-            <code class="feature-mark">{module.commandGroup}</code>
+          <article class="feature" data-module={module.id}>
+            <div class="feature-top">
+              <code class="feature-mark">{module.commandGroup}</code>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  {module.id === "config" && (
+                    <>
+                      <path class="icon-context" d="M5 8h22M5 16h22M5 24h22" />
+                      <g class="config-knobs">
+                        <circle cx="12" cy="8" r="2.5" />
+                        <circle cx="21" cy="16" r="2.5" />
+                        <circle cx="12" cy="24" r="2.5" />
+                      </g>
+                    </>
+                  )}
+                  {module.id === "dns" && (
+                    <>
+                      <circle cx="16" cy="16" r="11" />
+                      <ellipse class="icon-context" cx="16" cy="16" rx="5" ry="11" />
+                      <path class="icon-context" d="M5 16h22M8 9.5c4.5 2.5 11.5 2.5 16 0M8 22.5c4.5-2.5 11.5-2.5 16 0" />
+                      <g class="dns-query">
+                        <circle cx="23.8" cy="8.2" r="2.4" fill="currentColor" stroke="var(--icon-face)" stroke-width="1.3" />
+                      </g>
+                    </>
+                  )}
+                  {module.id === "ipam" && (
+                    <>
+                      <path class="icon-context" d="M10 4H6a2 2 0 0 0-2 2v4m18-6h4a2 2 0 0 1 2 2v4m0 12v4a2 2 0 0 1-2 2h-4m-12 0H6a2 2 0 0 1-2-2v-4" />
+                      <g class="ipam-addresses" fill="currentColor" stroke="none">
+                        <rect x="8" y="8" width="4" height="4" rx="1" />
+                        <rect x="14" y="8" width="4" height="4" rx="1" />
+                        <rect x="20" y="8" width="4" height="4" rx="1" />
+                        <rect x="8" y="14" width="4" height="4" rx="1" />
+                        <rect class="ipam-active" x="14" y="14" width="4" height="4" rx="1" />
+                        <rect x="20" y="14" width="4" height="4" rx="1" />
+                        <rect x="8" y="20" width="4" height="4" rx="1" />
+                        <rect x="14" y="20" width="4" height="4" rx="1" />
+                        <rect x="20" y="20" width="4" height="4" rx="1" />
+                      </g>
+                    </>
+                  )}
+                  {module.id === "dhcp" && (
+                    <>
+                      <path class="icon-context" d="M5 6.5v7m22-7v7M5 18.5v7m22-7v7" />
+                      <path class="dhcp-send" d="M9 10h14m-4-4 4 4-4 4" />
+                      <path class="dhcp-receive" d="M23 22H9m4-4-4 4 4 4" />
+                    </>
+                  )}
+                  {module.id === "grid" && (
+                    <>
+                      <path class="icon-context" d="M16 12v5M7 21v-4h18v4" />
+                      <rect x="10.5" y="4" width="11" height="8" rx="2" />
+                      <rect x="3" y="21" width="8" height="7" rx="1.6" />
+                      <rect x="21" y="21" width="8" height="7" rx="1.6" />
+                      <g class="grid-status" fill="currentColor" stroke="none">
+                        <circle cx="16" cy="8" r="1.2" />
+                        <circle cx="7" cy="24.5" r="1.2" />
+                        <circle cx="25" cy="24.5" r="1.2" />
+                      </g>
+                    </>
+                  )}
+                </svg>
+              </span>
+            </div>
             <h3>{module.title}</h3>
             <p>{module.body}</p>
             <a class="feature-jump" href={`#${module.id}`} aria-label={`See ${module.title} examples`}>
@@ -401,15 +463,100 @@ const structuredData = indexable
   .prompt-tab { position: absolute; right: 2%; bottom: 6%; max-width: 100%; padding: .75rem .95rem; border: 1px solid #304771; border-radius: .65rem; background: var(--ink); color: white; font: .82rem/1.2 "IBM Plex Mono", monospace; box-shadow: 0 9px 28px #15234138; transform: rotate(5deg); }
   .prompt-tab span { margin-right: .45em; color: var(--ice); }
   .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .feature { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.05rem, 2.4vw, 1.6rem); border-radius: 1rem; border: 1px solid var(--line); background: #eef3fd; }
-  .feature:focus-within { border-color: var(--brand); }
+  .feature {
+    --module-ink: #254bd8;
+    --module-fill: #edf2ff;
+    --module-edge: #cbd8f8;
+    --module-chip: #dde7ff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.05rem, 2.4vw, 1.6rem);
+    border: 1px solid var(--module-edge);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #ffffff64, transparent 68%), var(--module-fill);
+  }
+  .feature[data-module="config"] {
+    --module-ink: #6240a2;
+    --module-fill: #f0e8fc;
+    --module-edge: #dcc9f4;
+    --module-chip: #e9dcfa;
+  }
+  .feature[data-module="dns"] {
+    --module-ink: #2550b1;
+    --module-fill: #e6efff;
+    --module-edge: #c3d6f9;
+    --module-chip: #dbe8ff;
+  }
+  .feature[data-module="ipam"] {
+    --module-ink: #116654;
+    --module-fill: #e0f4eb;
+    --module-edge: #b5e4d1;
+    --module-chip: #d1ede1;
+  }
+  .feature[data-module="dhcp"] {
+    --module-ink: #864714;
+    --module-fill: #fff0d9;
+    --module-edge: #f0d4a8;
+    --module-chip: #fbe5c4;
+  }
+  .feature[data-module="grid"] {
+    --module-ink: #903859;
+    --module-fill: #fae7ef;
+    --module-edge: #f0c7d8;
+    --module-chip: #f6dce8;
+  }
+  .feature:focus-within { border-color: var(--module-ink); }
+  .feature-top { display: flex; justify-content: space-between; align-items: center; gap: .4rem; width: 100%; }
   .feature-mark { display: inline-block; padding: .38em .54em; background: #dce6ff; border-radius: .35rem; }
+  .feature-top .feature-mark { background: var(--module-chip); color: var(--module-ink); white-space: nowrap; }
+  .feature-icon {
+    --icon-face: #fff;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--module-edge);
+    border-radius: .8rem;
+    color: var(--module-ink);
+    background: linear-gradient(155deg, var(--icon-face), var(--module-chip));
+    box-shadow: inset 0 1px 0 #fff, 0 2px 3px -2px var(--module-ink);
+  }
+  .feature-icon svg { width: 1.75rem; height: 1.75rem; }
+  .icon-context { opacity: .5; }
+  .config-knobs circle { fill: var(--icon-face); }
+  .ipam-addresses rect:not(.ipam-active) { opacity: .36; }
+  .dns-query { transform-origin: center; transform-box: view-box; }
+  .ipam-addresses rect, .grid-status circle { transform-origin: center; transform-box: fill-box; }
+  .feature-jump:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: .15rem; }
+  /* Movement is a short response to interaction, not a background loop. */
+  @media (prefers-reduced-motion: no-preference) {
+    .feature:is(:hover, :focus-within) .config-knobs circle { animation: adjust-control .55s ease-in-out; }
+    .feature:is(:hover, :focus-within) .config-knobs circle:nth-child(2) { --travel: -7px; animation-delay: 45ms; }
+    .feature:is(:hover, :focus-within) .config-knobs circle:nth-child(3) { animation-delay: 90ms; }
+    .feature:is(:hover, :focus-within) .dns-query { animation: resolve-query .75s cubic-bezier(.55, .06, .21, 1); }
+    .feature:is(:hover, :focus-within) .ipam-addresses rect { animation: find-address .45s ease-in-out; }
+    .feature:is(:hover, :focus-within) .ipam-addresses rect:nth-child(3n + 2) { animation-delay: 65ms; }
+    .feature:is(:hover, :focus-within) .ipam-addresses rect:nth-child(3n) { animation-delay: 130ms; }
+    .feature:is(:hover, :focus-within) .dhcp-send,
+    .feature:is(:hover, :focus-within) .dhcp-receive { animation: exchange-packet .5s ease-in-out; }
+    .feature:is(:hover, :focus-within) .dhcp-receive { --travel: -3px; animation-delay: 130ms; }
+    .feature:is(:hover, :focus-within) .grid-status circle { animation: check-node .45s ease-in-out; }
+    .feature:is(:hover, :focus-within) .grid-status circle:nth-child(2) { animation-delay: 115ms; }
+    .feature:is(:hover, :focus-within) .grid-status circle:nth-child(3) { animation-delay: 180ms; }
+  }
+  @keyframes adjust-control { 55% { transform: translateX(var(--travel, 7px)); } }
+  @keyframes resolve-query { to { transform: rotate(360deg); } }
+  @keyframes find-address { 50% { opacity: 1; transform: scale(1.25); } }
+  @keyframes exchange-packet { 50% { transform: translateX(var(--travel, 3px)); } }
+  @keyframes check-node { 50% { transform: scale(1.7); } }
   h2 { margin: 0; font-size: clamp(1.65rem, 3.4vw, 2.45rem); letter-spacing: -.05em; line-height: 1.08; }
   h3 { margin: 0 0 .5rem; font-size: 1.2rem; letter-spacing: -.025em; }
   .feature h3 { margin-top: .65rem; }
   .feature p, .reference p { font-size: .92rem; color: var(--muted); }
   .feature p { margin: 0 0 .85rem; }
-  .feature-jump { margin-top: auto; color: var(--brand); font-size: .8rem; font-weight: 740; }
+  .feature-jump { margin-top: auto; color: var(--module-ink); font-size: .8rem; font-weight: 740; }
   .feature-jump:hover { text-decoration: underline; text-underline-offset: .2em; }
   .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
   .guide { margin-top: clamp(2.25rem, 6vw, 4rem); }
