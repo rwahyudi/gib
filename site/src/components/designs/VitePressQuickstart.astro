@@ -53,7 +53,12 @@ const structuredData = indexable
         <a href="#installation">Install</a>
         <a href="#demo">Demo</a>
         <a href="#capabilities">Examples</a>
-        <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
+        <a class="github-link" href={PRODUCT.repository}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.02 3.38 1.52.1-.72.39-1.22.7-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.22-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -363,6 +368,8 @@ const structuredData = indexable
   .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: .97rem; font-weight: 750; }
   .brand span { padding: .22em .36em; border-radius: .35rem; background: var(--brand); color: white; font: .85rem "IBM Plex Mono", monospace; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.7rem, 2.4vw, 1.65rem); font-size: .86rem; font-weight: 650; }
+  .github-link { display: inline-flex; align-items: center; gap: .4rem; }
+  .github-link svg { width: 1.1rem; height: 1.1rem; flex: none; }
   nav a:hover, .footer a:hover { color: var(--brand); }
   nav a:last-child { padding-left: clamp(.7rem, 2.4vw, 1.65rem); border-left: 1px solid var(--line); }
   .hero { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2.5rem, 5vw, 4rem); }
