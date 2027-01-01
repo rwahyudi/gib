@@ -113,6 +113,36 @@ if (($env:Path -split ';') -notcontains $binPath) {
       command: "ib dns list",
     },
   ],
+  quickstartModules: [
+    {
+      id: "config",
+      commandGroup: "ib config",
+      title: "Configuration",
+      body:
+        "Create and switch Infoblox profiles, inspect saved settings, and manage shell completion and local cache.",
+      example: "ib config new --default",
+      examples: [
+        {
+          label: "Create the default profile",
+          command: "ib config new --default",
+        },
+        {
+          label: "List configured profiles",
+          command: "ib config list",
+        },
+        {
+          label: "Switch the active profile",
+          command: "ib config use prod",
+        },
+        {
+          label: "Inspect cache status",
+          command: "ib config cache status",
+        },
+      ],
+      note:
+        "Profiles store connection settings and encrypted credentials locally. Replace `prod` with your profile name.",
+    },
+  ],
   capabilities: [
     {
       id: "dns",

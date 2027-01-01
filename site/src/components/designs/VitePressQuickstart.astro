@@ -9,9 +9,12 @@ interface Props {
 }
 
 const { indexable = false } = Astro.props;
-const modules = PRODUCT.capabilities.filter((item) => "commandGroup" in item);
+const modules = [
+  ...PRODUCT.quickstartModules,
+  ...PRODUCT.capabilities.filter((item) => "commandGroup" in item),
+];
 const sharedCapabilities = PRODUCT.capabilities.filter((item) => !("commandGroup" in item));
-const examples = PRODUCT.capabilities.flatMap((item) => [...item.examples]);
+const examples = modules.flatMap((item) => [...item.examples]);
 const title = indexable
   ? "ib — Infoblox DNS, IPAM, and DHCP CLI | gib"
   : "VitePress Quickstart · ib";
