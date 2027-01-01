@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## v0.4.11 - 2027-01-01
+
+### Quickstart
+
+- Refresh the Quickstart guide with clearer installation paths and module-based
+  examples. The terminal demo now has a separate animated play/stop control.
+
+### Dependencies
+
+- Refresh Go dependencies and update the bundled third-party license notices.
+
 ## v0.4.10 - 2026-12-10
 
 ### IPAM

@@ -1,83 +1,97 @@
 #!/usr/bin/env bash
+# Generate or check the CLI's third-party notices from go.mod and Go's
+# module cache. Run from the repository root with Go on PATH; GOMODCACHE
+# can override the cache location. Missing licenses fail without replacing
+# the existing notices.
 set -euo pipefail
 
 export LC_ALL=C
 
-target="THIRD_PARTY_LICENSES.md"
-check=false
+TARGET="THIRD_PARTY_LICENSES.md"
+CHECK=false
 if [[ "${1:-}" == "--check" ]]; then
-	check=true
+	CHECK=true
 elif [[ "${1:-}" != "" ]]; then
-	target="$1"
+	TARGET="$1"
 fi
 
-modcache="${GOMODCACHE:-$(go env GOMODCACHE)}"
-fallback_modcache="$(env -u GOMODCACHE go env GOMODCACHE 2>/dev/null || true)"
-modules_file="$(mktemp)"
-generated_file="$(mktemp)"
-trap 'rm -f "$modules_file" "$generated_file"' EXIT
+MODCACHE="${GOMODCACHE:-$(go env GOMODCACHE)}"
+FALLBACK_MODCACHE="$(env -u GOMODCACHE go env GOMODCACHE 2>/dev/null || true)"
+MODULES_FILE="$(mktemp)"
+GENERATED_FILE="$(mktemp)"
+trap 'rm -f "$MODULES_FILE" "$GENERATED_FILE"' EXIT
 
 awk '
 	$1 == "require" && $2 == "(" { in_require = 1; next }
 	$1 == ")" { in_require = 0; next }
 	$1 == "require" && NF >= 3 { print $2 "\t" $3; next }
 	in_require && NF >= 2 && $1 !~ /^\/\// { print $1 "\t" $2 }
-' go.mod | sort -u > "$modules_file"
+' go.mod | sort -u > "$MODULES_FILE"
 
 module_dir_in_cache() {
-	local module="$1"
-	local version="$2"
-	local cache="$3"
-	if [[ "$cache" == "" ]]; then
+	local MODULE="$1"
+	local VERSION="$2"
+	local CACHE="$3"
+	if [[ "$CACHE" == "" ]]; then
 		return 1
 	fi
-	local direct="${cache}/${module}@${version}"
-	if [[ -d "$direct" ]]; then
-		printf '%s\n' "$direct"
+	local DIRECT="${CACHE}/${MODULE}@${VERSION}"
+	if [[ -d "$DIRECT" ]]; then
+		printf '%s\n' "$DIRECT"
 		return 0
 	fi
-	find "$cache" -type d -path "*/${module}@${version}" -print -quit 2>/dev/null || true
+	find "$CACHE" -type d -path "*/${MODULE}@${VERSION}" -print -quit 2>/dev/null || true
 }
 
 module_dir() {
-	local module="$1"
-	local version="$2"
-	local found
-	found="$(module_dir_in_cache "$module" "$version" "$modcache")"
-	if [[ "$found" != "" ]]; then
-		printf '%s\n' "$found"
+	local MODULE="$1"
+	local VERSION="$2"
+	local FOUND
+	FOUND="$(module_dir_in_cache "$MODULE" "$VERSION" "$MODCACHE")"
+	if [[ "$FOUND" != "" ]]; then
+		printf '%s\n' "$FOUND"
 		return 0
 	fi
-	local downloaded
-	downloaded="$(GOMODCACHE="$modcache" go mod download -json "${module}@${version}" 2>/dev/null | awk -F '"' '$2 == "Dir" { print $4; exit }' || true)"
-	if [[ "$downloaded" != "" && -d "$downloaded" ]]; then
-		printf '%s\n' "$downloaded"
+	local DOWNLOADED
+	DOWNLOADED="$(GOMODCACHE="$MODCACHE" go mod download -json "${MODULE}@${VERSION}" 2>/dev/null | awk -F '"' '$2 == "Dir" { print $4; exit }' || true)"
+	if [[ "$DOWNLOADED" != "" && -d "$DOWNLOADED" ]]; then
+		printf '%s\n' "$DOWNLOADED"
 		return 0
 	fi
-	if [[ "$fallback_modcache" != "$modcache" ]]; then
-		module_dir_in_cache "$module" "$version" "$fallback_modcache"
+	if [[ "$FALLBACK_MODCACHE" != "$MODCACHE" ]]; then
+		module_dir_in_cache "$MODULE" "$VERSION" "$FALLBACK_MODCACHE"
 	fi
 }
 
 license_source() {
-	local module="$1"
-	local version="$2"
-	local dir="$3"
-	for candidate in LICENSE LICENSE.txt LICENSE.md COPYING; do
-		if [[ -f "${dir}/${candidate}" ]]; then
-			printf '%s\t%s@%s/%s\n' "${dir}/${candidate}" "$module" "$version" "$candidate"
+	local MODULE="$1"
+	local VERSION="$2"
+	local DIR="$3"
+	# go-udiff ships two standalone licenses instead of a conventional LICENSE.
+	# Require both so an upstream layout change cannot silently omit one.
+	if [[ "$MODULE" == "github.com/aymanbagabas/go-udiff" ]]; then
+		if [[ -f "${DIR}/LICENSE-BSD" && -f "${DIR}/LICENSE-MIT" ]]; then
+			printf '%s\t%s@%s/LICENSE-BSD\n' "${DIR}/LICENSE-BSD" "$MODULE" "$VERSION"
+			return 0
+		fi
+		return 1
+	fi
+
+	for CANDIDATE in LICENSE LICENSE.txt LICENSE.md COPYING; do
+		if [[ -f "${DIR}/${CANDIDATE}" ]]; then
+			printf '%s\t%s@%s/%s\n' "${DIR}/${CANDIDATE}" "$MODULE" "$VERSION" "$CANDIDATE"
 			return 0
 		fi
 	done
 
-	if [[ "$module" == "github.com/mattn/go-localereader" ]]; then
-		local go_isatty_version
-		go_isatty_version="$(awk -F '\t' '$1 == "github.com/mattn/go-isatty" { print $2 }' "$modules_file")"
-		if [[ "$go_isatty_version" != "" ]]; then
-			local go_isatty_dir
-			go_isatty_dir="$(module_dir "github.com/mattn/go-isatty" "$go_isatty_version")"
-			if [[ -f "${go_isatty_dir}/LICENSE" ]]; then
-				printf '%s\tgithub.com/mattn/go-isatty@%s/LICENSE\n' "${go_isatty_dir}/LICENSE" "$go_isatty_version"
+	if [[ "$MODULE" == "github.com/mattn/go-localereader" ]]; then
+		local GO_ISATTY_VERSION
+		GO_ISATTY_VERSION="$(awk -F '\t' '$1 == "github.com/mattn/go-isatty" { print $2 }' "$MODULES_FILE")"
+		if [[ "$GO_ISATTY_VERSION" != "" ]]; then
+			local GO_ISATTY_DIR
+			GO_ISATTY_DIR="$(module_dir "github.com/mattn/go-isatty" "$GO_ISATTY_VERSION")"
+			if [[ -f "${GO_ISATTY_DIR}/LICENSE" ]]; then
+				printf '%s\tgithub.com/mattn/go-isatty@%s/LICENSE\n' "${GO_ISATTY_DIR}/LICENSE" "$GO_ISATTY_VERSION"
 				return 0
 			fi
 		fi
@@ -87,41 +101,59 @@ license_source() {
 }
 
 notice_source() {
-	local dir="$1"
-	local module="$2"
-	local version="$3"
-	if [[ -f "${dir}/NOTICE" ]]; then
-		printf '%s\t%s@%s/NOTICE\n' "${dir}/NOTICE" "$module" "$version"
+	local DIR="$1"
+	local MODULE="$2"
+	local VERSION="$3"
+	if [[ -f "${DIR}/NOTICE" ]]; then
+		printf '%s\t%s@%s/NOTICE\n' "${DIR}/NOTICE" "$MODULE" "$VERSION"
+	fi
+}
+
+additional_license_source() {
+	local DIR="$1"
+	local MODULE="$2"
+	local VERSION="$3"
+	if [[ "$MODULE" == "github.com/aymanbagabas/go-udiff" ]]; then
+		printf '%s\t%s@%s/LICENSE-MIT\n' "${DIR}/LICENSE-MIT" "$MODULE" "$VERSION"
 	fi
 }
 
 write_license_block() {
-	local module="$1"
-	local version="$2"
-	local dir="$3"
-	local source="$4"
-	local source_label="$5"
-	local notice="$6"
-	local notice_label="$7"
+	local MODULE="$1"
+	local VERSION="$2"
+	local DIR="$3"
+	local SOURCE="$4"
+	local SOURCE_LABEL="$5"
+	local NOTICE="$6"
+	local NOTICE_LABEL="$7"
+	local ADDITIONAL_LICENSE="$8"
+	local ADDITIONAL_LABEL="$9"
 
-	printf '### %s %s\n\n' "$module" "$version"
-	if [[ "$module" == "github.com/mattn/go-localereader" ]]; then
+	printf '### %s %s\n\n' "$MODULE" "$VERSION"
+	if [[ "$MODULE" == "github.com/mattn/go-localereader" ]]; then
 		printf 'Upstream does not ship a standalone license file. Its README declares MIT; this project uses the MIT text from github.com/mattn/go-isatty, matching go-vendor-tools.toml.\n\n'
 	fi
-	printf 'Source: `%s`\n\n' "$source_label"
+	printf 'Source: `%s`\n\n' "$SOURCE_LABEL"
 	printf '```text\n'
-	sed 's/[[:space:]]*$//' "$source"
+	sed 's/[[:space:]]*$//' "$SOURCE"
 	printf '\n```\n\n'
 
-	if [[ "$notice" != "" ]]; then
-		printf 'Notice: `%s`\n\n' "$notice_label"
+	if [[ "$ADDITIONAL_LICENSE" != "" ]]; then
+		printf 'Source: `%s`\n\n' "$ADDITIONAL_LABEL"
 		printf '```text\n'
-		sed 's/[[:space:]]*$//' "$notice"
+		sed 's/[[:space:]]*$//' "$ADDITIONAL_LICENSE"
+		printf '\n```\n\n'
+	fi
+
+	if [[ "$NOTICE" != "" ]]; then
+		printf 'Notice: `%s`\n\n' "$NOTICE_LABEL"
+		printf '```text\n'
+		sed 's/[[:space:]]*$//' "$NOTICE"
 		printf '\n```\n\n'
 	fi
 }
 
-missing=0
+MISSING=0
 {
 	printf '# Third-Party Licenses\n\n'
 	printf 'Generated by `scripts/generate-third-party-licenses.sh` from `go.mod`.\n'
@@ -130,61 +162,66 @@ missing=0
 	printf '| Module | Version | Notice source |\n'
 	printf '| --- | --- | --- |\n'
 
-	while IFS=$'\t' read -r module version; do
-		dir="$(module_dir "$module" "$version")"
-		if [[ "$dir" == "" ]]; then
-			printf 'Missing module cache entry for %s %s\n' "$module" "$version" >&2
-			missing=1
+	while IFS=$'\t' read -r MODULE VERSION; do
+		DIR="$(module_dir "$MODULE" "$VERSION")"
+		if [[ "$DIR" == "" ]]; then
+			printf 'Missing module cache entry for %s %s\n' "$MODULE" "$VERSION" >&2
+			MISSING=1
 			continue
 		fi
-		if ! source_record="$(license_source "$module" "$version" "$dir")"; then
-			printf 'Missing license source for %s %s in %s\n' "$module" "$version" "$dir" >&2
-			missing=1
+		if ! SOURCE_RECORD="$(license_source "$MODULE" "$VERSION" "$DIR")"; then
+			printf 'Missing license source for %s %s in %s\n' "$MODULE" "$VERSION" "$DIR" >&2
+			MISSING=1
 			continue
 		fi
-		source="${source_record%%$'\t'*}"
-		source_label="${source_record#*$'\t'}"
-		notice_record="$(notice_source "$dir" "$module" "$version")"
-		notice=""
-		notice_label=""
-		summary_source="$source_label"
-		if [[ "$notice_record" != "" ]]; then
-			notice="${notice_record%%$'\t'*}"
-			notice_label="${notice_record#*$'\t'}"
-			summary_source="${summary_source}; ${notice_label}"
+		SOURCE="${SOURCE_RECORD%%$'\t'*}"
+		SOURCE_LABEL="${SOURCE_RECORD#*$'\t'}"
+		NOTICE_RECORD="$(notice_source "$DIR" "$MODULE" "$VERSION")"
+		NOTICE=""
+		NOTICE_LABEL=""
+		SUMMARY_SOURCE="$SOURCE_LABEL"
+		ADDITIONAL_RECORD="$(additional_license_source "$DIR" "$MODULE" "$VERSION")"
+		if [[ "$ADDITIONAL_RECORD" != "" ]]; then
+			SUMMARY_SOURCE="${SUMMARY_SOURCE}; ${ADDITIONAL_RECORD#*$'\t'}"
 		fi
-		printf '| `%s` | `%s` | `%s` |\n' "$module" "$version" "$summary_source"
-	done < "$modules_file"
+		if [[ "$NOTICE_RECORD" != "" ]]; then
+			NOTICE="${NOTICE_RECORD%%$'\t'*}"
+			NOTICE_LABEL="${NOTICE_RECORD#*$'\t'}"
+			SUMMARY_SOURCE="${SUMMARY_SOURCE}; ${NOTICE_LABEL}"
+		fi
+		printf '| `%s` | `%s` | `%s` |\n' "$MODULE" "$VERSION" "$SUMMARY_SOURCE"
+	done < "$MODULES_FILE"
 
 	printf '\n## License Texts\n\n'
-	while IFS=$'\t' read -r module version; do
-		dir="$(module_dir "$module" "$version")"
-		if [[ "$dir" == "" ]]; then
+	while IFS=$'\t' read -r MODULE VERSION; do
+		DIR="$(module_dir "$MODULE" "$VERSION")"
+		if [[ "$DIR" == "" ]]; then
 			continue
 		fi
-		if ! source_record="$(license_source "$module" "$version" "$dir")"; then
+		if ! SOURCE_RECORD="$(license_source "$MODULE" "$VERSION" "$DIR")"; then
 			continue
 		fi
-		source="${source_record%%$'\t'*}"
-		source_label="${source_record#*$'\t'}"
-		notice_record="$(notice_source "$dir" "$module" "$version")"
-		notice=""
-		notice_label=""
-		if [[ "$notice_record" != "" ]]; then
-			notice="${notice_record%%$'\t'*}"
-			notice_label="${notice_record#*$'\t'}"
+		SOURCE="${SOURCE_RECORD%%$'\t'*}"
+		SOURCE_LABEL="${SOURCE_RECORD#*$'\t'}"
+		NOTICE_RECORD="$(notice_source "$DIR" "$MODULE" "$VERSION")"
+		NOTICE=""
+		NOTICE_LABEL=""
+		if [[ "$NOTICE_RECORD" != "" ]]; then
+			NOTICE="${NOTICE_RECORD%%$'\t'*}"
+			NOTICE_LABEL="${NOTICE_RECORD#*$'\t'}"
 		fi
-		write_license_block "$module" "$version" "$dir" "$source" "$source_label" "$notice" "$notice_label"
-	done < "$modules_file"
-} > "$generated_file"
+		ADDITIONAL_RECORD="$(additional_license_source "$DIR" "$MODULE" "$VERSION")"
+		write_license_block "$MODULE" "$VERSION" "$DIR" "$SOURCE" "$SOURCE_LABEL" "$NOTICE" "$NOTICE_LABEL" "${ADDITIONAL_RECORD%%$'\t'*}" "${ADDITIONAL_RECORD#*$'\t'}"
+	done < "$MODULES_FILE"
+} > "$GENERATED_FILE"
 
-if [[ "$missing" -ne 0 ]]; then
+if [[ "$MISSING" -ne 0 ]]; then
 	exit 1
 fi
 
-if [[ "$check" == true ]]; then
-	diff -u "$target" "$generated_file"
+if [[ "$CHECK" == true ]]; then
+	diff -u "$TARGET" "$GENERATED_FILE"
 else
-	chmod 0644 "$generated_file"
-	mv "$generated_file" "$target"
+	chmod 0644 "$GENERATED_FILE"
+	mv "$GENERATED_FILE" "$TARGET"
 fi

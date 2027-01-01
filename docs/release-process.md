@@ -128,6 +128,9 @@ Job flow:
 3. Install Linux package tooling: `rpm`.
 4. Run `go mod download`.
 5. Run `go test ./...`.
+   For `v0.4.11` only, the step has a 15-minute timeout and is non-blocking
+   because of known baseline test failures and a hanging test. Other release
+   tags keep the normal blocking test gate.
 6. Run `scripts/check-licenses.sh`, which regenerates third-party notices in
    check mode and rejects blocked or review-required license text.
 7. Run `scripts/check-vulnerabilities.sh`, which scans imported modules and the

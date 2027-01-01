@@ -9,7 +9,7 @@
 %global forgeurl https://github.com/rwahyudi/gib
 %global gomodulesmode GO111MODULE=on
 
-Version: 0.4.10
+Version: 0.4.11
 %global tag v%{version}
 %gometa
 
@@ -77,6 +77,10 @@ export CGO_ENABLED=0
 %{_mandir}/man1/ib.1*
 
 %changelog
+* Fri Jan 01 2027 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.11-1
+- Refresh the Quickstart guide and animated CLI demo controls
+- Update Go dependencies and bundled third-party license notices
+
 * Thu Dec 10 2026 rwahyudi <rwahyudi@users.noreply.github.com> - 0.4.10-1
 - Add output column selection and completion to all IPAM output commands
 
