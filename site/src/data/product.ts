@@ -116,6 +116,7 @@ if (($env:Path -split ';') -notcontains $binPath) {
   capabilities: [
     {
       id: "dns",
+      commandGroup: "ib dns",
       title: "DNS records",
       body:
         "Find records across a zone or across views, reconcile common record types, and export selected results for review or automation.",
@@ -144,6 +145,7 @@ if (($env:Path -split ';') -notcontains $binPath) {
     },
     {
       id: "ipam",
+      commandGroup: "ib net",
       title: "IPAM",
       body:
         "Inspect IPv4 networks, containers, named ranges, addresses, and VLAN assignments, then check live next-IP availability.",
@@ -171,6 +173,7 @@ if (($env:Path -split ';') -notcontains $binPath) {
     },
     {
       id: "dhcp",
+      commandGroup: "ib dhcp",
       title: "DHCP",
       body:
         "Create and maintain fixed-address reservations, or inspect live leases to investigate active clients.",
@@ -202,6 +205,7 @@ if (($env:Path -split ';') -notcontains $binPath) {
     },
     {
       id: "grid",
+      commandGroup: "ib grid",
       title: "Grid inspection",
       body:
         "Review Grid health, restart readiness, upgrade progress, and license inventory without changing Grid configuration.",

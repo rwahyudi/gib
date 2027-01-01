@@ -9,8 +9,9 @@ interface Props {
 }
 
 const { indexable = false } = Astro.props;
-const features = PRODUCT.capabilities.slice(0, 3);
-const featureMarks = ["01 / RECORDS", "02 / ADDRESSES", "03 / RESERVATIONS"];
+const modules = PRODUCT.capabilities.filter((item) => "commandGroup" in item);
+const sharedCapabilities = PRODUCT.capabilities.filter((item) => !("commandGroup" in item));
+const examples = PRODUCT.capabilities.flatMap((item) => [...item.examples]);
 const title = indexable
   ? "ib — Infoblox DNS, IPAM, and DHCP CLI | gib"
   : "VitePress Quickstart · ib";
@@ -45,8 +46,10 @@ const structuredData = indexable
     <div class="nav-inner">
       <a class="brand" href="#main"><span aria-hidden="true">&gt;_</span> ib quickstart</a>
       <nav aria-label="Quickstart navigation">
-        <a href="#getting-started">Guide</a>
-        <a href="#capabilities">Capabilities</a>
+        <a href="#modules">Modules</a>
+        <a href="#install">Install</a>
+        <a href="#demo">Demo</a>
+        <a href="#capabilities">Examples</a>
         <a href={PRODUCT.repository}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -63,7 +66,7 @@ const structuredData = indexable
           then use JSON or CSV output in scripts.
         </p>
         <div class="actions">
-          <a class="button primary" href="#getting-started">Install and run a first lookup <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="#install">Install and run a first lookup <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="#demo">View terminal demo</a>
         </div>
       </div>
@@ -78,26 +81,26 @@ const structuredData = indexable
       </div>
     </section>
 
-    <section class="feature-grid" aria-label="Core capabilities">
-      {features.map((feature, index) => (
-        <a class="feature" href={`#${feature.id}`}>
-          <span class="feature-mark">{featureMarks[index]}</span>
-          <h2>{feature.title}</h2>
-          <p>{feature.body}</p>
-          <span class="feature-jump">See example <span aria-hidden="true">→</span></span>
-        </a>
-      ))}
-    </section>
-    <p class="feature-more"><a href="#capabilities">See all command examples <span aria-hidden="true">→</span></a></p>
-
-    <section id="getting-started" class="guide" aria-labelledby="guide-title">
-      <div class="guide-heading">
-        <p class="eyebrow">THE QUICKSTART</p>
-        <h2 id="guide-title">From install to first lookup.</h2>
+    <section id="modules" aria-labelledby="modules-title">
+      <h2 id="modules-title">CLI modules</h2>
+      <div class="feature-grid">
+        {modules.map((module) => (
+          <article class="feature">
+            <code class="feature-mark">{module.commandGroup}</code>
+            <h3>{module.title}</h3>
+            <p>{module.body}</p>
+            <a class="feature-jump" href={`#${module.id}`} aria-label={`See ${module.title} examples`}>
+              See examples <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
       </div>
+    </section>
+
+    <div id="getting-started" class="guide">
       <div class="install-demo-grid">
-        <div class="install-column">
-          <h3 id="install-title">Install ib</h3>
+        <section id="install" class="install-column" aria-labelledby="install-title">
+          <h2 id="install-title">Install ib</h2>
           <div data-install-tabs>
             <div class="install-tabs" role="tablist" aria-labelledby="install-title" data-os-tablist hidden>
               {PRODUCT.quickstartInstall.map(({ id, label }) => (
@@ -177,8 +180,8 @@ const structuredData = indexable
                       or notarization Gatekeeper expects.
                     </p>
                     <p>
-                      If you prefer not to use the Homebrew download, see the
-                      <a href={`${PRODUCT.repository}#macos-gatekeeper-warning`}>README’s local build instructions</a>
+                      If you prefer not to use the Homebrew download, see the{" "}
+                      <a href={`${PRODUCT.repository}#macos-gatekeeper-warning`}>README’s local build instructions</a>{" "}
                       or the <a href={`${PRODUCT.repository}/blob/main/docs/build-from-source.md`}>build-from-source guide</a>.
                     </p>
                   </div>
@@ -190,14 +193,14 @@ const structuredData = indexable
             <a href={`${PRODUCT.repository}#install`}>All installation instructions <span aria-hidden="true">↗</span></a>
             · <a href={PRODUCT.releases}>Latest release downloads <span aria-hidden="true">↗</span></a>
           </p>
-        </div>
-        <div id="demo" class="demo">
-          <p class="eyebrow">TERMINAL DEMO</p>
-          <h2>See ib in action.</h2>
+        </section>
+        <section id="demo" class="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Terminal demo</h2>
           <Demo />
-        </div>
+        </section>
       </div>
-      <div class="first-run">
+      <section class="first-run" aria-labelledby="first-run-title">
+        <h2 id="first-run-title">Run your first DNS lookup</h2>
         <p class="subtle">
           The DNS view and zone below are examples. Replace them with values from your Infoblox Grid.
         </p>
@@ -210,28 +213,39 @@ const structuredData = indexable
             </li>
           ))}
         </ol>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section id="capabilities" class="reference" aria-labelledby="reference-title">
-      <p class="eyebrow">THE COMMANDS</p>
-      <h2 id="reference-title">Infoblox command examples.</h2>
-      <div class="reference-grid">
-        {PRODUCT.capabilities.map((feature) => (
-          <article id={feature.id}>
-            <h3>{feature.title}</h3>
-            <p>{feature.body}</p>
-            <ul class="command-examples">
-              {feature.examples.map((example) => (
-                <li>
-                  <CommandBlock command={example.command} copyLabel={`Copy command: ${example.label}`}>
-                    <strong slot="label">{example.label}</strong>
-                  </CommandBlock>
-                </li>
-              ))}
-            </ul>
-            <p class="subtle">{feature.note}</p>
-          </article>
+      <h2 id="reference-title">Command examples by module</h2>
+      <p>Replace the sample names and addresses with values from your Grid. Examples labeled “Create” or “Reconcile” make changes.</p>
+      {modules.map((module) => (
+        <article class="module-examples" id={module.id} aria-labelledby={`${module.id}-title`}>
+          <header>
+            <h3 id={`${module.id}-title`}>{module.title}</h3>
+            <code class="feature-mark">{module.commandGroup}</code>
+            <p>{module.note}</p>
+          </header>
+          <ul class="command-examples">
+            {examples.filter(({ command }, index) =>
+              command.startsWith(`${module.commandGroup} `) &&
+              examples.findIndex((example) => example.command === command) === index
+            ).map((example) => (
+              <li>
+                <CommandBlock command={example.command} copyLabel={`Copy command: ${example.label}`}>
+                  <strong slot="label">{example.label}</strong>
+                </CommandBlock>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+      <div class="shared-capabilities">
+        {sharedCapabilities.map((item) => (
+          <section id={item.id} aria-labelledby={`${item.id}-title`}>
+            <h3 id={`${item.id}-title`}>{item.title}</h3>
+            <p>{item.body} {item.note}</p>
+          </section>
         ))}
       </div>
     </section>
@@ -349,7 +363,8 @@ const structuredData = indexable
   nav a:hover, .footer a:hover { color: var(--brand); }
   nav a:last-child { padding-left: clamp(.7rem, 2.4vw, 1.65rem); border-left: 1px solid var(--line); }
   .hero { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2.5rem, 5vw, 4rem); }
-  .notice, .eyebrow, .feature-mark { font: .72rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .09em; color: var(--brand); }
+  .notice, .feature-mark { font: .72rem/1.4 "IBM Plex Mono", monospace; color: var(--brand); }
+  .notice { letter-spacing: .09em; }
   .notice { width: fit-content; display: flex; gap: .6em; align-items: center; padding: .45em .8em; margin: 0 0 1rem; background: #ecf1ff; border: 1px solid var(--line); border-radius: 99px; }
   .notice span { width: .55em; height: .55em; border-radius: 50%; background: var(--brand); }
   h1, h2, h3 { font-family: "Space Grotesk Variable", "Public Sans Variable", system-ui, sans-serif; }
@@ -375,20 +390,19 @@ const structuredData = indexable
   .instrument-foot { border-top: 1px solid #aab9fc; padding-top: .65rem; }
   .prompt-tab { position: absolute; right: 2%; bottom: 6%; max-width: 100%; padding: .75rem .95rem; border: 1px solid #304771; border-radius: .65rem; background: var(--ink); color: white; font: .82rem/1.2 "IBM Plex Mono", monospace; box-shadow: 0 9px 28px #15234138; transform: rotate(5deg); }
   .prompt-tab span { margin-right: .45em; color: var(--ice); }
-  .feature-grid, .reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .feature { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.05rem, 2.4vw, 1.6rem); border-radius: 1rem; border: 1px solid var(--line); background: #eef3fd; text-decoration: none; }
-  .feature:hover { border-color: var(--brand); background: #e9efff; }
-  .feature-mark { padding: .38em .54em; background: #dce6ff; border-radius: .35rem; }
+  .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .feature { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.05rem, 2.4vw, 1.6rem); border-radius: 1rem; border: 1px solid var(--line); background: #eef3fd; }
+  .feature:focus-within { border-color: var(--brand); }
+  .feature-mark { display: inline-block; padding: .38em .54em; background: #dce6ff; border-radius: .35rem; }
   h2 { margin: 0; font-size: clamp(1.65rem, 3.4vw, 2.45rem); letter-spacing: -.05em; line-height: 1.08; }
-  .feature h2 { margin-top: .85rem; font-size: 1.2rem; letter-spacing: -.025em; }
-  .feature p, .reference p:not(.eyebrow) { font-size: .92rem; color: var(--muted); }
+  h3 { margin: 0 0 .5rem; font-size: 1.2rem; letter-spacing: -.025em; }
+  .feature h3 { margin-top: .65rem; }
+  .feature p, .reference p { font-size: .92rem; color: var(--muted); }
+  .feature p { margin: 0 0 .85rem; }
   .feature-jump { margin-top: auto; color: var(--brand); font-size: .8rem; font-weight: 740; }
-  .feature-more { margin: .9rem 0 0; text-align: right; font-size: .87rem; font-weight: 700; }
-  .feature-more a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .feature-jump:hover { text-decoration: underline; text-underline-offset: .2em; }
   .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
   .guide { margin-top: clamp(2.25rem, 6vw, 4rem); }
-  .guide-heading { margin-bottom: clamp(1.1rem, 2.5vw, 1.65rem); }
-  .guide-heading .eyebrow { margin-bottom: .35rem; }
   .install-demo-grid {
     display: grid;
     grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
@@ -396,10 +410,7 @@ const structuredData = indexable
     gap: clamp(1.25rem, 3vw, 2.25rem);
   }
   .install-column, .demo { min-width: 0; }
-  .install-column > h3 { margin: 0 0 .65rem; }
-  .eyebrow { margin: 0 0 .65rem; }
-  h3 { margin: 1.1rem 0 .5rem; font-size: 1.07rem; }
-  pre { margin: .55rem 0 .75rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #eaf0fc; font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .install-column > h2, .demo > h2, .first-run > h2 { margin-bottom: .85rem; }
   .install-tabs:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -427,7 +438,7 @@ const structuredData = indexable
   .install-method-tabs:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .install-method-tabs .install-tab[aria-selected="true"] { background: #246b50; color: #fff; }
   .install-method-note { margin: .3rem 0 .45rem; color: var(--muted); font-size: .82rem; }
-  .first-run { margin-top: clamp(1.5rem, 3.5vw, 2.25rem); }
+  .first-run { margin-top: clamp(1.75rem, 4vw, 3rem); }
   .first-run > .subtle { margin: 0; }
   .first-run .steps { margin-block: .85rem 0; }
   .gatekeeper-note {
@@ -448,25 +459,33 @@ const structuredData = indexable
   .steps { padding-inline-start: 1.35rem; }
   .steps li { padding-inline-start: .2rem; margin-block: 1rem; }
   .steps li::marker { color: var(--brand); font-family: "IBM Plex Mono", monospace; }
-  .demo :global(.demo-frame) { margin-top: 1rem; border: 1px solid #26355a; border-radius: .75rem; }
-  .reference-grid { margin-top: 1.35rem; }
-  .reference-grid article { min-width: 0; border-top: 2px solid var(--line); }
-  .command-examples { list-style: none; padding: 0; margin: 1rem 0; }
-  .command-examples li { margin-block: .9rem; }
-  .command-examples strong { font-size: .83rem; }
-  .command-examples .command-snippet__code { margin-block: .2rem 0; }
+  .demo :global(.demo-frame) { border: 1px solid #26355a; border-radius: .75rem; }
+  .reference > p { margin: .85rem 0 1.5rem; }
+  .module-examples, .shared-capabilities {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .module-examples { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  .module-examples header p { margin: .7rem 0 0; }
+  .command-examples { display: grid; gap: .65rem; min-width: 0; list-style: none; padding: 0; margin: 0; }
+  .command-examples :global(.command-snippet__code) { margin-bottom: 0; }
+  .shared-capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 0; }
+  .shared-capabilities p { margin: 0; }
   .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
   .footer p { margin: 0; }
-  section[id], article[id], #demo { scroll-margin-top: 1.25rem; }
+  section[id], article[id], #getting-started { scroll-margin-top: 1.25rem; }
   @media (max-width: 760px) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 1rem; }
     .hero-art { min-height: 15rem; }
     .instrument { width: 81%; border-radius: 1.3rem; }
-    .reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .install-demo-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
   @media (max-width: 540px) {
     .nav-inner { padding-block: .8rem; align-items: flex-start; flex-direction: column; gap: .6rem; }
-    .hero, .feature-grid, .install-demo-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero, .feature-grid, .module-examples, .shared-capabilities { grid-template-columns: minmax(0, 1fr); }
     .hero { gap: 1.6rem; }
     .hero-break { display: none; }
     .hero-art { min-height: 15.5rem; }
@@ -475,5 +494,4 @@ const structuredData = indexable
     .prompt-tab { right: 8%; }
     .install-method-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 410px) { .reference-grid { grid-template-columns: 1fr; } }
 </style>
