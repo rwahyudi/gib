@@ -459,7 +459,8 @@ const structuredData = indexable
   .steps { padding-inline-start: 1.35rem; }
   .steps li { padding-inline-start: .2rem; margin-block: 1rem; }
   .steps li::marker { color: var(--brand); font-family: "IBM Plex Mono", monospace; }
-  .demo :global(.demo-frame) { border: 1px solid #26355a; border-radius: .75rem; }
+  .demo :global(.demo-frame) { width: fit-content; max-width: 100%; overflow: visible; border: 1px solid #26355a; border-radius: .75rem; }
+  .demo :global(.demo-poster) { width: auto; }
   .reference > p { margin: .85rem 0 1.5rem; }
   .module-examples, .shared-capabilities {
     display: grid;
