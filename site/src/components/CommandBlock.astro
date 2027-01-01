@@ -52,28 +52,50 @@ const tokens = highlight ? highlightCommand(command, shell) : [];
 <div class="command-snippet">
   <div class="command-snippet__header">
     <div class="command-snippet__label"><slot name="label" /></div>
+  </div>
+  <div class="command-snippet__extra"><slot name="before" /></div>
+  <div
+    class:list={[
+      "command-snippet__code-frame",
+      { "command-snippet__code-frame--install": tone === "install" },
+    ]}
+  >
+    <pre
+      class:list={[
+        "command-snippet__code",
+        { "command-snippet__code--install": tone === "install" },
+      ]}
+      tabindex="0"
+    ><code>{highlight ? tokens.map((token) =>
+      token.kind
+        ? <span class={`syntax-${token.kind}`}>{token.text}</span>
+        : token.text
+    ) : command}</code></pre>
     <button
       class="command-snippet__copy"
       type="button"
       aria-label={copyLabel}
       data-copy-command={command}
+      data-copied="false"
       hidden
     >
-      <span data-copy-label>Copy</span>
+      <svg
+        class="command-snippet__copy-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect class="command-snippet__copy-back" x="8.5" y="3.5" width="11" height="14" rx="1.5" />
+        <rect class="command-snippet__copy-front" x="4.5" y="6.5" width="11" height="14" rx="1.5" />
+        <path class="command-snippet__copy-check" d="m7.25 13.5 2.2 2.2 4.5-4.6" />
+      </svg>
     </button>
   </div>
-  <div class="command-snippet__extra"><slot name="before" /></div>
-  <pre
-    class:list={[
-      "command-snippet__code",
-      { "command-snippet__code--install": tone === "install" },
-    ]}
-    tabindex="0"
-  ><code>{highlight ? tokens.map((token) =>
-    token.kind
-      ? <span class={`syntax-${token.kind}`}>{token.text}</span>
-      : token.text
-  ) : command}</code></pre>
   <span class="command-snippet__status" data-copy-status role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 
@@ -88,16 +110,15 @@ const tokens = highlight ? highlightCommand(command, shell) : [];
     if (!button) return;
 
     const command = button.dataset.copyCommand;
-    const label = button.querySelector<HTMLElement>("[data-copy-label]");
     const status = button.closest(".command-snippet")?.querySelector<HTMLElement>("[data-copy-status]");
-    if (command === undefined || !label || !status) return;
+    if (command === undefined || !status) return;
 
     try {
       await navigator.clipboard.writeText(command);
-      label.textContent = "Copied";
+      button.dataset.copied = "true";
       status.textContent = "Copied to clipboard.";
       window.setTimeout(() => {
-        label.textContent = "Copy";
+        button.dataset.copied = "false";
         status.textContent = "";
       }, 1600);
     } catch {
@@ -127,25 +148,66 @@ const tokens = highlight ? highlightCommand(command, shell) : [];
   }
   .command-snippet__label :global(.install-method-label) { color: var(--ink); }
   .command-snippet__label :global(strong) { font-size: .83rem; }
+  .command-snippet__code-frame {
+    position: relative;
+    min-width: 0;
+  }
+  .command-snippet__code-frame .command-snippet__code { padding-right: 2.9rem; }
   .command-snippet__copy:not([hidden]) {
-    min-width: 3.5rem;
-    min-height: 2rem;
-    flex: 0 0 auto;
+    position: absolute;
+    z-index: 1;
+    top: .42rem;
+    right: .4rem;
+    width: 1.8rem;
+    height: 1.8rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: .35rem .55rem;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: .4rem;
-    background: #dce6ff;
+    background: var(--copy-control-bg, #dce6ff);
     color: var(--brand);
     cursor: pointer;
-    font: 700 .76rem/1 "Public Sans Variable", system-ui, sans-serif;
+    transition: background-color .18s ease, border-color .18s ease;
   }
-  .command-snippet__copy:not([hidden]):hover { background: #cbd9ff; }
+  .command-snippet__copy:not([hidden]):hover { background: var(--copy-control-hover, #cbd9ff); }
   .command-snippet__copy:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
+  }
+  .command-snippet__copy-icon {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    overflow: visible;
+  }
+  .command-snippet__copy-back,
+  .command-snippet__copy-front {
+    fill: var(--copy-control-bg, #dce6ff);
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1), fill .18s ease;
+  }
+  .command-snippet__copy:not([hidden]):is(:hover, :focus-visible) .command-snippet__copy-back {
+    transform: translate(.7px, -.7px);
+  }
+  .command-snippet__copy:not([hidden]):is(:hover, :focus-visible) .command-snippet__copy-front {
+    transform: translate(-.35px, .35px);
+  }
+  .command-snippet__copy-check {
+    opacity: 0;
+    stroke-dasharray: 10;
+    stroke-dashoffset: 10;
+    transition: opacity .12s ease, stroke-dashoffset .28s cubic-bezier(.2, .8, .2, 1);
+  }
+  .command-snippet__copy[data-copied="true"] .command-snippet__copy-check {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  .command-snippet__code-frame--install {
+    --copy-control-bg: #243a60;
+    --copy-control-hover: #314b78;
+    --brand: #a9c8ff;
+    --line: #62789e;
   }
   .command-snippet__extra:empty { display: none; }
   .command-snippet__code {
@@ -180,5 +242,13 @@ const tokens = highlight ? highlightCommand(command, shell) : [];
     margin: -.2rem 0 .4rem;
     color: var(--muted);
     font-size: .75rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .command-snippet__copy,
+    .command-snippet__copy-back,
+    .command-snippet__copy-front,
+    .command-snippet__copy-check {
+      transition: none;
+    }
   }
 </style>
