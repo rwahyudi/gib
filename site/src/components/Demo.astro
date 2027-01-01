@@ -8,11 +8,11 @@ interface Props {
 
 const {
   className = "",
-  caption = "A still from the README demo. Select Play to view the terminal session.",
+  caption = "A still from the README demo. Select Play demo to view the terminal session.",
 } = Astro.props;
 ---
 
-<figure class:list={["cli-demo", className]}>
+<figure class:list={["cli-demo", className]} data-playing="false">
   <div class="demo-frame">
     <img
       class="demo-poster"
@@ -23,25 +23,51 @@ const {
       loading="eager"
       decoding="async"
     />
-    <details class="demo-motion">
-      <summary>
-        <span class="play-label">Play animated demo</span>
-        <span class="still-label">Show still frame</span>
-      </summary>
-      <div class="demo-animation">
-        <img
-          src={PRODUCT.demo.animated}
-          alt={PRODUCT.demo.alt}
-          width="877"
-          height="499"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </details>
+    <div class="demo-animation">
+      <img
+        data-gif-src={PRODUCT.demo.animated}
+        alt={PRODUCT.demo.alt}
+        width="877"
+        height="499"
+        decoding="async"
+      />
+    </div>
   </div>
+  <button class="demo-control" type="button" aria-pressed="false">
+    <span class="demo-control-icon" aria-hidden="true">
+      <svg class="play-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M7 4.8c0-.78.85-1.25 1.51-.83l11.15 7.2a1 1 0 0 1 0 1.66l-11.15 7.2A1 1 0 0 1 7 19.2V4.8Z"/>
+      </svg>
+      <svg class="pause-icon" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/>
+        <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="demo-control-label">Play demo</span>
+  </button>
   <figcaption>{caption}</figcaption>
 </figure>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>(".cli-demo")) {
+    const button = demo.querySelector<HTMLButtonElement>(".demo-control");
+    const animation = demo.querySelector<HTMLImageElement>(".demo-animation img");
+    if (!button || !animation) continue;
+
+    button.addEventListener("click", () => {
+      const isPlaying = demo.dataset.playing === "true";
+      demo.dataset.playing = String(!isPlaying);
+      button.setAttribute("aria-pressed", String(!isPlaying));
+      button.querySelector(".demo-control-label")!.textContent = isPlaying ? "Play demo" : "Stop demo";
+
+      if (isPlaying) {
+        animation.removeAttribute("src");
+      } else {
+        animation.src = animation.dataset.gifSrc!;
+      }
+    });
+  }
+</script>
 
 <style>
   .cli-demo {
@@ -59,56 +85,20 @@ const {
     height: auto;
   }
 
-  .demo-motion {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .demo-motion summary {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 1;
-    display: block;
-    border: 1px solid #fff;
-    padding: 0.6rem 0.75rem;
-    background: #18221d;
-    color: #fff;
-    cursor: pointer;
-    font: 0.75rem/1.2 "IBM Plex Mono", monospace;
-    pointer-events: auto;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-  }
-
-  .demo-motion summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .demo-motion summary:hover {
-    background: #27664c;
-  }
-
-  .demo-motion summary:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-  }
-
-  .still-label,
-  .demo-motion[open] .play-label {
-    display: none;
-  }
-
-  .demo-motion[open] .still-label {
-    display: inline;
-  }
-
   .demo-animation {
     position: absolute;
     inset: 0;
-    display: grid;
+    display: none;
     place-items: center;
     background: #111;
+  }
+
+  .cli-demo[data-playing="true"] .demo-poster {
+    visibility: hidden;
+  }
+
+  .cli-demo[data-playing="true"] .demo-animation {
+    display: grid;
   }
 
   .demo-animation img {
@@ -117,8 +107,82 @@ const {
     object-fit: contain;
   }
 
+  .demo-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+    border: 1px solid #26355a;
+    border-radius: 999px;
+    padding: 0.65rem 1rem 0.65rem 0.75rem;
+    background: #18221d;
+    color: #fff;
+    cursor: pointer;
+    font: 700 0.8rem/1 "IBM Plex Mono", monospace;
+    box-shadow: 0 3px 0 #0e1713, 0 8px 18px rgb(14 23 19 / 14%);
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .demo-control:hover {
+    background: #27664c;
+    box-shadow: 0 4px 0 #0e1713, 0 10px 22px rgb(14 23 19 / 18%);
+    transform: translateY(-1px);
+  }
+
+  .demo-control:active {
+    box-shadow: 0 1px 0 #0e1713, 0 4px 10px rgb(14 23 19 / 12%);
+    transform: translateY(2px) scale(0.97);
+  }
+
+  .demo-control:focus-visible {
+    outline: 3px solid #568cff;
+    outline-offset: 3px;
+  }
+
+  .demo-control-icon {
+    position: relative;
+    display: grid;
+    width: 1.1rem;
+    height: 1.1rem;
+    place-items: center;
+  }
+
+  .demo-control-icon svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 220ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .play-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  .pause-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+
+  .demo-control[aria-pressed="true"] .play-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+  }
+
+  .demo-control[aria-pressed="true"] .pause-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
   .cli-demo figcaption {
     margin-top: 0.7rem;
     font: 0.78rem/1.4 "IBM Plex Mono", monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-control,
+    .demo-control-icon svg {
+      transition: none;
+    }
   }
 </style>
