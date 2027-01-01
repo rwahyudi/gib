@@ -98,7 +98,7 @@ const structuredData = indexable
     </section>
 
     <div id="getting-started" class="guide">
-      <div class="install-demo-grid">
+      <div class="quickstart-sections">
         <section id="install" class="install-column" aria-labelledby="install-title">
           <h2 id="install-title">Install ib</h2>
           <div data-install-tabs>
@@ -403,11 +403,11 @@ const structuredData = indexable
   .feature-jump:hover { text-decoration: underline; text-underline-offset: .2em; }
   .guide, .reference { padding-block: clamp(2.1rem, 5vw, 3.65rem); border-top: 1px solid var(--line); }
   .guide { margin-top: clamp(2.25rem, 6vw, 4rem); }
-  .install-demo-grid {
+  .quickstart-sections {
     display: grid;
-    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: clamp(1.25rem, 3vw, 2.25rem);
+    gap: clamp(2.5rem, 5vw, 4rem);
   }
   .install-column, .demo { min-width: 0; }
   .install-column > h2, .demo > h2, .first-run > h2 { margin-bottom: .85rem; }
@@ -481,7 +481,6 @@ const structuredData = indexable
     .hero-art { min-height: 15rem; }
     .instrument { width: 81%; border-radius: 1.3rem; }
     .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .install-demo-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
   @media (max-width: 540px) {
     .nav-inner { padding-block: .8rem; align-items: flex-start; flex-direction: column; gap: .6rem; }
