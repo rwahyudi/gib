@@ -8,7 +8,7 @@ interface Props {
 
 const {
   className = "",
-  caption = "A still from the README demo. Select Play demo to view the terminal session.",
+  caption = "",
 } = Astro.props;
 ---
 
@@ -33,19 +33,18 @@ const {
       />
     </div>
   </div>
-  <button class="demo-control" type="button" aria-pressed="false">
+  <button class="demo-control" type="button" aria-label="Animated demo playback" aria-pressed="false">
     <span class="demo-control-icon" aria-hidden="true">
       <svg class="play-icon" viewBox="0 0 24 24">
         <path fill="currentColor" d="M7 4.8c0-.78.85-1.25 1.51-.83l11.15 7.2a1 1 0 0 1 0 1.66l-11.15 7.2A1 1 0 0 1 7 19.2V4.8Z"/>
       </svg>
-      <svg class="pause-icon" viewBox="0 0 24 24">
-        <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/>
-        <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/>
+      <svg class="stop-icon" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
       </svg>
     </span>
-    <span class="demo-control-label">Play demo</span>
+    <span class="demo-control-label">Play animated demo</span>
   </button>
-  <figcaption>{caption}</figcaption>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <script>
@@ -58,7 +57,9 @@ const {
       const isPlaying = demo.dataset.playing === "true";
       demo.dataset.playing = String(!isPlaying);
       button.setAttribute("aria-pressed", String(!isPlaying));
-      button.querySelector(".demo-control-label")!.textContent = isPlaying ? "Play demo" : "Stop demo";
+    button.querySelector(".demo-control-label")!.textContent = isPlaying
+      ? "Play animated demo"
+      : "Stop animated demo";
 
       if (isPlaying) {
         animation.removeAttribute("src");
@@ -159,7 +160,7 @@ const {
     transform: rotate(0) scale(1);
   }
 
-  .pause-icon {
+  .stop-icon {
     opacity: 0;
     transform: rotate(-90deg) scale(0.4);
   }
@@ -169,7 +170,7 @@ const {
     transform: rotate(90deg) scale(0.4);
   }
 
-  .demo-control[aria-pressed="true"] .pause-icon {
+  .demo-control[aria-pressed="true"] .stop-icon {
     opacity: 1;
     transform: rotate(0) scale(1);
   }
